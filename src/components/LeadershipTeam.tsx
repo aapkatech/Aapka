@@ -41,7 +41,7 @@ export const LeadershipTeam: React.FC = () => {
       linkedin: "https://www.linkedin.com/in/yudhishthir-sharma/",
       image: "/founders/yudhishthir-sharma.webp",
       fallbackImage: "/founders/yudhishthir-sharma.jpg",
-      bio: "Architects the AI hospital-matching engine, offline-first mobile tools for Gram Mitras, and longitudinal patient tracking systems.",
+      bio: "Architects the hospital-matching engine, offline-first mobile tools for Gram Mitras, and longitudinal patient tracking systems.",
       responsibilities: [
         "Leads technology, data & product development",
         "Builds tools for patient identification & referral tracking",

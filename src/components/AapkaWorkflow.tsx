@@ -158,8 +158,8 @@ export const AapkaWorkflow: React.FC = () => {
                 <Cpu className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-teal-800">Powered by Technology</p>
-                <h4 className="text-base font-semibold text-slate-900">AI-Enabled Hospital Matching</h4>
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-800">Digital Health Infrastructure</p>
+                <h4 className="text-base font-semibold text-slate-900">Automated Hospital Matching</h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Real-time bed availability, distance calculation, department readiness, and transparent pricing.
                 </p>

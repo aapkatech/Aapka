@@ -61,7 +61,7 @@ export const QuietProof: React.FC<QuietProofProps> = ({ t }) => {
       title: "Techpreneur 2.0 by HDFC ERGO, Google & BCG",
       recognition: "TOP 10 FINALIST",
       subtitle: "Selected in top 10 finalists out of 700+ competing startups",
-      tag: "Technology & AI"
+      tag: "Technology & Innovation"
     },
     {
       title: "HDFC Parivartan Grant",

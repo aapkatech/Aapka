@@ -90,7 +90,7 @@ function generateHtmlEmail(payload) {
 
       <div class="summary-box">
         <strong style="color: #0f172a;">Executive Dispatch Brief:</strong><br>
-        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> within 15 minutes to facilitate care.
+        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> promptly to facilitate care.
       </div>
 
       <div class="actions">

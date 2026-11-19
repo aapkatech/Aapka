@@ -1,7 +1,7 @@
 /**
  * Aapka Clinical Coordination Lead Dispatch Service
  * Dispatches patient intake inquiries directly to logistics.aapka@gmail.com
- * Powered by Web3Forms Access Key: 6721ff9b-dd8f-415c-aa20-a4650555cf87
+ * Lead dispatcher service via Web3Forms Access Key: 6721ff9b-dd8f-415c-aa20-a4650555cf87
  */
 
 export interface ClinicalCoordinationLead {
