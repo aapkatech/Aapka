@@ -220,13 +220,16 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
               <div className="absolute -bottom-10 -left-10 w-52 h-52 bg-gradient-to-tr from-sky-200/35 to-blue-200/25 rounded-full blur-2xl pointer-events-none" />
 
               {/* Strict Inner Clipped Container with overflow-hidden */}
-              <div className="relative w-full h-full overflow-hidden rounded-2xl flex items-center justify-center bg-white/75 backdrop-blur-xs border border-white/90">
-                <img
-                  src="/hero-family-cutout.png"
-                  alt="Aapka Family Healthcare - Compassionate care for rural families"
-                  className="w-full h-full max-h-[500px] object-contain transition-transform duration-500 ease-out hover:scale-105 drop-shadow-[0_16px_32px_rgba(15,23,42,0.12)]"
-                  loading="eager"
-                />
+              <div className="relative w-full h-full overflow-hidden rounded-2xl flex items-center justify-center bg-white border border-white/90">
+                <picture className="w-full h-full flex items-center justify-center">
+                  <source srcSet="/hero-family.webp" type="image/webp" />
+                  <img
+                    src="/hero-family.jpg"
+                    alt="Aapka Family Healthcare - Compassionate care for rural families"
+                    className="w-full h-full max-h-[500px] object-contain transition-transform duration-500 ease-out hover:scale-105"
+                    loading="eager"
+                  />
+                </picture>
               </div>
             </motion.div>
           </div>
