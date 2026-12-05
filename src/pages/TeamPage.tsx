@@ -146,12 +146,6 @@ export const TeamPage: React.FC = () => {
       position: "center 15%"
     },
     {
-      name: "Himanshu Upadhyay",
-      role: "Rural Health Leader",
-      image: "", // Space reserved for photo
-      position: "center top"
-    },
-    {
       name: "Gautam Gupta",
       role: "Regional Manager",
       image: "", // Space reserved for photo
@@ -162,6 +156,30 @@ export const TeamPage: React.FC = () => {
       role: "Business Manager",
       image: "/team/deepak.jpeg",
       position: "center 20%"
+    },
+    {
+      name: "Himanshu Upadhyay",
+      role: "Assistant Manager",
+      image: "", // Space reserved for photo
+      position: "center top"
+    },
+    {
+      name: "Tushar",
+      role: "Assistant Manager",
+      image: "", // Space reserved for photo
+      position: "center top"
+    },
+    {
+      name: "Hitesh Tomar",
+      role: "Assistant Manager",
+      image: "", // Space reserved for photo
+      position: "center top"
+    },
+    {
+      name: "Bilal Malik",
+      role: "Assistant Manager",
+      image: "", // Space reserved for photo
+      position: "center top"
     },
     {
       name: "Himanshu Sharma",
@@ -180,12 +198,6 @@ export const TeamPage: React.FC = () => {
       role: "Patient Counsellor",
       image: "/team/bulbul.jpeg",
       position: "center 20%"
-    },
-    {
-      name: "Tushar",
-      role: "Patient Dealing",
-      image: "", // Space reserved for photo
-      position: "center top"
     }
   ];
 
