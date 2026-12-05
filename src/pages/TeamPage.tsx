@@ -142,62 +142,72 @@ export const TeamPage: React.FC = () => {
     {
       name: "Safalta",
       role: "Founder's Office",
-      image: "/team/safalta.jpeg",
-      position: "center 15%"
+      image: "/team/safalta.webp",
+      fallbackImage: "/team/safalta.png",
+      position: "center top"
     },
     {
       name: "Gautam Gupta",
       role: "Regional Manager",
       image: "", // Space reserved for photo
+      fallbackImage: "",
       position: "center top"
     },
     {
       name: "Deepak",
       role: "Business Manager",
-      image: "/team/deepak.jpeg",
-      position: "center 20%"
+      image: "/team/deepak.webp",
+      fallbackImage: "/team/deepak.png",
+      position: "center top"
     },
     {
       name: "Himanshu Upadhyay",
       role: "Assistant Manager",
       image: "", // Space reserved for photo
+      fallbackImage: "",
       position: "center top"
     },
     {
       name: "Tushar",
       role: "Assistant Manager",
       image: "", // Space reserved for photo
+      fallbackImage: "",
       position: "center top"
     },
     {
       name: "Hitesh Tomar",
       role: "Assistant Manager",
       image: "", // Space reserved for photo
+      fallbackImage: "",
       position: "center top"
     },
     {
       name: "Bilal Malik",
       role: "Assistant Manager",
       image: "", // Space reserved for photo
+      fallbackImage: "",
       position: "center top"
     },
     {
       name: "Himanshu Sharma",
       role: "Business Development Executive (BDE)",
-      image: "/team/himanshu.jpeg",
-      position: "center 20%"
+      image: "/team/himanshu.webp",
+      fallbackImage: "/team/himanshu.png",
+      position: "center top"
     },
     {
       name: "Osama",
       role: "Business Development Executive (BDE)",
-      image: "/team/osama.jpeg",
-      position: "center 15%"
+      image: "/team/osama.webp",
+      fallbackImage: "/team/osama.png",
+      position: "center top"
     },
     {
       name: "Bulbul",
       role: "Patient Counsellor",
-      image: "/team/bulbul.jpeg",
-      position: "center 20%"
+      image: "/team/bulbul.webp",
+      fallbackImage: "/team/bulbul.png",
+      position: "center top"
     }
   ];
 
@@ -278,8 +288,8 @@ export const TeamPage: React.FC = () => {
               key={idx} 
               className="flex flex-col items-center text-center w-36 sm:w-44 group"
             >
-              {/* Circular Portrait Frame */}
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-slate-100 border-2 border-sky-100 shadow-2xs mb-2.5 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-sky-500 group-hover:shadow-md">
+              {/* Circular Portrait Frame (Studio Transparent Cutouts over Aura Sky Gradient) */}
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-gradient-to-b from-sky-50 via-cyan-50/70 to-sky-100/90 border-2 border-sky-200/80 shadow-xs mb-2.5 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-sky-500 group-hover:shadow-md">
                 {member.image ? (
                   <img 
                     src={member.image} 
@@ -287,6 +297,11 @@ export const TeamPage: React.FC = () => {
                     style={{ objectPosition: member.position || 'center top' }}
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
+                      if (!target.dataset.fallbackTried && member.fallbackImage) {
+                        target.dataset.fallbackTried = 'true';
+                        target.src = member.fallbackImage;
+                        return;
+                      }
                       target.style.display = 'none';
                       const fallback = target.parentElement?.querySelector('.fallback-avatar');
                       if (fallback) (fallback as HTMLElement).style.display = 'flex';
