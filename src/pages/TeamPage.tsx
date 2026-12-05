@@ -120,8 +120,8 @@ export const TeamPage: React.FC = () => {
     {
       name: "Shruti Thakur",
       role: "Co-Founder & Chief Operating Officer (COO)",
-      image: "/founders/shruti-thakur-2026.webp",
-      fallbackImage: "/founders/shruti-thakur-2026.jpg",
+      image: "/founders/shruti-thakur-black-2026.webp",
+      fallbackImage: "/founders/shruti-thakur-black-2026.jpg",
       linkedin: "https://www.linkedin.com/in/shruti-thakur-604a8422/",
       email: "shruti@aapka.co.in",
       bio: "Former leader at Aim Foundation and Indradhanusha Initiatives. Commands Aapka's on-ground operations, emergency triage desk, and the recruitment and training of 1,000+ certified Gram Mitras across 1,050+ villages, championing maternal health protocols and frontline patient navigation."
@@ -131,7 +131,7 @@ export const TeamPage: React.FC = () => {
       role: "Co-Founder & Chief Technology Officer (CTO)",
       image: "/founders/yudhishthir-sharma-2026.webp",
       fallbackImage: "/founders/yudhishthir-sharma-2026.jpg",
-      linkedin: "https://www.linkedin.com/in/yudhishthir-sharma/",
+      linkedin: "https://www.linkedin.com/in/yudhisthir-sharma-aa30b814/",
       email: "yudhishthir@aapka.co.in",
       bio: "Alumnus of Aston University (UK) with global engineering leadership at Qualcomm and HCL Technologies. Architects Aapka's low-bandwidth mobile applications, automated hospital matching engine, and DPDP-compliant longitudinal patient health records for rural Bharat."
     }

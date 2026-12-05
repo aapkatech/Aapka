@@ -23,8 +23,8 @@ export const LeadershipTeam: React.FC = () => {
       name: "Shruti Thakur",
       role: "Founder & COO",
       linkedin: "https://www.linkedin.com/in/shruti-thakur-604a8422/",
-      image: "/founders/shruti-thakur-2026.webp",
-      fallbackImage: "/founders/shruti-thakur-2026.jpg",
+      image: "/founders/shruti-thakur-black-2026.webp",
+      fallbackImage: "/founders/shruti-thakur-black-2026.jpg",
       bio: "Drives grassroots program execution and the rapid onboarding of the 1,000+ Gram Mitra network. Champion of rural women health facilitators and community outreach.",
       responsibilities: [
         "Leads day-to-day operations & clinical linkages",
@@ -38,7 +38,7 @@ export const LeadershipTeam: React.FC = () => {
     {
       name: "Yudhishthir Sharma",
       role: "Founder & CTO",
-      linkedin: "https://www.linkedin.com/in/yudhishthir-sharma/",
+      linkedin: "https://www.linkedin.com/in/yudhisthir-sharma-aa30b814/",
       image: "/founders/yudhishthir-sharma-2026.webp",
       fallbackImage: "/founders/yudhishthir-sharma-2026.jpg",
       bio: "Architects the hospital-matching engine, offline-first mobile tools for Gram Mitras, and longitudinal patient tracking systems.",
