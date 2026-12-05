@@ -137,14 +137,8 @@ export const TeamPage: React.FC = () => {
     }
   ];
 
-  // 3. Core Operational Team (Ordered by Seniority & Hierarchy: AVP -> Leadership -> Management -> Growth -> Patient Care)
+  // 3. Core Operational Team (Ordered by Seniority & Hierarchy: Leadership -> Management -> Growth -> Patient Care)
   const coreTeam = [
-    {
-      name: "Vishal Mishra",
-      role: "AVP – Strategic Growth & Partnership",
-      image: "/team/vishal.jpeg",
-      position: "center 20%"
-    },
     {
       name: "Safalta",
       role: "Founder's Office",
