@@ -1,25 +1,36 @@
 /**
- * Vercel Serverless Function: /api/coordination
- * Multi-provider patient coordination lead dispatcher for logistics.aapka@gmail.com
+ * Patient Coordination API Handler: /api/coordination
+ * Multi-provider patient coordination lead dispatcher
  * Supports:
- * 1. Direct Gmail SMTP via Nodemailer (if GMAIL_APP_PASSWORD is set in Vercel)
- * 2. Web3Forms (if WEB3FORMS_KEY is set)
- * 3. Resend (if RESEND_API_KEY is set)
- * 4. FormSubmit with strict timeout fallback
+ * 1. GoDaddy Node.js Hosting platform email gateway (when CONTACT_FORM_RECIPIENT_EMAIL is set)
+ * 2. Web3Forms over HTTPS (443)
+ * 3. Resend over HTTPS (443) (when RESEND_API_KEY is set)
+ * 4. FormSubmit over HTTPS (443) with strict timeout fallback
  */
 
-import nodemailer from 'nodemailer';
+import { sendEmail } from '../server/email.js';
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
 
 function generateHtmlEmail(payload) {
-  const patientName = payload["Patient / Guardian Name"] || payload.name || "Patient";
-  const phone = payload["Contact Telephone"] || payload.phone || "Not provided";
-  const city = payload["City / District / Region"] || payload.city || "Not provided";
-  const pathway = payload["Required Care Pathway"] || payload.service || "Clinical Coordination";
-  const notes = payload["Patient Notes / Details"] || payload.notes || "";
-  const timeIST = payload["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const patientName = escapeHtml(payload["Patient / Guardian Name"] || payload.name || "Patient");
+  const rawPhone = payload["Contact Telephone"] || payload.phone || "Not provided";
+  const phone = escapeHtml(rawPhone);
+  const city = escapeHtml(payload["City / District / Region"] || payload.city || "Not provided");
+  const pathway = escapeHtml(payload["Required Care Pathway"] || payload.service || "Clinical Coordination");
+  const rawNotes = payload["Patient Notes / Details"] || payload.notes || "";
+  const notes = escapeHtml(rawNotes);
+  const timeIST = escapeHtml(payload["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
 
-  const cleanPhone = String(phone).replace(/[^0-9+]/g, '');
-  const digitsOnly = String(phone).replace(/[^0-9]/g, '');
+  const cleanPhone = String(rawPhone).replace(/[^0-9+]/g, '');
+  const digitsOnly = String(rawPhone).replace(/[^0-9]/g, '');
   const waNumber = digitsOnly.length === 10 ? `91${digitsOnly}` : digitsOnly;
 
   return `
@@ -131,30 +142,20 @@ export default async function handler(req, res) {
   const htmlContent = generateHtmlEmail(payload);
   const subjectLine = payload._subject || `🚨 [Aapka Care Request] ${payload["Required Care Pathway"] || 'Clinical Coordination'} — ${payload["Patient / Guardian Name"] || 'Patient'}`;
 
-  // 1. Direct Gmail SMTP via Nodemailer (if GMAIL_APP_PASSWORD is set in Vercel environment variables)
-  const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASSWORD;
-  if (gmailPass) {
+  // 1. GoDaddy Node.js Hosting platform email gateway (when CONTACT_FORM_RECIPIENT_EMAIL is set)
+  const recipientEmail = process.env.CONTACT_FORM_RECIPIENT_EMAIL;
+  if (recipientEmail) {
     try {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.GMAIL_USER || targetEmail,
-          pass: gmailPass
-        }
-      });
-
-      await transporter.sendMail({
-        from: `"Aapka Care Desk" <${process.env.GMAIL_USER || targetEmail}>`,
-        to: targetEmail,
-        replyTo: payload["Contact Telephone"] ? undefined : undefined,
+      await sendEmail({
+        to: recipientEmail,
         subject: subjectLine,
         text: payload["Clinical Dispatch Brief"] || JSON.stringify(payload, null, 2),
         html: htmlContent
       });
 
-      return res.status(200).json({ success: true, provider: 'smtp', message: 'Email delivered directly via Gmail SMTP' });
-    } catch (smtpErr) {
-      console.error('SMTP delivery failed, falling back:', smtpErr);
+      return res.status(200).json({ success: true, provider: 'platform-gateway', message: 'Request dispatched successfully' });
+    } catch (gwErr) {
+      console.error('Platform email gateway unavailable, falling back:', gwErr);
     }
   }
 
