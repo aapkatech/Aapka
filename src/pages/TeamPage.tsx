@@ -32,7 +32,7 @@ const LeaderCard: React.FC<LeaderCardProps> = ({
   bio,
   priority = false
 }) => (
-  <div className="flex flex-col text-left group">
+  <div className="flex flex-col text-left group h-full">
     {/* Square Photo with Click-to-open LinkedIn Hover Interaction */}
     <a
       href={linkedin}
@@ -68,9 +68,9 @@ const LeaderCard: React.FC<LeaderCardProps> = ({
     </a>
 
     {/* Classic Editorial Typography matching IDEO reference */}
-    <div className="mt-3.5 space-y-1">
+    <div className="mt-3.5 space-y-1 flex-1 flex flex-col">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+        <h3 className="font-serif text-xl lg:text-[22px] font-bold text-slate-900 tracking-tight">
           {name}
         </h3>
         <a
@@ -79,18 +79,18 @@ const LeaderCard: React.FC<LeaderCardProps> = ({
           rel="noopener noreferrer"
           aria-label={`${name}'s LinkedIn`}
           title="Open LinkedIn"
-          className="text-slate-400 hover:text-[#0077b5] transition-colors p-1"
+          className="text-slate-400 hover:text-[#0077b5] transition-colors p-1 shrink-0"
         >
           <LinkedInIcon className="w-4 h-4" />
         </a>
       </div>
-      <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-sky-700">
+      <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
         {role}
       </p>
       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pt-1">
         {bio}
       </p>
-      <div className="pt-1.5">
+      <div className="pt-2 mt-auto">
         <a
           href={`mailto:${email}`}
           className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-sky-700 transition-colors"
@@ -231,27 +231,11 @@ export const TeamPage: React.FC = () => {
         </div>
       </div>
 
-      {/* SECTION 1: LEADERSHIP (FOUNDER ON TOP, CO-FOUNDERS SIDE-BY-SIDE BELOW) */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 space-y-5 sm:space-y-6">
-        
-        {/* Founder on Top (Centered Square Portrait) */}
-        <div className="max-w-sm mx-auto w-full">
-          <LeaderCard
-            name={founder.name}
-            role={founder.role}
-            image={founder.image}
-            fallbackImage={founder.fallbackImage}
-            linkedin={founder.linkedin}
-            email={founder.email}
-            bio={founder.bio}
-            priority={true}
-          />
-        </div>
-
-        {/* Co-Founders Just Bottom Side-by-Side (2 Columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto w-full pt-3 border-t border-sky-100/80">
-          {coFounders.map((member, idx) => (
-            <div key={idx} className="max-w-sm mx-auto w-full">
+      {/* SECTION 1: LEADERSHIP (FOUNDER & CO-FOUNDERS IN A SINGLE LINE) */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          {[founder, ...coFounders].map((member, idx) => (
+            <div key={member.name} className="w-full max-w-sm mx-auto md:max-w-none">
               <LeaderCard
                 name={member.name}
                 role={member.role}
@@ -260,11 +244,11 @@ export const TeamPage: React.FC = () => {
                 linkedin={member.linkedin}
                 email={member.email}
                 bio={member.bio}
+                priority={idx === 0}
               />
             </div>
           ))}
         </div>
-
       </section>
 
       {/* SECTION 2: MEET THE TEAM (CORE OPERATIONAL TEAM) */}
