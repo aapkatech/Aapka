@@ -277,7 +277,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onSelectServ
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </span>
                     <span className="text-[11px] font-semibold text-slate-400">
-                      15+ Cities
+                      17+ Cities
                     </span>
                   </div>
                 </div>

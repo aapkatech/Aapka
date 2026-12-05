@@ -32,8 +32,8 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
               {lang === 'hi'
-                ? '15+ शहरों और पार्टनर अस्पतालों में ईमानदार दरों और बिना किसी भागदौड़ के उपचार कराने वाले परिवारों के वास्तविक अनुभव।'
-                : 'Real patient experiences across 15+ cities and partner hospital networks guided with honest pricing and zero hospital stress.'}
+                ? '17+ शहरों और पार्टनर अस्पतालों में पारदर्शी दरों और बिना किसी भागदौड़ के उपचार कराने वाले परिवारों के वास्तविक अनुभव।'
+                : 'Real patient experiences across 17+ cities and partner hospital networks guided with transparent pricing and zero hospital stress.'}
             </p>
           </div>
         </div>

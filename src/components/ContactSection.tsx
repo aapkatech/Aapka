@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
-import { submitCoordinationLead, AAPKA_HELPLINE_PHONE } from '../services/leadService';
+import React, { useState, useRef } from 'react';
+import {
+  submitCoordinationLead,
+  readLeadDocumentAttachment,
+  AAPKA_HELPLINE_PHONE,
+  type LeadDocumentAttachment
+} from '../services/leadService';
 import { 
   Send, 
   Phone, 
@@ -9,7 +14,10 @@ import {
   Clock, 
   MessageSquare, 
   ShieldCheck, 
-  AlertCircle 
+  AlertCircle,
+  Upload,
+  FileText,
+  X
 } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -25,6 +33,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
     inquiryType: 'Hospital Admission & Bed Staging',
     message: ''
   });
+  const [documentAttachment, setDocumentAttachment] = useState<LeadDocumentAttachment | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -38,14 +48,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
     if (error) setError('');
   };
 
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const attachment = await readLeadDocumentAttachment(file);
+      setDocumentAttachment(attachment);
+      if (error) setError('');
+    } catch (fileErr) {
+      setDocumentAttachment(null);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      setError(fileErr instanceof Error ? fileErr.message : 'Unable to attach file.');
+    }
+  };
+
+  const handleRemoveFile = () => {
+    setDocumentAttachment(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
       setError('Please provide your name.');
       return;
     }
-    if (!formData.phone.trim() || formData.phone.length < 10) {
+    if (!formData.phone.trim() || formData.phone.replace(/[^0-9]/g, '').length < 10) {
       setError('Please provide a valid 10-digit contact telephone number.');
+      return;
+    }
+    if (!formData.location.trim()) {
+      setError('Please enter your Village, District, or City location.');
       return;
     }
 
@@ -56,7 +89,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
       city: formData.location.trim(),
       servicePathway: formData.inquiryType,
       notes: formData.message.trim(),
-      source: 'Aapka Web Portal (Contact Page / Section Form)'
+      source: 'Aapka Web Portal (Contact Page / Section Form)',
+      ...(documentAttachment ? { documentAttachment } : {})
     });
     setLoading(false);
 
@@ -76,6 +110,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
       inquiryType: 'Hospital Admission & Bed Staging',
       message: ''
     });
+    setDocumentAttachment(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
     setError('');
   };
 
@@ -236,7 +272,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label htmlFor="location" className="block text-xs font-semibold text-slate-700">
-                        Village / District / City
+                        Village / District / City <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -245,19 +281,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
                         value={formData.location}
                         onChange={handleChange}
                         placeholder="e.g. Banswara, Dungarpur, or Delhi NCR"
+                        required
                         className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white/90 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label htmlFor="inquiryType" className="block text-xs font-semibold text-slate-700">
-                        Purpose of Inquiry
+                        Purpose of Inquiry <span className="text-rose-500">*</span>
                       </label>
                       <select
                         id="inquiryType"
                         name="inquiryType"
                         value={formData.inquiryType}
                         onChange={handleChange}
+                        required
                         className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-slate-900 bg-white/90 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
                       >
                         <option value="Hospital Admission & Bed Staging">Hospital Admission &amp; Bed Staging</option>
@@ -270,10 +308,63 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
                     </div>
                   </div>
 
+                  {/* Optional Document Upload (Reports / Prescription) */}
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="block text-xs font-semibold text-slate-700">
-                      Medical Condition or Inquiry Notes
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="contact-doc-upload" className="block text-xs font-semibold text-slate-700">
+                        Upload Document (Reports / Prescription)
+                      </label>
+                      <span className="text-[11px] font-medium text-slate-400">Optional</span>
+                    </div>
+                    {!documentAttachment ? (
+                      <label
+                        htmlFor="contact-doc-upload"
+                        className="flex items-center justify-between gap-3 w-full px-3.5 py-2.5 rounded-xl border border-dashed border-sky-300 bg-sky-50/40 hover:bg-sky-50/80 text-xs text-slate-600 cursor-pointer transition-colors"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Upload className="w-4 h-4 text-sky-600 shrink-0" />
+                          <span className="truncate">Attach medical report, prescription, or estimate (PDF/JPG/PNG, max 2 MB)</span>
+                        </span>
+                        <span className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-[11px] font-semibold text-sky-800 shrink-0">
+                          Choose File
+                        </span>
+                        <input
+                          ref={fileInputRef}
+                          id="contact-doc-upload"
+                          type="file"
+                          accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*"
+                          onChange={handleFileChange}
+                          className="sr-only"
+                        />
+                      </label>
+                    ) : (
+                      <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/70 text-xs">
+                        <div className="flex items-center gap-2 min-w-0 text-slate-800">
+                          <FileText className="w-4 h-4 text-sky-700 shrink-0" />
+                          <span className="font-semibold truncate">{documentAttachment.filename}</span>
+                          <span className="text-slate-500 shrink-0">
+                            ({Math.max(1, Math.round(documentAttachment.sizeBytes / 1024))} KB)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleRemoveFile}
+                          className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-white transition-colors cursor-pointer shrink-0"
+                          aria-label="Remove uploaded document"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="message" className="block text-xs font-semibold text-slate-700">
+                        Medical Condition or Inquiry Notes
+                      </label>
+                      <span className="text-[11px] font-medium text-slate-400">Optional</span>
+                    </div>
                     <textarea
                       id="message"
                       name="message"

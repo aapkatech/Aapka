@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Sparkles,
   Award,
+  Landmark,
   Users2,
   FileCheck,
   Stethoscope,
@@ -74,26 +75,69 @@ export const AboutPage: React.FC = () => {
     }
   ];
 
-  const institutionalRecognitions = [
+  const awardsList = [
     {
-      name: "AMBA & BGA Excellence Awards (London, UK)",
-      badge: "First Runner-Up",
-      highlight: "Start-Up of the Year — Prabal Pratap Singh (Goa Institute of Management), only Asian finalist"
+      name: "Swati Rai Award for Excellence in Entrepreneurship",
+      badge: "1st Prize Winner (₹10 Lakh)",
+      organization: "Sankalp Bharat Summit 2024",
+      highlight: "Won first prize for pioneering accessible healthcare navigation across underserved and rural communities."
     },
     {
       name: "FICCI Healthcare Excellence Awards",
       badge: "Top 3 Finalist",
-      highlight: "Recognized nationally for excellence in patient service delivery and care innovation"
+      organization: "FICCI New Delhi",
+      highlight: "Recognized nationally for excellence in patient service delivery and ethical healthcare coordination."
     },
     {
-      name: "Ministry of Commerce & Industry and MeitY",
-      badge: "National Partner",
-      highlight: "Partnered and recognized under flagship national enterprise and digital health initiatives"
+      name: "AMBA & BGA Business Excellence Awards (London, UK)",
+      badge: "First Runner-Up",
+      organization: "AMBA & BGA Global Forum",
+      highlight: "Start-Up of the Year — Prabal Pratap Singh (Goa Institute of Management), the only Asian finalist."
     },
     {
-      name: "Swati Rai Award for Entrepreneurship",
-      badge: "Winner (₹10 Lakh)",
-      highlight: "1st prize at Sankalp Bharat Summit 2024 for pioneering accessible healthcare navigation"
+      name: "Techpreneur 2.0 by HDFC ERGO, Google & BCG",
+      badge: "Top 10 Finalist",
+      organization: "HDFC ERGO • Google • BCG",
+      highlight: "Selected among top 10 finalists out of 700+ competing health-tech and enterprise startups."
+    },
+    {
+      name: "Strategic Leadership Impact Award",
+      badge: "Winner",
+      organization: "National Healthcare Forum",
+      highlight: "Awarded to Prabal Pratap Singh for expanding transparent healthcare access across Tier-2 and Tier-3 India."
+    },
+    {
+      name: "Rotary Delhi Startup Awards",
+      badge: "Startup of the Year",
+      organization: "Rotary Delhi",
+      highlight: "Recognized as Startup of the Year for high-impact social healthcare delivery and hospital navigation."
+    },
+    {
+      name: "Janhit Jagran Business Award",
+      badge: "Winner",
+      organization: "Dainik Jagran",
+      highlight: "Honored by Dainik Jagran for grassroots patient empowerment and transparent treatment pricing."
+    }
+  ];
+
+  const partnershipsList = [
+    {
+      partner: "HDFC",
+      timeline: "March 2024",
+      badge: "Grant Support",
+      details: "Provided a grant of ₹5 Lakh in March 2024 to strengthen patient financial protection and rural healthcare access."
+    },
+    {
+      partner: "Ministry of MeitY",
+      timeline: "August 2026",
+      badge: "Equity Investment",
+      details: "Equity investment through incubation partnered by SPARKL, GLA University in August 2026."
+    },
+    {
+      partner: "Ministry of Commerce",
+      timeline: "September 2024",
+      badge: "OCD Funding",
+      details: "Provided and funded through OCD in September 2024 to scale verified healthcare network operations."
     }
   ];
 
@@ -108,7 +152,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="max-w-3xl space-y-3">
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18]">
-              Healthcare Guidance Built on Trust, Dignity, and Honest Costs.
+              Healthcare Guidance Built on Trust, Dignity, and Transparent Costs.
             </h1>
             
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -128,7 +172,7 @@ export const AboutPage: React.FC = () => {
               <span className="text-slate-300 hidden sm:inline">•</span>
               <span className="flex items-center gap-1.5 text-sky-800">
                 <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                15+ Cities Across Bharat
+                17+ Cities Across Bharat
               </span>
               <span className="text-slate-300 hidden sm:inline">•</span>
               <span className="flex items-center gap-1.5 text-sky-800">
@@ -309,38 +353,114 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Institutional Recognitions & Credentials */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-4 sm:space-y-5">
+      {/* 5. Awards Section */}
+      <section id="awards" className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-5">
         <div className="max-w-3xl space-y-1.5">
           <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
-            National &amp; Global Validation
+            Recognitions &amp; Honors
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
-            Backed by Prestigious Institutions
+            Awards
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Recognized by prominent business leadership bodies, government ministries, and national accelerators.
+            Recognized by premier healthcare bodies, national enterprise forums, and media institutions for accessible, transparent patient care.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {institutionalRecognitions.map((item, idx) => (
+        {/* 3 Flagship Honors */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {awardsList.slice(0, 3).map((item, idx) => (
             <div 
               key={idx}
               className="p-6 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md hover:border-sky-300 transition-all space-y-2.5 relative overflow-hidden"
             >
-              <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
-              <div className="flex items-center justify-between">
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider bg-sky-50 text-sky-800 px-3 py-1 rounded-full border border-sky-200/70">
                   {item.badge}
                 </span>
-                <Award className="w-5 h-5 text-amber-500" />
+                <Award className="w-5 h-5 text-amber-500 shrink-0" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 font-serif">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-700 pt-0.5">
+                {item.organization}
+              </p>
+              <h3 className="text-lg font-bold text-slate-900 font-serif leading-snug">
                 {item.name}
               </h3>
               <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                 {item.highlight}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* 4 Additional Institutional Awards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {awardsList.slice(3).map((item, idx) => (
+            <div 
+              key={idx}
+              className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md hover:border-sky-300 transition-all space-y-2 relative overflow-hidden"
+            >
+              <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-800 px-2.5 py-1 rounded-full border border-sky-200/70">
+                  {item.badge}
+                </span>
+                <Award className="w-4 h-4 text-amber-500 shrink-0" />
+              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-700 pt-0.5">
+                {item.organization}
+              </p>
+              <h3 className="text-base font-bold text-slate-900 font-serif leading-snug">
+                {item.name}
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {item.highlight}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Partnerships Section */}
+      <section id="partnerships" className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-4 sm:space-y-5">
+        <div className="max-w-3xl space-y-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+            Institutional Support &amp; Backing
+          </span>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
+            Partnerships
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Strategic government ministries, incubation leaders, and institutional partners backing Aapka's mission.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {partnershipsList.map((item, idx) => (
+            <div 
+              key={idx}
+              className="p-6 sm:p-7 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md hover:border-sky-300 transition-all space-y-3 relative overflow-hidden"
+            >
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-sky-500 to-blue-600" />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200/80">
+                  {item.badge}
+                </span>
+                <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-sky-700 shrink-0">
+                  <Landmark className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                  {item.timeline}
+                </p>
+                <h3 className="text-xl font-bold text-slate-900 font-serif">
+                  {item.partner}
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {item.details}
               </p>
             </div>
           ))}

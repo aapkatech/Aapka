@@ -3,8 +3,6 @@ import {
   Building2, 
   HeartHandshake, 
   ShieldCheck, 
-  PhoneCall, 
-  ArrowRight,
   CheckCircle2,
   Quote
 } from 'lucide-react';
@@ -15,19 +13,18 @@ interface WhyAapkaProps {
   onOpenBooking?: (service?: string) => void;
 }
 
-export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }) => {
+export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en' }) => {
   const isHi = lang === 'hi';
 
   const content = {
     title: isHi ? "AAPKA ही क्यों?" : "Why AAPKA?",
     subtitle: isHi 
       ? "स्वास्थ्य सेवा केवल इलाज नहीं, विश्वास और सम्मान का विषय है। जब परिवार को चिकित्सा सहायता की आवश्यकता होती है, तो हम हर कदम पर उनके साथ खड़े रहते हैं।"
-      : "Healthcare decisions are deeply personal. When your family faces medical uncertainty, you deserve clear guidance, honest costs, and a trusted hand at every step.",
+      : "Healthcare decisions are deeply personal. When your family faces medical uncertainty, you deserve clear guidance, transparent costs, and a trusted hand at every step.",
     cards: [
       {
         icon: Building2,
         title: isHi ? "सत्यापित अस्पताल और डॉक्टर" : "Verified Hospital & Doctor Access",
-        tagline: isHi ? "सीधा सही अस्पताल" : "Zero Confusion",
         accent: "text-teal-700 bg-teal-50 border-teal-200/70",
         points: isHi ? [
           "250+ सत्यापित अस्पतालों में रियल-टाइम बेड उपलब्धता",
@@ -45,16 +42,15 @@ export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }
       {
         icon: HeartHandshake,
         title: isHi ? "समर्पित केयर नेविगेटर" : "Dedicated Care Navigators",
-        tagline: isHi ? "अस्पताल में आपका साथी" : "Ground Companionship",
         accent: "text-sky-700 bg-sky-50 border-sky-200/70",
         points: isHi ? [
           "अस्पताल काउंटर पर 1-ऑन-1 व्यक्तिगत मार्गदर्शक साथी",
           "भर्ती, टीपीए बीमा और कागजी औपचारिकताओं का पूरा जिम्मा",
-          "15+ शहरों में मरीजों और उनके परिवारों के लिए निरंतर सहायता"
+          "17+ शहरों में मरीजों और उनके परिवारों के लिए निरंतर सहायता"
         ] : [
           "1-on-1 personal patient escort at hospital admission desks",
           "Complete paperwork, TPA insurance & triage clearance",
-          "Compassionate bedside coordination across 15+ cities"
+          "Compassionate bedside coordination across 17+ cities"
         ],
         quote: isHi
           ? "अस्पताल की भीड़ में आप कभी अकेले नहीं हैं, हर कदम पर परिवार जैसा साथ।"
@@ -63,7 +59,6 @@ export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }
       {
         icon: ShieldCheck,
         title: isHi ? "पारदर्शी दरें एवं योजना लाभ" : "Transparent Tariffs & Scheme Access",
-        tagline: isHi ? "जीरो कमीशन, निष्पक्ष बिल" : "Price Protection",
         accent: "text-amber-700 bg-amber-50 border-amber-200/70",
         points: isHi ? [
           "पहले से तय रियायती पैकेज — डिस्चार्ज पर कोई सरप्राइज चार्ज नहीं",
@@ -78,13 +73,7 @@ export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }
           ? "अस्पताल में केवल उचित शुल्क — बिना किसी छुपे हुए खर्च के।"
           : "Pay only what is right — pre-negotiated before admission."
       }
-    ],
-    calloutTitle: isHi ? "किसी स्वास्थ्य सहायता या अस्पताल परामर्श की आवश्यकता है?" : "Need hospital assistance or specialist consultation?",
-    calloutDesc: isHi 
-      ? "हमारी 24/7 केयर समन्वय हेल्पलाइन पर तुरंत बात करें या अपनी सुविधा अनुसार परामर्श बुक करें।"
-      : "Our 24/7 care coordination desk is ready to assist your family with verified hospital admissions and doctor routing.",
-    calloutCta1: isHi ? "केयर समन्वयक से बात करें" : "Speak to Care Desk",
-    calloutCta2: isHi ? "ऑनलाइन सेवा बुक करें" : "Request Hospital Assistance"
+    ]
   };
 
   return (
@@ -114,14 +103,11 @@ export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 transition-all" />
 
                 <div className="space-y-5">
-                  {/* Icon & Badge Header */}
-                  <div className="flex items-center justify-between">
+                  {/* Icon Header */}
+                  <div className="flex items-center">
                     <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border shadow-2xs group-hover:scale-105 transition-transform ${card.accent}`}>
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold tracking-wide uppercase px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80">
-                      {card.tagline}
-                    </span>
                   </div>
 
                   {/* Title */}
@@ -151,43 +137,6 @@ export const WhyAapka: React.FC<WhyAapkaProps> = ({ lang = 'en', onOpenBooking }
               </div>
             );
           })}
-        </div>
-
-        {/* Reassuring Care Desk Strip (Aura Lattice Clean Theme) */}
-        <div className="p-7 sm:p-9 rounded-3xl bg-gradient-to-r from-sky-50/90 via-cyan-50/60 to-blue-50/80 border border-sky-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
-          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-700" />
-              <span>{isHi ? "24/7 क्लिनिकल केयर डेस्क" : "24/7 Clinical Care Desk"}</span>
-            </div>
-            <h4 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
-              {content.calloutTitle}
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              {content.calloutDesc}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="tel:+918860880044"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-semibold text-xs sm:text-sm tracking-tight transition-all shadow-md shadow-sky-600/20"
-            >
-              <PhoneCall className="w-4 h-4 text-cyan-100" />
-              <span>+91 8860880044</span>
-            </a>
-            {onOpenBooking && (
-              <button
-                type="button"
-                onClick={() => onOpenBooking('hospitalization')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-xs sm:text-sm tracking-tight transition-colors shadow-2xs cursor-pointer"
-              >
-                <span>{content.calloutCta2}</span>
-                <ArrowRight className="w-4 h-4 text-slate-500" />
-              </button>
-            )}
-          </div>
         </div>
 
       </div>

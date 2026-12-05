@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const tagline = t?.tagline || "Aapka is India's trusted healthcare access platform, connecting patients and families across 15+ cities and semi-urban communities with verified hospital networks, dedicated care navigators, and transparent pre-negotiated treatment rates.";
+  const tagline = t?.tagline || "Aapka is India's trusted healthcare access platform, connecting patients and families across 17+ cities and semi-urban communities with verified hospital networks, dedicated care navigators, and transparent pre-negotiated treatment rates.";
   const company = t?.company || "SP Rural India Services Private Limited";
   const location = t?.location || "Office No. 6, First Floor, Vishwakarma, ABES Engineering College";
   const phone = t?.phone || "+91 8860880044";
@@ -39,9 +39,9 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
 
   const platformLinks = [
     { label: "Our Team", to: "/team" },
+    { label: "Media & Coverage", to: "/media" },
     { label: "Why Aapka", to: "/why-aapka" },
-    { label: "Scaling Tribal Impact", to: "/about" },
-    { label: "Hospital Care Guidance", to: "/services" },
+    { label: "About & Partnerships", to: "/about" },
     { label: "Contact & Support", to: "/contact" }
   ];
 

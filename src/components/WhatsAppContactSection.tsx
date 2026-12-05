@@ -12,9 +12,12 @@ export const WhatsAppIcon = ({ className = "w-6 h-6" }: { className?: string }) 
   </svg>
 );
 
-export const WhatsAppContactSection: React.FC = () => {
+interface WhatsAppContactSectionProps {
+  onOpenBooking?: (service?: string) => void;
+}
+
+export const WhatsAppContactSection: React.FC<WhatsAppContactSectionProps> = ({ onOpenBooking }) => {
   const whatsappNumber = "9667033044";
-  const formattedWhatsApp = "+91 96670 33044";
   const callingHelpline = "8860880044";
   const formattedHelpline = "+91 88608 80044";
   const whatsappUrl = `https://wa.me/91${whatsappNumber}?text=Hello%20Aapka%20Team%2C%20I%20would%20like%20to%20connect%20for%20healthcare%20guidance.`;
@@ -35,6 +38,10 @@ export const WhatsAppContactSection: React.FC = () => {
             
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-xs font-bold uppercase tracking-wider text-sky-800">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>24/7 Care</span>
+              </div>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18]">
                 Need Immediate Healthcare Guidance?
               </h2>
@@ -45,8 +52,9 @@ export const WhatsAppContactSection: React.FC = () => {
             </div>
 
             {/* Right Action Box: High-Trust White Consultation Card */}
+            {/* Right: Consultation & Helpline Card (Single Number Display + 3 Action Options) */}
             <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-4">
-              <div className="w-full sm:w-auto p-6 sm:p-8 rounded-2xl bg-white/95 backdrop-blur-md border border-sky-200/90 shadow-md text-center sm:text-left space-y-4 w-full">
+              <div className="w-full p-6 sm:p-7 rounded-2xl bg-white/95 backdrop-blur-md border border-sky-200/90 shadow-md text-center sm:text-left space-y-4">
                 <div className="space-y-1">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 block">
                     Direct Calling Helpline Number
@@ -57,30 +65,39 @@ export const WhatsAppContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-2.5 pt-1">
-                  {/* Primary WhatsApp CTA Button */}
+                  {/* Option 1: WhatsApp */}
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 font-bold text-sm sm:text-base tracking-tight shadow-xs hover:shadow transition-all duration-200 cursor-pointer group"
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 font-bold text-sm tracking-tight shadow-xs hover:shadow transition-all duration-200 cursor-pointer group"
                   >
                     <WhatsAppIcon className="w-5 h-5 fill-slate-950 group-hover:scale-110 transition-transform shrink-0" />
                     <span>Contact on WhatsApp</span>
                   </a>
 
-                  {/* Secondary Call Direct to Helpline */}
+                  {/* Option 2: Call Helpline */}
                   <a
                     href={`tel:+91${callingHelpline}`}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm tracking-tight transition-colors shadow-xs"
                   >
-                    <PhoneCall className="w-4 h-4 text-teal-300" />
-                    <span>Call Helpline: {formattedHelpline}</span>
+                    <PhoneCall className="w-4 h-4 text-teal-300 shrink-0" />
+                    <span>Call Helpline</span>
                   </a>
-                </div>
 
-                <p className="text-[11px] text-slate-500 text-center leading-snug">
-                  WhatsApp: {formattedWhatsApp} • Helpline: {formattedHelpline}
-                </p>
+                  {/* Option 3: Request Hospital Assistance */}
+                  <button
+                    type="button"
+                    onClick={() => onOpenBooking?.('hospitalization')}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-semibold text-xs sm:text-sm tracking-tight transition-all shadow-xs hover:shadow cursor-pointer"
+                  >
+                    <span>Request Hospital Assistance</span>
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
 

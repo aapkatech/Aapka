@@ -27,6 +27,7 @@ function generateHtmlEmail(payload) {
   const pathway = escapeHtml(payload["Required Care Pathway"] || payload.service || "Clinical Coordination");
   const rawNotes = payload["Patient Notes / Details"] || payload.notes || "";
   const notes = escapeHtml(rawNotes);
+  const uploadedDocName = escapeHtml(payload["Uploaded Document / Report"] || "");
   const timeIST = escapeHtml(payload["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
 
   const cleanPhone = String(rawPhone).replace(/[^0-9+]/g, '');
@@ -88,6 +89,11 @@ function generateHtmlEmail(payload) {
           <td class="label">City / District / Village:</td>
           <td class="value">${city}</td>
         </tr>
+        ${uploadedDocName ? `
+        <tr>
+          <td class="label">Uploaded Document:</td>
+          <td class="value" style="font-weight: 500;">${uploadedDocName}</td>
+        </tr>` : ''}
         ${notes ? `
         <tr>
           <td class="label">Clinical Notes:</td>
@@ -137,10 +143,27 @@ export default async function handler(req, res) {
     return res.status(405).json({ success: false, message: 'Method Not Allowed' });
   }
 
-  const payload = req.body || {};
+  const rawPayload = req.body || {};
+  const rawAttachment = rawPayload._attachment;
+  const { _attachment: _ignoredAttachment, ...payload } = rawPayload;
+
   const targetEmail = 'logistics.aapka@gmail.com';
   const htmlContent = generateHtmlEmail(payload);
   const subjectLine = payload._subject || `🚨 [Aapka Care Request] ${payload["Required Care Pathway"] || 'Clinical Coordination'} — ${payload["Patient / Guardian Name"] || 'Patient'}`;
+
+  const emailAttachments =
+    rawAttachment &&
+    typeof rawAttachment.filename === 'string' &&
+    typeof rawAttachment.base64Content === 'string' &&
+    rawAttachment.base64Content.length > 0
+      ? [
+          {
+            filename: rawAttachment.filename,
+            content: Buffer.from(rawAttachment.base64Content, 'base64'),
+            contentType: rawAttachment.contentType || undefined
+          }
+        ]
+      : undefined;
 
   // 1. GoDaddy Node.js Hosting platform email gateway (when CONTACT_FORM_RECIPIENT_EMAIL is set)
   const recipientEmail = process.env.CONTACT_FORM_RECIPIENT_EMAIL;
@@ -150,7 +173,8 @@ export default async function handler(req, res) {
         to: recipientEmail,
         subject: subjectLine,
         text: payload["Clinical Dispatch Brief"] || JSON.stringify(payload, null, 2),
-        html: htmlContent
+        html: htmlContent,
+        ...(emailAttachments ? { attachments: emailAttachments } : {})
       });
 
       return res.status(200).json({ success: true, provider: 'platform-gateway', message: 'Request dispatched successfully' });

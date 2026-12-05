@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText } from 'lucide-react';
 import { AapkaLogo } from './AapkaLogo';
 import type { Translations } from '../i18n/translations';
 import { 
   submitCoordinationLead, 
   buildWhatsAppUrl, 
   buildMailtoUrl,
+  readLeadDocumentAttachment,
   AAPKA_HELPLINE_PHONE, 
-  AAPKA_LOGISTICS_EMAIL 
+  AAPKA_LOGISTICS_EMAIL,
+  type LeadDocumentAttachment
 } from '../services/leadService';
 
 interface BookingModalProps {
@@ -27,6 +29,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [city, setCity] = useState('');
+  const [documentAttachment, setDocumentAttachment] = useState<LeadDocumentAttachment | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -69,12 +73,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     }
   };
 
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const attachment = await readLeadDocumentAttachment(file);
+      setDocumentAttachment(attachment);
+      setError(null);
+    } catch (fileErr) {
+      setDocumentAttachment(null);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      setError(fileErr instanceof Error ? fileErr.message : 'Unable to attach file.');
+    }
+  };
+
+  const handleRemoveFile = () => {
+    setDocumentAttachment(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
 
     const trimmedName = fullName.trim();
     const cleanPhone = contact.replace(/[^0-9]/g, '');
+    const trimmedCity = city.trim();
 
     if (!trimmedName) {
       setError("Please provide the full name of the patient or guardian.");
@@ -86,6 +110,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       return;
     }
 
+    if (!trimmedCity) {
+      setError("Please enter your City / District / Village location.");
+      return;
+    }
+
     setIsSubmitting(true);
     setError(null);
 
@@ -94,9 +123,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     const result = await submitCoordinationLead({
       fullName: trimmedName,
       contact: contact.trim(),
-      city: city.trim(),
+      city: trimmedCity,
       servicePathway: pathwayName,
-      source: "Aapka Web Portal (Access Clinical Coordination Modal)"
+      source: "Aapka Web Portal (Access Clinical Coordination Modal)",
+      ...(documentAttachment ? { documentAttachment } : {})
     });
 
     setIsSubmitting(false);
@@ -115,18 +145,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setFullName('');
     setContact('');
     setCity('');
+    setDocumentAttachment(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
     onClose();
   };
 
   const title = t?.title || "Access Clinical Coordination";
   const subtitle = t?.subtitle || "Submit your requirement. A dedicated Swasthya-Mitra coordinator will contact you.";
-  const serviceLabel = t?.serviceLabel || "REQUIRED CARE PATHWAY";
-  const nameLabel = t?.nameLabel || "FULL NAME OF PATIENT / GUARDIAN";
+  const serviceLabel = (t?.serviceLabel || "REQUIRED CARE PATHWAY").replace(/\s*\*+$/, '');
+  const nameLabel = (t?.nameLabel || "FULL NAME OF PATIENT / GUARDIAN").replace(/\s*\*+$/, '');
   const namePlaceholder = t?.namePlaceholder || "e.g. Rahul Sharma";
-  const contactLabel = t?.contactLabel || "PHONE NUMBER / WHATSAPP";
+  const contactLabel = (t?.contactLabel || "PHONE NUMBER / WHATSAPP").replace(/\s*\*+$/, '');
   const contactPlaceholder = t?.contactPlaceholder || "10-digit mobile number";
-  const cityLabel = t?.cityLabel || "CITY / DISTRICT";
+  const cityLabel = (t?.cityLabel || "CITY / DISTRICT").replace(/\s*\*+$/, '');
   const cityPlaceholder = t?.cityPlaceholder || "e.g. Meerut, Bulandshahr, Delhi NCR";
+  const uploadLabel = t?.uploadLabel || "Upload Document (Reports / Prescription)";
+  const uploadOptionalTag = t?.uploadOptionalTag || "Optional";
+  const uploadHelper = t?.uploadHelper || "PDF, JPG, or PNG up to 2 MB (Optional)";
   const submitButton = t?.submitButton || "Request Care Navigation";
   const successTitle = t?.successTitle || "Coordination Request Logged";
   const successDesc = t?.successDesc || `Your care requirement has been transmitted to our clinical dispatch desk (${AAPKA_LOGISTICS_EMAIL}). A personal Swasthya-Mitra coordinator will call you.`;
@@ -201,9 +236,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
-                  {serviceLabel}
+                  {serviceLabel} <span className="text-rose-500">*</span>
                 </label>
                 <select
+                  required
                   value={service}
                   onChange={(e) => setService(e.target.value)}
                   className="w-full py-2.5 px-3 rounded-lg bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 cursor-pointer"
@@ -219,7 +255,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
-                  {nameLabel}
+                  {nameLabel} <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -236,7 +272,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
-                  {contactLabel}
+                  {contactLabel} <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="tel"
@@ -253,15 +289,69 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
-                  {cityLabel}
+                  {cityLabel} <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
+                  required
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => {
+                    setCity(e.target.value);
+                    if (error) setError(null);
+                  }}
                   placeholder={cityPlaceholder}
                   className="w-full py-2.5 px-3 rounded-lg bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900"
                 />
+              </div>
+
+              {/* Optional Document Upload (Reports / Prescription) */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="booking-doc-upload" className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
+                    {uploadLabel}
+                  </label>
+                  <span className="text-[11px] font-medium text-zinc-400">{uploadOptionalTag}</span>
+                </div>
+                {!documentAttachment ? (
+                  <label
+                    htmlFor="booking-doc-upload"
+                    className="flex items-center justify-between gap-2.5 w-full py-2.5 px-3 rounded-lg bg-zinc-50 border border-dashed border-zinc-300 hover:border-zinc-400 text-xs text-zinc-600 cursor-pointer transition-colors"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Upload className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                      <span className="truncate">{uploadHelper}</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-white border border-zinc-200 text-[11px] font-semibold text-zinc-800 shrink-0">
+                      Browse
+                    </span>
+                    <input
+                      ref={fileInputRef}
+                      id="booking-doc-upload"
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*"
+                      onChange={handleFileChange}
+                      className="sr-only"
+                    />
+                  </label>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-zinc-50 border border-zinc-200 text-xs">
+                    <div className="flex items-center gap-2 min-w-0 text-zinc-800">
+                      <FileText className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                      <span className="font-medium truncate">{documentAttachment.filename}</span>
+                      <span className="text-zinc-400 shrink-0">
+                        ({Math.max(1, Math.round(documentAttachment.sizeBytes / 1024))} KB)
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRemoveFile}
+                      className="p-1 rounded text-zinc-400 hover:text-rose-600 cursor-pointer shrink-0"
+                      aria-label="Remove file"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -317,10 +407,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <span className="text-zinc-500 font-medium">Care Pathway:</span>
                 <span className="font-semibold text-zinc-900">{getPathwayName(service)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className={`flex justify-between ${documentAttachment ? 'border-b border-zinc-200/60 pb-1.5' : ''}`}>
                 <span className="text-zinc-500 font-medium">City / District:</span>
                 <span className="font-semibold text-zinc-900">{city || 'Location Logged'}</span>
               </div>
+              {documentAttachment && (
+                <div className="flex justify-between">
+                  <span className="text-zinc-500 font-medium">Attached Document:</span>
+                  <span className="font-semibold text-zinc-900 truncate max-w-[200px]">{documentAttachment.filename}</span>
+                </div>
+              )}
             </div>
 
             {/* Direct Escalation Options */}

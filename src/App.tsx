@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { NetworkPage } from './pages/NetworkPage';
 import { TeamPage } from './pages/TeamPage';
+import { MediaPage } from './pages/MediaPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
@@ -85,6 +86,10 @@ export function App() {
           <Route 
             path="/team" 
             element={<TeamPage />} 
+          />
+          <Route 
+            path="/media" 
+            element={<MediaPage />} 
           />
           <Route 
             path="/founders" 

@@ -4,6 +4,13 @@
  * Lead dispatcher service via Web3Forms Access Key: 6721ff9b-dd8f-415c-aa20-a4650555cf87
  */
 
+export interface LeadDocumentAttachment {
+  filename: string;
+  contentType: string;
+  base64Content: string;
+  sizeBytes: number;
+}
+
 export interface ClinicalCoordinationLead {
   fullName: string;
   contact: string;
@@ -11,6 +18,7 @@ export interface ClinicalCoordinationLead {
   servicePathway: string;
   notes?: string;
   source?: string;
+  documentAttachment?: LeadDocumentAttachment;
 }
 
 export interface LeadSubmissionResult {
@@ -24,6 +32,47 @@ export const AAPKA_LOGISTICS_EMAIL = "logistics.aapka@gmail.com";
 export const AAPKA_HELPLINE_PHONE = "+91 8860880044";
 export const AAPKA_WHATSAPP_PHONE = "+91 9667033044";
 export const WEB3FORMS_ACCESS_KEY = "6721ff9b-dd8f-415c-aa20-a4650555cf87";
+
+export const MAX_DOCUMENT_BYTES = 2 * 1024 * 1024; // 2 MB limit matching GoDaddy email gateway constraints
+export const ALLOWED_DOCUMENT_TYPES = [
+  'application/pdf',
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp'
+];
+
+/**
+ * Validates and converts an optional medical report / prescription file into base64 metadata.
+ */
+export async function readLeadDocumentAttachment(file: File): Promise<LeadDocumentAttachment> {
+  if (file.size > MAX_DOCUMENT_BYTES) {
+    throw new Error('Document size must be 2 MB or less. Please choose a smaller PDF or image.');
+  }
+  const lowerName = file.name.toLowerCase();
+  const hasAllowedExt = /\.(pdf|jpe?g|png|webp)$/.test(lowerName);
+  if (file.type && !ALLOWED_DOCUMENT_TYPES.includes(file.type) && !hasAllowedExt) {
+    throw new Error('Please upload a PDF, JPG, PNG, or WEBP document.');
+  }
+
+  const base64Content = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('Unable to read selected document.'));
+    reader.readAsDataURL(file);
+  });
+
+  return {
+    filename: file.name,
+    contentType: file.type || (lowerName.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+    base64Content,
+    sizeBytes: file.size
+  };
+}
 
 /**
  * Builds a professionally formatted email payload with clean proper writing
@@ -43,6 +92,9 @@ export function buildCoordinationEmailPayload(lead: ClinicalCoordinationLead) {
   const locationText = lead.city?.trim() || "Location Not Specified";
   const patientName = lead.fullName.trim();
   const pathway = lead.servicePathway.trim();
+  const docLabel = lead.documentAttachment
+    ? `${lead.documentAttachment.filename} (${Math.max(1, Math.round(lead.documentAttachment.sizeBytes / 1024))} KB)`
+    : '';
 
   // Formal clinical dispatch narrative
   const executiveSummary = 
@@ -55,7 +107,7 @@ PATIENT INFORMATION:
 • Contact / WhatsApp  : ${cleanPhone}
 • City / District     : ${locationText}
 • Care Pathway        : ${pathway}
-${lead.notes ? `• Clinical Notes      : ${lead.notes.trim()}\n` : ''}
+${docLabel ? `• Uploaded Document   : ${docLabel}\n` : ''}${lead.notes ? `• Clinical Notes      : ${lead.notes.trim()}\n` : ''}
 RESPONSE PROTOCOL:
 • SLA Protocol        : Dedicated Swasthya-Mitra Callback (< 15 Minutes)
 • Dispatch Timestamp  : ${nowIST}
@@ -75,6 +127,7 @@ Direct WhatsApp: https://wa.me/${waNumber}`;
     "Contact Telephone": cleanPhone,
     "City / District / Region": locationText,
     "Required Care Pathway": pathway,
+    ...(docLabel ? { "Uploaded Document / Report": docLabel } : {}),
     ...(lead.notes?.trim() ? { "Patient Notes / Details": lead.notes.trim() } : {}),
     
     "Clinical Dispatch Brief": executiveSummary,
@@ -127,11 +180,17 @@ export function buildWhatsAppUrl(lead: ClinicalCoordinationLead): string {
 export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Promise<LeadSubmissionResult> {
   const payload = buildCoordinationEmailPayload(lead);
 
-  // 1. Audit trail in browser storage
+  // 1. Audit trail in browser storage (strip base64 binary so localStorage never overflows)
   try {
     const existing = JSON.parse(localStorage.getItem('aapka_leads_history') || '[]');
     existing.unshift({
-      ...lead,
+      fullName: lead.fullName,
+      contact: lead.contact,
+      city: lead.city,
+      servicePathway: lead.servicePathway,
+      notes: lead.notes,
+      source: lead.source,
+      attachmentName: lead.documentAttachment?.filename,
       submittedAt: new Date().toISOString()
     });
     localStorage.setItem('aapka_leads_history', JSON.stringify(existing.slice(0, 50)));
@@ -139,7 +198,46 @@ export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Pr
     // Non-fatal
   }
 
-  // 2. Primary: Direct Client-Side Web3Forms Dispatch
+  // Prefer server gateway first when an optional document file is attached so email gateway receives the file bytes
+  const tryApiGateway = async (): Promise<LeadSubmissionResult | null> => {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), lead.documentAttachment ? 10000 : 5000);
+
+      const apiRes = await fetch('/api/coordination', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          ...payload,
+          ...(lead.documentAttachment ? { _attachment: lead.documentAttachment } : {})
+        })
+      });
+      clearTimeout(timeout);
+
+      if (apiRes.ok) {
+        const data = await apiRes.json();
+        return {
+          success: true,
+          provider: data.provider || 'gateway',
+          message: data.message || 'Request recorded and dispatched.'
+        };
+      }
+    } catch (apiErr) {
+      console.warn('API route failed or timed out:', apiErr);
+    }
+    return null;
+  };
+
+  if (lead.documentAttachment) {
+    const gatewayResult = await tryApiGateway();
+    if (gatewayResult) return gatewayResult;
+  }
+
+  // 2. Primary (or fallback if attachment gateway unavailable): Direct Client-Side Web3Forms Dispatch
   try {
     const web3Payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
@@ -174,32 +272,10 @@ export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Pr
     console.warn('Client-side Web3Forms dispatch failed, trying serverless gateway:', web3Err);
   }
 
-  // 3. Secondary: Vercel Serverless Function Relay (/api/coordination)
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-
-    const apiRes = await fetch('/api/coordination', {
-      method: 'POST',
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    clearTimeout(timeout);
-
-    if (apiRes.ok) {
-      const data = await apiRes.json();
-      return { 
-        success: true, 
-        provider: data.provider || 'gateway',
-        message: data.message || 'Request recorded and dispatched.' 
-      };
-    }
-  } catch (apiErr) {
-    console.warn('API route failed or timed out:', apiErr);
+  // 3. Secondary: Serverless Relay (/api/coordination) when not already tried
+  if (!lead.documentAttachment) {
+    const gatewayResult = await tryApiGateway();
+    if (gatewayResult) return gatewayResult;
   }
 
   // 4. Fallback: Always return success so the user sees the confirmation and instant call/WhatsApp actions

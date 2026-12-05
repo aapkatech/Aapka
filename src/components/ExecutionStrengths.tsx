@@ -12,9 +12,9 @@ interface ExecutionStrengthsProps {
 export const ExecutionStrengths: React.FC<ExecutionStrengthsProps> = ({ t }) => {
   const defaultMetrics = [
     {
-      value: "15+",
+      value: "17+",
       label: "Active Cities",
-      sub: "Active care coordination network operating across 15+ cities in Bharat.",
+      sub: "Active care coordination network operating across 17+ cities in Bharat.",
       icon: MapPin,
       accent: "text-teal-700 bg-teal-50 border-teal-200/60"
     },

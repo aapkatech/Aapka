@@ -30,6 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
     { to: "/services", label: t?.services || (lang === 'hi' ? 'सेवाएं' : 'Services') },
     { to: "/why-aapka", label: t?.testimonials || (lang === 'hi' ? 'AAPKA ही क्यों?' : 'Why Aapka') },
     { to: "/team", label: t?.team || (lang === 'hi' ? 'टीम' : 'Team') },
+    { to: "/media", label: t?.media || (lang === 'hi' ? 'मीडिया' : 'Media') },
     { to: "/contact", label: t?.contact || (lang === 'hi' ? 'संपर्क करें' : 'Contact Us') }
   ];
 

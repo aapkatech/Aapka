@@ -7,6 +7,7 @@ export interface Translations {
     services: string;
     testimonials: string;
     team: string;
+    media?: string;
     contact: string;
     network?: string;
     directSupport: string;
@@ -122,6 +123,9 @@ export interface Translations {
     contactPlaceholder: string;
     cityLabel: string;
     cityPlaceholder: string;
+    uploadLabel?: string;
+    uploadOptionalTag?: string;
+    uploadHelper?: string;
     submitButton: string;
     submittingButton: string;
     successTitle: string;
@@ -156,6 +160,7 @@ export const translations: Record<Language, Translations> = {
       services: "Services",
       testimonials: "Why Aapka",
       team: "Team",
+      media: "Media",
       contact: "Contact Us",
       network: "Global Network",
       directSupport: "Direct Support",
@@ -168,16 +173,16 @@ export const translations: Record<Language, Translations> = {
       subheadline: "Let us take care of you.",
       primaryCta: "Explore Our Global Network",
       secondaryCta: "How It Works →",
-      communitiesSupported: "15+ Cities",
-      villagesCovered: "1,000+ Gram Mitras",
+      communitiesSupported: "17+ Cities",
+      villagesCovered: "1,900+ Villages Covered",
       hospitalPartners: "250+ Vetted Hospital Partners",
       floatingCare: "24/7 Care Coordination",
       floatingCareSub: "Verified Swasthya-Mitras On Call",
       floatingVetted: "100% Vetted Medical Partners",
       downloadApp: "Download the App",
       connectLabel: "Connect",
-      govPartnerLine1: "Partnered with Ministry of Commerce and",
-      govPartnerLine2: "Ministry of Electronic and Information Technology"
+      govPartnerLine1: "Partnered with Ministry of Commerce",
+      govPartnerLine2: "Supported by Ministry of Electronics and IT"
     },
     pillars: {
       tag: "Our Foundation",
@@ -357,17 +362,17 @@ export const translations: Record<Language, Translations> = {
           image: "/awards/ficci-healthcare-photo.png"
         },
         {
-          id: "iim-kashipur",
-          title: "Scale UP Pitchathon — Uththistha 2024",
-          badge: "1st Runner-Up",
-          organization: "IIM Kashipur",
-          description: "Became first runner up among 70 startups at Scale UP pitchathon at Uththistha 2024, organized by IIM Kashipur.",
-          image: "/awards/iim-kashipur-photo.png"
+          id: "amba-bga",
+          title: "AMBA & BGA Business Excellence Awards",
+          badge: "First Runner-Up (Start-Up of the Year)",
+          organization: "AMBA & BGA Global Forum",
+          description: "Honored as First Runner-Up for Start-Up of the Year, spotlighting Aapka's scalable patient coordination and ethical healthcare model.",
+          image: ""
         }
       ]
     },
     footer: {
-      tagline: "Aapka is India's trusted healthcare access platform, connecting patients and families across 15+ cities and semi-urban communities with verified hospital networks, dedicated care navigators, and transparent pre-negotiated treatment rates.",
+      tagline: "Aapka is India's trusted healthcare access platform, connecting patients and families across 17+ cities and semi-urban communities with verified hospital networks, dedicated care navigators, and transparent pre-negotiated treatment rates.",
       company: "SP Rural India Services Private Limited",
       location: "Office No. 6, First Floor, Vishwakarma, ABES Engineering College",
       phone: "+91 9667033044",
@@ -397,13 +402,16 @@ export const translations: Record<Language, Translations> = {
     booking: {
       title: "Access Clinical Coordination",
       subtitle: "Submit your requirement. A dedicated Swasthya-Mitra coordinator will contact you.",
-      serviceLabel: "Required Care Pathway",
-      nameLabel: "Full Name of Patient / Guardian",
+      serviceLabel: "Required Care Pathway *",
+      nameLabel: "Full Name of Patient / Guardian *",
       namePlaceholder: "e.g. Rahul Sharma",
-      contactLabel: "Phone Number / WhatsApp",
+      contactLabel: "Phone Number / WhatsApp *",
       contactPlaceholder: "10-digit mobile number",
-      cityLabel: "City / District",
+      cityLabel: "City / District *",
       cityPlaceholder: "e.g. Meerut, Bulandshahr, Delhi NCR",
+      uploadLabel: "Upload Document (Reports / Prescription)",
+      uploadOptionalTag: "Optional",
+      uploadHelper: "PDF, JPG, or PNG up to 2 MB (Optional)",
       submitButton: "Request Care Navigation",
       submittingButton: "Initiating Coordination...",
       successTitle: "Coordination Request Logged",
@@ -420,7 +428,7 @@ export const translations: Record<Language, Translations> = {
     testimonials: {
       tag: "Why Aapka",
       title: "Why Families Choose Aapka",
-      subtitle: "Authentic accounts from patients and families who received transparent pricing, dedicated hospital guidance, and compassionate care through Aapka across 15+ cities.",
+      subtitle: "Authentic accounts from patients and families who received transparent pricing, dedicated hospital guidance, and compassionate care through Aapka across 17+ cities.",
       verifiedBadge: "Verified Patient",
       items: [
         {
@@ -494,6 +502,7 @@ export const translations: Record<Language, Translations> = {
       services: "सेवाएं",
       testimonials: "AAPKA ही क्यों?",
       team: "टीम",
+      media: "मीडिया",
       contact: "संपर्क करें",
       network: "अस्पताल नेटवर्क",
       directSupport: "24/7 सहायता",
@@ -506,16 +515,16 @@ export const translations: Record<Language, Translations> = {
       subheadline: "आपकी देखभाल, हमारी ज़िम्मेदारी।",
       primaryCta: "हमारा हेल्थकेयर नेटवर्क देखें",
       secondaryCta: "यह कैसे काम करता है →",
-      communitiesSupported: "15+ शहर",
-      villagesCovered: "1,000+ ग्राम मित्र",
+      communitiesSupported: "17+ शहर",
+      villagesCovered: "1,900+ गाँव कवर",
       hospitalPartners: "250+ सत्यापित अस्पताल भागीदार",
       floatingCare: "24/7 स्वास्थ्य मार्गदर्शन",
       floatingCareSub: "सत्यापित स्वास्थ्य-मित्र सदैव उपलब्ध",
       floatingVetted: "100% सत्यापित चिकित्सा भागीदार",
       downloadApp: "ऐप डाउनलोड करें",
       connectLabel: "संपर्क करें",
-      govPartnerLine1: "वाणिज्य मंत्रालय (Ministry of Commerce) एवं",
-      govPartnerLine2: "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) के साथ भागीदार"
+      govPartnerLine1: "वाणिज्य मंत्रालय (Ministry of Commerce) के साथ भागीदार",
+      govPartnerLine2: "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) द्वारा समर्थित"
     },
     pillars: {
       tag: "हमारी प्रतिबद्धता",
@@ -695,17 +704,17 @@ export const translations: Record<Language, Translations> = {
           image: "/awards/ficci-healthcare-photo.png"
         },
         {
-          id: "iim-kashipur",
-          title: "स्केल-अप पिचथॉन — उत्तिष्ठ 2024",
-          badge: "प्रथम उपविजेता (1st Runner-Up)",
-          organization: "आईआईएम काशीपुर",
-          description: "आईआईएम काशीपुर द्वारा आयोजित उत्तिष्ठ 2024 के स्केल-अप पिचथॉन में 70 स्टार्टअप्स के बीच प्रथम उपविजेता।",
-          image: "/awards/iim-kashipur-photo.png"
+          id: "amba-bga",
+          title: "एएमबीए और बीजीए बिज़नेस एक्सीलेंस अवार्ड्स",
+          badge: "प्रथम उपविजेता (स्टार्ट-अप ऑफ द ईयर)",
+          organization: "AMBA & BGA ग्लोबल फोरम",
+          description: "पारदर्शी और भरोसेमंद स्वास्थ्य सेवा मॉडल के लिए स्टार्ट-अप ऑफ द ईयर (प्रथम उपविजेता) से सम्मानित।",
+          image: ""
         }
       ]
     },
     footer: {
-      tagline: "आपका (Aapka) 15+ शहरों और उभरते कस्बों में मरीजों और परिवारों को सत्यापित अस्पताल नेटवर्क, समर्पित केयर समन्वयकों और पारदर्शी दरों से जोड़ने वाला भारत का विश्वसनीय स्वास्थ्य सेवा मंच है।",
+      tagline: "आपका (Aapka) 17+ शहरों और उभरते कस्बों में मरीजों और परिवारों को सत्यापित अस्पताल नेटवर्क, समर्पित केयर समन्वयकों और पारदर्शी दरों से जोड़ने वाला भारत का विश्वसनीय स्वास्थ्य सेवा मंच है।",
       company: "एसपी रूरल इंडिया सर्विसेज प्राइवेट लिमिटेड",
       location: "ऑफिस नं. 6, प्रथम तल, विश्वकर्मा, एबीईएस इंजीनियरिंग कॉलेज",
       phone: "+91 9667033044",
@@ -735,13 +744,16 @@ export const translations: Record<Language, Translations> = {
     booking: {
       title: "स्वास्थ्य समन्वय सहायता",
       subtitle: "कृपया अपनी आवश्यकता दर्ज करें। हमारे केयर-कोऑर्डिनेटर (स्वास्थ्य-मित्र) आपसे संपर्क करेंगे।",
-      serviceLabel: "आवश्यक स्वास्थ्य सेवा",
-      nameLabel: "मरीज या अभिभावक का नाम",
+      serviceLabel: "आवश्यक स्वास्थ्य सेवा *",
+      nameLabel: "मरीज या अभिभावक का नाम *",
       namePlaceholder: "उदा. राहुल शर्मा",
-      contactLabel: "फोन नंबर / व्हाट्सएप",
+      contactLabel: "फोन नंबर / व्हाट्सएप *",
       contactPlaceholder: "10 अंकों का मोबाइल नंबर",
-      cityLabel: "शहर या जिला",
+      cityLabel: "शहर या जिला *",
       cityPlaceholder: "उदा. मेरठ, बुलंदशहर, दिल्ली एनसीआर",
+      uploadLabel: "दस्तावेज़ अपलोड करें (रिपोर्ट / प्रिस्क्रिप्शन)",
+      uploadOptionalTag: "वैकल्पिक",
+      uploadHelper: "PDF, JPG या PNG अधिकतम 2 MB (वैकल्पिक)",
       submitButton: "सहायता अनुरोध भेजें",
       submittingButton: "अनुरोध दर्ज हो रहा है...",
       successTitle: "अनुरोध सफलतापूर्वक प्राप्त हुआ",
@@ -758,7 +770,7 @@ export const translations: Record<Language, Translations> = {
     testimonials: {
       tag: "AAPKA ही क्यों?",
       title: "परिवार 'आपका' को क्यों चुनते हैं?",
-      subtitle: "15+ शहरों में 'आपका' केयर समन्वयकों द्वारा पारदर्शी दरों और अस्पताल सहायता से उपचार कराने वाले मरीजों और परिवारों के वास्तविक अनुभव।",
+      subtitle: "17+ शहरों में 'आपका' केयर समन्वयकों द्वारा पारदर्शी दरों और अस्पताल सहायता से उपचार कराने वाले मरीजों और परिवारों के वास्तविक अनुभव।",
       verifiedBadge: "सत्यापित मरीज",
       items: [
         {

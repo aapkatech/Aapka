@@ -19,7 +19,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ onOpenBooking, t }) =>
   const networkMetrics = [
     { label: "Partner Hospitals", val: "250+", sub: "Govt, empanelled & private facilities" },
     { label: "Patients Protected", val: "1,270+", sub: "₹4.1 Cr+ patient savings achieved" },
-    { label: "Cities Across Bharat", val: "15+", sub: "Regional care navigation nodes" },
+    { label: "Cities Across Bharat", val: "17+", sub: "Regional care navigation nodes" },
     { label: "Average Staging ETA", val: "< 35 min", sub: "Pre-arrival casualty notification" }
   ];
 
@@ -139,7 +139,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ onOpenBooking, t }) =>
             <span className="text-xs uppercase font-semibold tracking-wider text-sky-700">Institutional Empanelment</span>
             <h3 className="text-xl sm:text-2xl font-semibold font-serif text-slate-900">Represent a hospital or diagnostic laboratory?</h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              Partner with Aapka to expand patient footfall across 15+ cities and enable pre-coordinated casualty admissions.
+              Partner with Aapka to expand patient footfall across 17+ cities and enable pre-coordinated casualty admissions.
             </p>
           </div>
 

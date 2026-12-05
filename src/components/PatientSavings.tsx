@@ -40,13 +40,13 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
       <div className="absolute -bottom-16 -left-20 w-80 h-80 bg-sky-200/15 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-4 sm:space-y-5">
         {/* Section Header */}
-        <div className="max-w-3xl space-y-1.5">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18]">
+        <div className="space-y-1.5">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18] lg:whitespace-nowrap">
             {isHi
               ? 'हर घंटा कीमती है, हर रुपया सुरक्षित है।'
               : 'Every Hour Counts. Every Rupee Protected.'}
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="max-w-3xl text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             {isHi
               ? `वार्षिक ₹1.64 करोड़ (₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')}/घंटा) की निरंतर गति से बचत। अब तक 1,270+ मरीजों के ₹4.1 करोड़ से अधिक के चिकित्सा खर्च सुरक्षित।`
               : `Aapka saves patients ₹1.64 Crores per year (~₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')}/hour). Over ₹4.1 Crores in cumulative medical expenses saved across 1,270+ patients.`}

@@ -35,8 +35,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking, lang = 'en', 
         onOpenBooking={onOpenBooking} 
       />
 
-      {/* 4. Direct WhatsApp Helpline & Support Section (9667033044) */}
-      <WhatsAppContactSection />
+      {/* 4. Direct WhatsApp & 24/7 Care Guidance Section */}
+      <WhatsAppContactSection onOpenBooking={onOpenBooking} />
 
       {/* 5. Awards & National Recognition (Ceremony photos & Light Modal) */}
       <QuietProof t={t?.proof} />

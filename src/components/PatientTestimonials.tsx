@@ -91,8 +91,8 @@ export const PatientTestimonials: React.FC<PatientTestimonialsProps> = ({
 
   const sectionTitle = t?.title || (lang === 'hi' ? 'परिवार "आपका" को क्यों चुनते हैं?' : 'Why Families Choose Aapka');
   const sectionSubtitle = t?.subtitle || (lang === 'hi' 
-    ? '15+ शहरों में आपका केयर समन्वयकों द्वारा सही समय और पारदर्शी खर्च पर उपचार कराने वाले परिवारों के वास्तविक अनुभव।'
-    : 'Authentic accounts from patients and families guided through complex treatments with verified hospitals by Aapka across 15+ cities.');
+    ? '17+ शहरों में आपका केयर समन्वयकों द्वारा सही समय और पारदर्शी खर्च पर उपचार कराने वाले परिवारों के वास्तविक अनुभव।'
+    : 'Authentic accounts from patients and families guided through complex treatments with verified hospitals by Aapka across 17+ cities.');
 
   return (
     <section id="why-aapka" className="py-2 sm:py-4 bg-transparent border-b-0 relative overflow-hidden">

@@ -18,13 +18,13 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
   const preHeadline = t?.preHeadline;
   const headline = t?.headline || "India's Trusted Healthcare Platform.";
   const subheadline = t?.subheadline || "Let us take care of you.";
-  const communitiesSupported = t?.communitiesSupported || "15+ Cities";
-  const villagesCovered = t?.villagesCovered || "1,000+ Gram Mitras";
+  const communitiesSupported = t?.communitiesSupported || "17+ Cities";
+  const villagesCovered = t?.villagesCovered || "1,900+ Villages Covered";
   const hospitalPartners = t?.hospitalPartners || "250+ Vetted Hospital Partners";
   const downloadApp = t?.downloadApp || "Download the App";
   const connectLabel = t?.connectLabel || "Connect";
-  const govPartnerLine1 = t?.govPartnerLine1 || "Partnered with Ministry of Commerce and";
-  const govPartnerLine2 = t?.govPartnerLine2 || "Ministry of Electronic and Information Technology";
+  const govPartnerLine1 = t?.govPartnerLine1 || "Partnered with Ministry of Commerce";
+  const govPartnerLine2 = t?.govPartnerLine2 || "Supported by Ministry of Electronics and IT";
 
   const isIOS = isIOSDevice();
   const appStoreUrl = getAppStoreUrl();
@@ -167,7 +167,7 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
               </div>
             </div>
 
-            {/* Micro-Trust Signals: 15+ Cities, 1,000+ Gram Mitras, 250+ Vetted Hospital Partners */}
+            {/* Micro-Trust Signals: 17+ Cities, 1,900+ Villages Covered, 250+ Vetted Hospital Partners */}
             <div className="pt-2 sm:pt-3 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm font-medium text-slate-600">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
@@ -187,20 +187,21 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
 
             </div>
 
-            {/* Official Government Partnership (2 Lines, Spread to Anchor and Cover the Space) */}
+            {/* Official Government Partnerships (2 Separate Bullets) */}
             <div className="pt-3 sm:pt-4 mt-auto">
-              <div className="p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-sky-200/80 shadow-xs relative overflow-hidden">
+              <div className="p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-sky-200/80 shadow-xs relative overflow-hidden space-y-1.5">
                 <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
                 <div className="flex items-start gap-2.5">
                   <span className="inline-block w-2 h-2 rounded-full bg-emerald-600 shrink-0 mt-1.5 animate-pulse" />
-                  <div className="text-xs sm:text-[13px] text-slate-700 font-medium leading-relaxed">
-                    <span className="font-semibold text-slate-900 block">
-                      {govPartnerLine1}
-                    </span>
-                    <span className="text-slate-600 block">
-                      {govPartnerLine2}
-                    </span>
-                  </div>
+                  <span className="text-xs sm:text-[13px] font-semibold text-slate-900 leading-snug">
+                    {govPartnerLine1}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-600 shrink-0 mt-1.5" />
+                  <span className="text-xs sm:text-[13px] font-semibold text-slate-800 leading-snug">
+                    {govPartnerLine2}
+                  </span>
                 </div>
               </div>
             </div>
