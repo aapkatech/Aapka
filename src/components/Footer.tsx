@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
 
   const tagline = t?.tagline || "Aapka is India's trusted healthcare access platform, connecting patients and families across 15+ cities and semi-urban communities with verified hospital networks, dedicated care navigators, and transparent pre-negotiated treatment rates.";
   const company = t?.company || "SP Rural India Services Private Limited";
-  const location = t?.location || "201 Convention Centre, JNU New Delhi, 110067";
+  const location = t?.location || "Office No. 6, First Floor, Vishwakarma, ABES Engineering College";
   const phone = t?.phone || "+91 8860880044";
   const email = t?.email || "Info@Aapka.co.in";
   const carePathwaysTitle = t?.carePathwaysTitle || "Care Pathways";

@@ -39,8 +39,8 @@ export const LeadershipTeam: React.FC = () => {
       name: "Yudhishthir Sharma",
       role: "Founder & CTO",
       linkedin: "https://www.linkedin.com/in/yudhishthir-sharma/",
-      image: "/founders/yudhishthir-sharma.webp",
-      fallbackImage: "/founders/yudhishthir-sharma.jpg",
+      image: "/founders/yudhishthir-sharma-2026.webp",
+      fallbackImage: "/founders/yudhishthir-sharma-2026.jpg",
       bio: "Architects the hospital-matching engine, offline-first mobile tools for Gram Mitras, and longitudinal patient tracking systems.",
       responsibilities: [
         "Leads technology, data & product development",

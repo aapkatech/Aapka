@@ -129,8 +129,8 @@ export const TeamPage: React.FC = () => {
     {
       name: "Yudhishthir Sharma",
       role: "Co-Founder & Chief Technology Officer (CTO)",
-      image: "/founders/yudhishthir-sharma.webp",
-      fallbackImage: "/founders/yudhishthir-sharma.jpg",
+      image: "/founders/yudhishthir-sharma-2026.webp",
+      fallbackImage: "/founders/yudhishthir-sharma-2026.jpg",
       linkedin: "https://www.linkedin.com/in/yudhishthir-sharma/",
       email: "yudhishthir@aapka.co.in",
       bio: "Alumnus of Aston University (UK) with global engineering leadership at Qualcomm and HCL Technologies. Architects Aapka's low-bandwidth mobile applications, automated hospital matching engine, and DPDP-compliant longitudinal patient health records for rural Bharat."

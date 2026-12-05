@@ -125,7 +125,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               <div className="space-y-2">
                 <h4 className="font-semibold text-slate-900 text-sm">5. Grievance Redressal</h4>
                 <p>
-                  For data rectification, revocation of consent, or privacy inquiries, contact our Data Grievance Officer at <strong>prabal@aapka.co.in</strong> or write to: SP Rural India Services Private Limited, 201 Convention Centre, JNU New Delhi, 110067.
+                  For data rectification, revocation of consent, or privacy inquiries, contact our Data Grievance Officer at <strong>prabal@aapka.co.in</strong> or write to: SP Rural India Services Private Limited, Office No. 6, First Floor, Vishwakarma, ABES Engineering College.
                 </p>
               </div>
             </>

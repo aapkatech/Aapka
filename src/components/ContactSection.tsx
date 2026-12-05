@@ -154,7 +154,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Registered Office</p>
                     <p className="text-xs text-slate-700 leading-relaxed font-medium">
-                      201 Convention Centre, JNU New Delhi, 110067
+                      Office No. 6, First Floor, Vishwakarma, ABES Engineering College
                     </p>
                     <p className="text-[11px] text-slate-500">SP Rural India Services Private Limited</p>
                   </div>
