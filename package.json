@@ -13,7 +13,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "node server.js",
+    "deploy:godaddy": "node scripts/deploy-godaddy.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

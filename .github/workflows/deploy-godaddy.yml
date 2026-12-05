@@ -1,0 +1,68 @@
+name: Build and Publish to GoDaddy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: godaddy-prod-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Production Vite build
+        run: npm run build
+
+  deploy-godaddy:
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    env:
+      GDDY_PAT: ${{ secrets.GDDY_PAT }}
+      GODADDY_APP_ID: ${{ vars.GODADDY_APP_ID || secrets.GODADDY_APP_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check GoDaddy PAT configuration
+        id: check_auth
+        run: |
+          if [ -n "$GDDY_PAT" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GDDY_PAT GitHub secret is not set yet. Add GDDY_PAT in Settings -> Secrets and variables -> Actions to enable automatic GoDaddy live publishing."
+          fi
+
+      - name: Install GoDaddy CLI (gddy)
+        if: steps.check_auth.outputs.configured == 'true'
+        run: |
+          curl -fsSL https://github.com/godaddy/cli/releases/latest/download/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Sync GitHub main and Publish to GoDaddy
+        if: steps.check_auth.outputs.configured == 'true'
+        run: node scripts/deploy-godaddy.mjs
