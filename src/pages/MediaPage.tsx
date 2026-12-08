@@ -118,6 +118,73 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
+  // Featured Global, Ministerial & National Recognition Photography (9-Card Curated Showcase)
+  const featuredCoveragePhotos = [
+    {
+      id: "amba-winning",
+      title: "AMBA & BGA Startup of the Year Award — Winner",
+      caption: "Prabal Pratap Singh (Goa Institute of Management) honored on stage at the AMBA & BGA Business Excellence Awards in London, UK.",
+      tag: "AMBA Winning",
+      image: "/media/amba-winning.webp"
+    },
+    {
+      id: "techbbq-copenhagen",
+      title: "Represented India at TechBBQ, Copenhagen (Denmark)",
+      caption: "Showcasing Aapka's rural and tribal healthcare infrastructure on the international stage at TechBBQ in Copenhagen, Denmark.",
+      tag: "Copenhagen, Denmark",
+      image: "/media/techbbq-copenhagen.webp"
+    },
+    {
+      id: "janhit-jagran-june-25",
+      title: "Dainik Jagran — Janhit Jagran Recognition (June 2025)",
+      caption: "Certificate of Recognition awarded by Dainik Jagran under the Janhit Jagran initiative in June 2025 for SP Rural India Services Pvt. Ltd.",
+      tag: "June 2025",
+      image: "/media/janhit-jagran-june-2025.webp"
+    },
+    {
+      id: "fischer-impact-award",
+      title: "Fischer Medical Ventures — Strategic Leadership Impact Awards",
+      caption: "Prabal Pratap Singh (Founder & CEO, SP Rural India Services Pvt. Ltd.) honored at the Fischer GdPhD Strategic Leadership Impact Awards.",
+      tag: "Fischer Award",
+      image: "/media/fischer-impact-award.webp"
+    },
+    {
+      id: "techpreneur-2",
+      title: "Techpreneur 2.0 by Google, HDFC & BCG",
+      caption: "Recognized on stage at Techpreneur 2.0 organized by HDFC ERGO, Google, and Boston Consulting Group (BCG).",
+      tag: "Google · HDFC · BCG",
+      image: "/media/techpreneur-google-hdfc-bcg.webp"
+    },
+    {
+      id: "up-it-minister",
+      title: "Felicitated by UP Cabinet Minister Shri Sunil Kumar Sharma",
+      caption: "Felicitated by Shri Sunil Kumar Sharma, Hon'ble Cabinet Minister (Electronics & IT), Government of Uttar Pradesh, for Aapka's healthcare platform.",
+      tag: "Electronics & IT Minister",
+      image: "/media/up-it-minister-sunil-sharma.webp"
+    },
+    {
+      id: "sparkl-meity",
+      title: "Signing with SPARKL for Ministry of Electronics & IT",
+      caption: "Co-Founders Shruti Thakur and Prabal Pratap Singh during the official SPARKL grant signing under the Ministry of Electronics and Information Technology (MeitY).",
+      tag: "MeitY · SPARKL",
+      image: "/media/sparkl-meity-signing.webp"
+    },
+    {
+      id: "amba-non-european",
+      title: "Only Non-European Country Finalist at AMBA & BGA",
+      caption: "Official AMBA & BGA Startup of the Year Finalists booklet highlighting India (SmartGram — Goa Institute of Management) as the sole non-European country finalist alongside UK, Austria, France, and Spain.",
+      tag: "Only Non-European Country",
+      image: "/media/amba-only-non-european-finalist.webp"
+    },
+    {
+      id: "rotary-startup",
+      title: "Rotary Startup of the Year Award",
+      caption: "Co-Founders Shruti Thakur and Prabal Pratap Singh receiving the Rotary Startup of the Year trophy and Certificate of Award on stage.",
+      tag: "Rotary Startup of the Year",
+      image: "/media/rotary-startup-of-the-year.webp"
+    }
+  ];
+
   // Spacious Photo Archive
   const photoGallery = [
     {
@@ -173,19 +240,29 @@ export const MediaPage: React.FC = () => {
       organization: "HDFC ERGO • Google • BCG"
     },
     {
-      name: "Strategic Leadership Impact Award",
+      name: "Fischer GdPhD Strategic Leadership Impact Awards",
       badge: "Winner",
-      organization: "Prabal Pratap Singh Recognition"
+      organization: "Fischer Medical Ventures Ltd."
     },
     {
-      name: "Rotary Delhi Startup Awards",
+      name: "Rotary Startup of the Year",
       badge: "Startup of the Year",
-      organization: "Rotary Delhi"
+      organization: "Rotary Delhi Startup Awards"
     },
     {
-      name: "Janhit Jagran Business Award",
-      badge: "Winner",
+      name: "Janhit Jagran Certificate of Recognition",
+      badge: "June 2025",
       organization: "Dainik Jagran"
+    },
+    {
+      name: "Ministry of Electronics & IT — SPARKL Grant",
+      badge: "Official MoU & Signing",
+      organization: "MeitY Startup Hub · SPARKL"
+    },
+    {
+      name: "TechBBQ Copenhagen Showcase",
+      badge: "Represented India",
+      organization: "Copenhagen, Denmark"
     }
   ];
 
@@ -421,7 +498,7 @@ export const MediaPage: React.FC = () => {
 
       {/* 3. Large Photos & Ceremony Gallery */}
       {showPhotos && (
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-5">
+        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-6">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
               <Camera className="w-3.5 h-3.5" />
@@ -431,8 +508,55 @@ export const MediaPage: React.FC = () => {
               Photos &amp; Event Highlights
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Stage moments, hospital network visuals, and event photography — click any photo to inspect full resolution.
+              Global milestones, ministerial felicitations, and stage photography — click any photo to inspect full resolution.
             </p>
+          </div>
+
+          {/* Curated 9-Card Milestones & Global Recognition Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+            {featuredCoveragePhotos.map((photo) => (
+              <div
+                key={photo.id}
+                onClick={() => setSelectedPhoto({ src: photo.image, title: photo.title, caption: photo.caption })}
+                className="group rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-xl hover:border-sky-300 transition-all overflow-hidden cursor-zoom-in relative flex flex-col"
+              >
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 z-10" />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-950">
+                  <img
+                    src={photo.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-45"
+                    loading="lazy"
+                  />
+                  <img
+                    src={photo.image}
+                    alt={photo.title}
+                    className="relative z-[1] w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 z-[2]">
+                    <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-white text-[10.5px] font-semibold border border-white/15 shadow-xs">
+                      {photo.tag}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 right-3 z-[2] opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white bg-slate-950/75 px-2.5 py-1 rounded-md flex items-center gap-1 border border-white/10">
+                    <span>Zoom Photo</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </div>
+                </div>
+                <div className="p-5 sm:p-6 space-y-1.5 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug">
+                      {photo.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {photo.caption}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
