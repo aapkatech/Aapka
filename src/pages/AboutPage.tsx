@@ -150,35 +150,56 @@ export const AboutPage: React.FC = () => {
           {/* Precision Beveled Aura Top Rim Gradient */}
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
 
-          <div className="max-w-3xl space-y-3">
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18]">
-              Healthcare Guidance Built on Trust, Dignity, and Transparent Costs.
-            </h1>
-            
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Aapka is India's dedicated patient navigation and price protection platform. We stand beside families from the first doctor consultation to hospital discharge — ensuring you never face medical distress alone.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.18]">
+                Healthcare Guidance Built on Trust, Dignity, and Transparent Costs.
+              </h1>
+              
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                Aapka is India's dedicated patient navigation and price protection platform. We stand beside families from the first doctor consultation to hospital discharge — ensuring you never face medical distress alone.
+              </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm font-semibold text-slate-700">
-              <span className="flex items-center gap-1.5 text-sky-800">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                ₹4.1 Cr+ Patient Debt Prevented (1,270+ Patients)
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 text-sky-800">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                250+ Accredited Network Hospitals
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 text-sky-800">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                17+ Cities Across Bharat
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 text-sky-800">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                15,000+ Consultations Guided
-              </span>
+              <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm font-semibold text-slate-700">
+                <span className="flex items-center gap-1.5 text-sky-800">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                  ₹4.1 Cr+ Patient Debt Prevented (1,270+ Patients)
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-1.5 text-sky-800">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                  250+ Accredited Network Hospitals
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-1.5 text-sky-800">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                  17+ Cities Across Bharat
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-1.5 text-sky-800">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                  15,000+ Consultations Guided
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden border border-sky-200/80 shadow-md bg-slate-100 aspect-[16/10]">
+                <img
+                  src="/aapka-hospital.jpg"
+                  alt="Aapka Hospital Care Network Entrance"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white">
+                  <span className="text-xs font-semibold tracking-wide drop-shadow-xs">
+                    Aapka Verified Care Ecosystem
+                  </span>
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/90 text-sky-900">
+                    250+ Partner Hospitals
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

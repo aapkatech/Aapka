@@ -10,7 +10,9 @@ import {
   PhoneCall,
   Calendar,
   Sparkles,
-  FileText
+  FileText,
+  Play,
+  Globe
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -28,8 +30,23 @@ export const MediaPage: React.FC = () => {
     { id: 'podcasts', label: 'Podcasts & Talks' }
   ];
 
-  // Expanded "Featured in Leading National Media" Showcase (moved out of Home 10th ss)
-  const nationalMediaFeatures = [
+  // Expanded "Featured in Leading National & Global Media" Showcase
+  const nationalMediaFeatures: Array<{
+    outlet: string;
+    category: string;
+    headline: string;
+    summary: string;
+    accent: string;
+    url?: string;
+  }> = [
+    {
+      outlet: "AIM2Flourish (UN PRME)",
+      category: "Global Innovation Story",
+      headline: "Bridging Rural Gaps Through Affordable Healthcare",
+      summary: "Global case study profiling Aapka's blended 'phygital' care model connecting underserved families with verified hospitals, transparent treatment packages, and aligned UN SDGs 3, 8 & 10.",
+      accent: "from-emerald-500 to-sky-600",
+      url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare"
+    },
     {
       outlet: "Rajasthan Patrika",
       category: "Print & Regional Daily",
@@ -67,7 +84,23 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Press Clippings & Field Report Slots (spacious cards ready for high-res scans/images)
+  // Featured External Article (AIM2Flourish Innovation Case Study)
+  const featuredArticle = {
+    publication: "AIM2Flourish • UN PRME Showcase",
+    badge: "Featured Case Study",
+    title: "Bridging Rural Gaps Through Affordable Healthcare",
+    url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare",
+    institution: "Goa Institute of Management",
+    summary:
+      "Published on the global AIM2Flourish platform, this story examines how Aapka (SP Rural India Services Pvt. Ltd.) and founder Prabal Pratap Singh pair a blended phygital network with transparent pre-negotiated hospital tariffs—so families never delay critical care or resort to selling land and savings for avoidable medical markups.",
+    highlights: [
+      "SDG 3: Good Health & Well-Being",
+      "SDG 8: Decent Work & Economic Growth",
+      "SDG 10: Reduced Inequalities"
+    ]
+  };
+
+  // Press Clippings & Field Report Slots
   const pressReports = [
     {
       source: "Healthcare Transparency Feature",
@@ -83,8 +116,15 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Spacious Photo Archive (verified assets + large clean visual photo showcase slots)
+  // Spacious Photo Archive
   const photoGallery = [
+    {
+      id: "aapka-hospital-photo",
+      title: "Aapka Hospital Care Access & Network Presence",
+      caption: "Welcoming hospital entrance representing Aapka's trusted care ecosystem and verified patient admission desks across India.",
+      tag: "Healthcare Facility",
+      image: "/aapka-hospital.jpg"
+    },
     {
       id: "swati-rai-photo",
       title: "Swati Rai Award Ceremony — Sankalp Bharat Summit 2024",
@@ -146,6 +186,19 @@ export const MediaPage: React.FC = () => {
       organization: "Dainik Jagran"
     }
   ];
+
+  // Featured YouTube Podcast Episode
+  const featuredPodcast = {
+    show: "The Collaborative Canvas Podcast",
+    episode: "S1 E12 • Featured Video Podcast",
+    title: "Rural India Untapped Potential: In-Depth Discussion with Prabal Pratap Singh",
+    speaker: "Prabal Pratap Singh — Founder & CEO, Aapka",
+    summary:
+      "In-depth conversation on rural India's untapped healthcare and economic potential, grassroots digital infrastructure challenges, and empowering community and women entrepreneurs.",
+    youtubeUrl: "https://www.youtube.com/watch?v=1pYGa_Kv8dk&t=277s",
+    embedUrl: "https://www.youtube.com/embed/1pYGa_Kv8dk?start=277&rel=0",
+    startTimeLabel: "04:37 Highlight"
+  };
 
   // Spacious Podcasts & Conversations Showcase
   const podcastsAndTalks = [
@@ -260,7 +313,7 @@ export const MediaPage: React.FC = () => {
                 </div>
 
                 {/* Editorial Details */}
-                <div className="p-6 space-y-2.5 flex-1 flex flex-col justify-between">
+                <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug">
                       {item.headline}
@@ -269,9 +322,71 @@ export const MediaPage: React.FC = () => {
                       {item.summary}
                     </p>
                   </div>
+                  {item.url && (
+                    <div className="pt-2">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 transition-colors"
+                      >
+                        <span>Read Full Article</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Featured Global Case Study Article (AIM2Flourish) */}
+          <div className="rounded-3xl bg-gradient-to-br from-sky-50/80 via-white to-emerald-50/40 border border-sky-200/90 shadow-xs hover:shadow-md transition-all p-6 sm:p-8 relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-sky-500 to-blue-600" />
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>{featuredArticle.badge}</span>
+                  </span>
+                  <span className="text-xs font-semibold text-sky-800">
+                    {featuredArticle.publication} • {featuredArticle.institution}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+                  {featuredArticle.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {featuredArticle.summary}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {featuredArticle.highlights.map((tag, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="px-3 py-1 rounded-full bg-white border border-sky-200/80 text-xs font-semibold text-slate-700 shadow-2xs"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="shrink-0">
+                <a
+                  href={featuredArticle.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold text-sm tracking-tight shadow-md shadow-sky-600/20 hover:shadow-lg transition-all"
+                >
+                  <span>Read Article on AIM2Flourish</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* News Reports Sub-Section */}
@@ -313,11 +428,11 @@ export const MediaPage: React.FC = () => {
               Photos &amp; Event Highlights
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Stage moments, national healthcare summits, and event photography — click any photo to inspect full resolution.
+              Stage moments, hospital network visuals, and event photography — click any photo to inspect full resolution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {photoGallery.map((photo) => (
               <div
                 key={photo.id}
@@ -329,7 +444,7 @@ export const MediaPage: React.FC = () => {
                   <img
                     src={photo.image}
                     alt={photo.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover ${photo.id === 'aapka-hospital-photo' ? 'object-center' : 'object-top'} transition-transform duration-500 group-hover:scale-[1.03]`}
                     loading="lazy"
                   />
                   <div className="absolute top-3 left-3">
@@ -406,8 +521,68 @@ export const MediaPage: React.FC = () => {
               Podcasts &amp; Discussions
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Healthcare leadership sessions, interviews, and community discussions on equitable treatment navigation.
+              Watch our featured YouTube podcast episode alongside healthcare leadership sessions and discussions.
             </p>
+          </div>
+
+          {/* Featured YouTube Podcast Video Player */}
+          <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md transition-all overflow-hidden relative">
+            <div className="h-1 w-full bg-gradient-to-r from-rose-500 via-sky-500 to-indigo-600" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 bg-slate-950">
+                <div className="aspect-video w-full">
+                  <iframe
+                    src={featuredPodcast.embedUrl}
+                    title={featuredPodcast.title}
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 text-xs font-bold uppercase tracking-wider">
+                    <Play className="w-3 h-3 fill-rose-600" />
+                    <span>{featuredPodcast.episode}</span>
+                  </span>
+                  <span className="text-[11px] font-semibold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">
+                    {featuredPodcast.startTimeLabel}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                    {featuredPodcast.show}
+                  </p>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                    {featuredPodcast.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    {featuredPodcast.speaker}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {featuredPodcast.summary}
+                  </p>
+                </div>
+
+                <div className="pt-1">
+                  <a
+                    href={featuredPodcast.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors shadow-xs"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-white" />
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
