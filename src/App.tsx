@@ -12,7 +12,6 @@ import { TeamPage } from './pages/TeamPage';
 import { MediaPage } from './pages/MediaPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { TestimonialsPage } from './pages/TestimonialsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { translations, type Language } from './i18n/translations';
 
@@ -98,26 +97,6 @@ export function App() {
           <Route 
             path="/about" 
             element={<AboutPage />} 
-          />
-          <Route 
-            path="/why-aapka" 
-            element={
-              <TestimonialsPage 
-                lang={lang} 
-                t={t} 
-                onOpenBooking={handleOpenBooking} 
-              />
-            } 
-          />
-          <Route 
-            path="/testimonials" 
-            element={
-              <TestimonialsPage 
-                lang={lang} 
-                t={t} 
-                onOpenBooking={handleOpenBooking} 
-              />
-            } 
           />
           <Route 
             path="/contact" 

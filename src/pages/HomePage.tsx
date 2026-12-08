@@ -4,6 +4,7 @@ import { PatientSavings } from '../components/PatientSavings';
 import { WhyAapka } from '../components/WhyAapka';
 import { WhatsAppContactSection } from '../components/WhatsAppContactSection';
 import { QuietProof } from '../components/QuietProof';
+import { PatientTestimonials } from '../components/PatientTestimonials';
 import type { Language, Translations } from '../i18n/translations';
 
 interface HomePageProps {
@@ -38,8 +39,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking, lang = 'en', 
       {/* 4. Direct WhatsApp & 24/7 Care Guidance Section */}
       <WhatsAppContactSection onOpenBooking={onOpenBooking} />
 
-      {/* 5. Awards & National Recognition (Ceremony photos & Light Modal) */}
+      {/* 5. Awards Section */}
       <QuietProof t={t?.proof} />
+
+      {/* 6. Written Patient Testimonials (Final Home Section) */}
+      <PatientTestimonials
+        lang={lang}
+        t={t?.testimonials}
+        onOpenBooking={onOpenBooking}
+      />
     </div>
   );
 };

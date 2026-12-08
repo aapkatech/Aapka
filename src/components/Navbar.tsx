@@ -28,7 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
     { to: "/", label: t?.home || (lang === 'hi' ? 'होम' : 'Home') },
     { to: "/about", label: t?.about || (lang === 'hi' ? 'हमारे बारे में' : 'About') },
     { to: "/services", label: t?.services || (lang === 'hi' ? 'सेवाएं' : 'Services') },
-    { to: "/why-aapka", label: t?.testimonials || (lang === 'hi' ? 'AAPKA ही क्यों?' : 'Why Aapka') },
     { to: "/team", label: t?.team || (lang === 'hi' ? 'टीम' : 'Team') },
     { to: "/media", label: t?.media || (lang === 'hi' ? 'मीडिया' : 'Media') },
     { to: "/contact", label: t?.contact || (lang === 'hi' ? 'संपर्क करें' : 'Contact Us') }
@@ -51,11 +50,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
           <AapkaLogo variant="full" className="h-10 sm:h-11 lg:h-12 w-auto transition-transform group-hover:scale-[1.02]" />
         </Link>
 
-        {/* Center / Navigation Links: Services, Team, About, Contact */}
+        {/* Center / Navigation Links */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to || 
-              (link.to === '/why-aapka' && location.pathname === '/testimonials') ||
               (link.to === '/team' && location.pathname === '/founders');
             return (
               <Link 
@@ -154,7 +152,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
           <nav className="flex flex-col space-y-3 text-sm font-medium text-slate-700">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.to || 
-                (link.to === '/why-aapka' && location.pathname === '/testimonials') ||
                 (link.to === '/team' && location.pathname === '/founders');
               return (
                 <Link 

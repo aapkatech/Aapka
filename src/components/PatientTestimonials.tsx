@@ -10,8 +10,7 @@ interface PatientTestimonialsProps {
 
 export const PatientTestimonials: React.FC<PatientTestimonialsProps> = ({
   lang = 'en',
-  t,
-  onOpenBooking
+  t
 }) => {
   // Fallback 6 verified patient cases across Delhi NCR & North India
   const items = t?.items || [
@@ -95,12 +94,12 @@ export const PatientTestimonials: React.FC<PatientTestimonialsProps> = ({
     : 'Authentic accounts from patients and families guided through complex treatments with verified hospitals by Aapka across 17+ cities.');
 
   return (
-    <section id="why-aapka" className="py-2 sm:py-4 bg-transparent border-b-0 relative overflow-hidden">
+    <section id="testimonials" className="py-6 sm:py-7 lg:py-8 bg-transparent border-t border-sky-100/80 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         
-        {/* Section Header (2nd SS Tag removed per request) */}
+        {/* Section Header */}
         <div className="max-w-3xl mb-4 sm:mb-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-slate-900 tracking-tight leading-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.18]">
             {sectionTitle}
           </h2>
           <p className="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed">

@@ -15,8 +15,9 @@ import {
   Globe
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { VideoTestimonials } from '../components/testimonials/VideoTestimonials';
 
-type MediaTab = 'all' | 'news' | 'photos' | 'awards' | 'podcasts';
+type MediaTab = 'all' | 'news' | 'photos' | 'videos' | 'awards' | 'podcasts';
 
 export const MediaPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<MediaTab>('all');
@@ -26,6 +27,7 @@ export const MediaPage: React.FC = () => {
     { id: 'all', label: 'All Coverage' },
     { id: 'news', label: 'News Reports' },
     { id: 'photos', label: 'Photos & Gallery' },
+    { id: 'videos', label: 'Video Testimonials' },
     { id: 'awards', label: 'Awards' },
     { id: 'podcasts', label: 'Podcasts & Talks' }
   ];
@@ -218,6 +220,7 @@ export const MediaPage: React.FC = () => {
 
   const showNews = activeTab === 'all' || activeTab === 'news';
   const showPhotos = activeTab === 'all' || activeTab === 'photos';
+  const showVideos = activeTab === 'all' || activeTab === 'videos';
   const showAwards = activeTab === 'all' || activeTab === 'awards';
   const showPodcasts = activeTab === 'all' || activeTab === 'podcasts';
 
@@ -470,6 +473,9 @@ export const MediaPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {/* Video Testimonials (Videos Only, No Descriptions) */}
+      {showVideos && <VideoTestimonials />}
 
       {/* 4. Awards Spotlight */}
       {showAwards && (
