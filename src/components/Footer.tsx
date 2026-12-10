@@ -2,8 +2,7 @@ import React from 'react';
 import { ArrowUp, Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AapkaLogo } from './AapkaLogo';
-import { StoreBadgeIcon } from './StoreBadgeIcon';
-import { getAppStoreUrl, handleAppDownloadClick, isIOSDevice } from '../utils/appDownload';
+import { AppDownloadButton } from './AppDownloadButton';
 import type { Translations } from '../i18n/translations';
 
 interface FooterProps {
@@ -76,22 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
             </div>
 
             <div className="pt-1">
-              {(() => {
-                const isIOS = isIOSDevice();
-                const appStoreUrl = getAppStoreUrl();
-                return (
-                  <a
-                    href={appStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => handleAppDownloadClick(e, appStoreUrl)}
-                    className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 hover:text-teal-700 transition-colors"
-                  >
-                    <StoreBadgeIcon isIOS={isIOS} className="w-3.5 h-3.5 fill-current text-teal-600" />
-                    <span>{isIOS ? 'App Store • Download App' : 'Google Play • Download App'}</span>
-                  </a>
-                );
-              })()}
+              <AppDownloadButton variant="footer" />
             </div>
           </div>
 

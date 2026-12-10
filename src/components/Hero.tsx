@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, MapPin, Shield, PhoneCall, ChevronRight, MessageSquare } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppContactSection';
-import { StoreBadgeIcon } from './StoreBadgeIcon';
-import { getAppStoreUrl, handleAppDownloadClick, isIOSDevice } from '../utils/appDownload';
+import { AppDownloadButton } from './AppDownloadButton';
 import type { Translations } from '../i18n/translations';
 
 interface HeroProps {
@@ -26,9 +25,6 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
   const govPartnerLine1 = t?.govPartnerLine1 || "Partnered with Ministry of Commerce";
   const govPartnerLine2 = t?.govPartnerLine2 || "Supported by Ministry of Electronics and IT";
 
-  const isIOS = isIOSDevice();
-  const appStoreUrl = getAppStoreUrl();
-
   const whatsappNumber = "9667033044";
   const formattedWhatsApp = "+91 96670 33044";
   const helplineNumber = "8860880044";
@@ -36,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
   const whatsappUrl = `https://wa.me/91${whatsappNumber}?text=Hello%20Aapka%20Team%2C%20I%20would%20like%20to%20connect%20for%20healthcare%20guidance.`;
 
   return (
-    <section className="relative bg-transparent pt-1 pb-6 sm:pb-8 lg:pb-10 overflow-hidden">
+    <section className="relative bg-transparent pt-1 pb-6 sm:pb-8 lg:pb-10 overflow-x-clip">
       {/* Subtle architectural ambient aura wave glows */}
       <div className="absolute top-0 right-0 w-[600px] h-[550px] bg-gradient-to-bl from-cyan-200/25 via-sky-200/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute -bottom-20 -left-20 w-[450px] h-[450px] bg-gradient-to-tr from-sky-200/25 via-cyan-100/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
@@ -68,20 +64,12 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
 
             {/* Primary Actions: OS-Aware App Download + Connect Side-by-Side */}
             <div className="pt-2 relative sm:static flex flex-wrap items-center gap-3">
-              {/* Smart OS-Aware Download Button: App Store on iOS, Play Store on Android/Default */}
-              <a
-                href={appStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => handleAppDownloadClick(e, appStoreUrl)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-medium text-xs sm:text-sm tracking-tight shadow-xs hover:shadow transition-all group"
-              >
-                <StoreBadgeIcon
-                  isIOS={isIOS}
-                  className="w-4 h-4 fill-current text-teal-400 group-hover:scale-110 transition-transform shrink-0"
-                />
-                <span>{downloadApp}</span>
-              </a>
+              {/* App Store on iOS, Play Store on Android, iOS/Android Chooser on Desktop */}
+              <AppDownloadButton
+                label={downloadApp}
+                variant="hero"
+                onMenuOpen={() => setConnectOpen(false)}
+              />
 
               {/* Premium Connect Action right next to Download App */}
               <div 
