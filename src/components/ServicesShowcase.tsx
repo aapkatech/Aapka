@@ -9,17 +9,15 @@ import {
   ShieldCheck,
   Stethoscope,
   FileCheck,
-  ArrowRight,
   CheckCircle2
 } from 'lucide-react';
 import type { Translations } from '../i18n/translations';
 
 interface ServicesShowcaseProps {
-  onSelectService?: (serviceId: string) => void;
   t?: Translations['services'];
 }
 
-export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onSelectService, t }) => {
+export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ t }) => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'hospital' | 'home'>('all');
 
   const iconMap: Record<string, React.ElementType> = {
@@ -215,8 +213,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onSelectServ
             return (
               <article
                 key={service.id}
-                onClick={() => onSelectService?.(service.id)}
-                className="group relative rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 hover:border-sky-400 shadow-[0_4px_24px_-4px_rgba(2,132,199,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(2,132,199,0.14)] transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
+                className="group relative rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 hover:border-sky-300 shadow-[0_4px_24px_-4px_rgba(2,132,199,0.06)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 {/* Precision Beveled Aura Top Rim Gradient */}
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 z-10" />
@@ -268,17 +265,6 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onSelectServ
                         </span>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Bottom Interactive CTA Strip */}
-                  <div className="pt-4 border-t border-sky-100 flex items-center justify-between">
-                    <span className="text-xs font-bold text-sky-700 group-hover:text-sky-900 flex items-center gap-1.5 transition-colors">
-                      <span>Request Assistance</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">
-                      17+ Cities
-                    </span>
                   </div>
                 </div>
               </article>

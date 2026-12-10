@@ -68,7 +68,6 @@ export function App() {
             path="/services" 
             element={
               <ServicesPage 
-                onSelectService={handleOpenBooking} 
                 t={t.services} 
               />
             } 
