@@ -1,6 +1,7 @@
 export const ANNUAL_SAVINGS_RUPEES = 16_400_000; // ₹1.64 Crores per year (derived from ₹4.1 Cr lifetime over 2.5 yrs)
-export const TOTAL_LIFETIME_SAVINGS_RUPEES = 41_000_000; // ₹4.1 Crores cumulative total saved
-export const TOTAL_PATIENTS_SAVED = 1_270; // 1,270 patients saved from debt
+export const TOTAL_LIFETIME_SAVINGS_RUPEES = 41_000_000; // ₹4.1 Crores baseline anchored at LIFETIME_ANCHOR_MS
+export const LIFETIME_ANCHOR_MS = Date.UTC(2026, 11, 10, 9, 30, 0); // 10 Dec 2026, 15:00:00 IST (hourly rollover anchor)
+export const TOTAL_PATIENTS_SAVED = 1_270; // 1,270+ patients saved from debt
 export const TOTAL_PATIENTS_CONSULTED = 15_000; // 15,000+ total patient consultations
 
 const MS_PER_HOUR = 3_600_000;
@@ -29,7 +30,7 @@ export function getHoursInYear(year: number): number {
   return Math.round((nextStart - start) / MS_PER_HOUR);
 }
 
-/** Computes synchronized hourly rate, year-to-date savings, and lifetime total as of `now`. */
+/** Computes synchronized hourly rate, year-to-date savings, and permanently incrementing lifetime total as of `now`. */
 export function getSavingsSnapshot(now: Date = new Date()): SavingsSnapshot {
   const currentYear = now.getFullYear();
   const hoursInYear = getHoursInYear(currentYear);
@@ -48,8 +49,13 @@ export function getSavingsSnapshot(now: Date = new Date()): SavingsSnapshot {
   const yearProgress = Math.min(1, completedHoursThisYear / hoursInYear);
   const ytdSavedRupees = Math.round(completedHoursThisYear * hourlyRate);
 
-  // Lifetime cumulative savings anchored at ₹4.1 Cr baseline with live hourly progression
-  const lifetimeSavedRupees = TOTAL_LIFETIME_SAVINGS_RUPEES + currentHourAccumulated;
+  // Permanently add the hourly savings amount after every completed hour since the anchor timestamp
+  const completedHoursSinceAnchor = Math.max(
+    0,
+    Math.floor((now.getTime() - LIFETIME_ANCHOR_MS) / MS_PER_HOUR)
+  );
+  const lifetimeSavedRupees =
+    TOTAL_LIFETIME_SAVINGS_RUPEES + Math.round(completedHoursSinceAnchor * hourlyRate);
 
   const formattedDateEn = now.toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -85,7 +91,7 @@ export function formatCrores(rupees: number): string {
   return (rupees / 10_000_000).toFixed(2);
 }
 
-/** Formats an integer rupee figure using the Indian numbering system (e.g. 4,10,00,000). */
+/** Formats an integer rupee figure using the Indian numbering system (e.g. 4,10,01,872). */
 export function formatINR(rupees: number): string {
   return new Intl.NumberFormat('en-IN').format(rupees);
 }

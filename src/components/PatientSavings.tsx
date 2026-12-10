@@ -3,6 +3,7 @@ import { Clock, TrendingUp, ShieldCheck } from 'lucide-react';
 import {
   getSavingsSnapshot,
   formatCrores,
+  formatINR,
   type SavingsSnapshot,
 } from '../utils/savingsTelemetry';
 import { DialRingSvg } from './savings/DialRingSvg';
@@ -17,7 +18,7 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
   const isHi = lang === 'hi';
   const [snapshot, setSnapshot] = useState<SavingsSnapshot>(() => getSavingsSnapshot());
 
-  // High-frequency telemetry tick: keeps the hourly 60-minute dial and accumulation live
+  // Live telemetry tick: advances hourly dial and adds completed hourly savings automatically
   useEffect(() => {
     const id = window.setInterval(() => {
       setSnapshot(getSavingsSnapshot());
@@ -29,6 +30,9 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
   const formattedSeconds = String(snapshot.secondsIntoMinute).padStart(2, '0');
   const ytdCr = formatCrores(snapshot.ytdSavedRupees);
   const lifetimeCr = formatCrores(snapshot.lifetimeSavedRupees);
+  const hourlyFormatted = formatINR(snapshot.hourlyRateRounded);
+  const ytdExactFormatted = formatINR(snapshot.ytdSavedRupees);
+  const lifetimeExactFormatted = formatINR(snapshot.lifetimeSavedRupees);
 
   return (
     <section
@@ -48,8 +52,8 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
           </h2>
           <p className="max-w-3xl text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             {isHi
-              ? `वार्षिक ₹1.64 करोड़ (₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')}/घंटा) की निरंतर गति से बचत। अब तक 1,270+ मरीजों के ₹4.1 करोड़ से अधिक के चिकित्सा खर्च सुरक्षित।`
-              : `Aapka saves patients ₹1.64 Crores per year (~₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')}/hour). Over ₹4.1 Crores in cumulative medical expenses saved across 1,270+ patients.`}
+              ? `वार्षिक ₹1.64 करोड़ (₹${hourlyFormatted}/घंटा) की निरंतर गति से बचत। अब तक 1,270+ मरीजों के ₹${lifetimeCr} करोड़+ के चिकित्सा खर्च सुरक्षित।`
+              : `Aapka saves patients ₹1.64 Crores per year (~₹${hourlyFormatted}/hour). Over ₹${lifetimeCr} Crores (₹${lifetimeExactFormatted}) in cumulative medical expenses saved across 1,270+ patients.`}
           </p>
         </div>
 
@@ -62,8 +66,13 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
             badgeTone="text-teal-800 bg-teal-50 border-teal-200/80"
             title={
               isHi
-                ? `हर 1 घंटे में ₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')} की बचत`
-                : `₹${snapshot.hourlyRateRounded.toLocaleString('en-IN')} Saved Per Hour`
+                ? `हर 1 घंटे में ₹${hourlyFormatted} की बचत`
+                : `₹${hourlyFormatted} Saved Per Hour`
+            }
+            subtitle={
+              isHi
+                ? 'हर घंटे यह राशि कुल बचत में जुड़ जाती है'
+                : `Automatically adds +₹${hourlyFormatted} every completed hour`
             }
             dial={
               <DialRingSvg
@@ -81,16 +90,16 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
                   <span>{isHi ? 'हर 1 घंटे की गति' : 'Per Hour Rate'}</span>
                 </span>
                 <span className="text-2xl sm:text-[1.7rem] font-bold font-serif text-slate-950 tracking-tight leading-tight mt-0.5 tabular-nums">
-                  ₹{snapshot.hourlyRateRounded.toLocaleString('en-IN')}
+                  ₹{hourlyFormatted}
                 </span>
                 <span className="mt-1 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-[10px] font-mono font-semibold text-teal-800 tabular-nums">
-                  {formattedMinutes}:{formattedSeconds}m • ₹{snapshot.currentHourAccumulated.toLocaleString('en-IN')}
+                  {formattedMinutes}:{formattedSeconds}m • ₹{formatINR(snapshot.currentHourAccumulated)}
                 </span>
               </DialRingSvg>
             }
           />
 
-          {/* DIAL 2: Year-to-Date Savings with Dynamic Date */}
+          {/* DIAL 2: Year-to-Date Savings with Hourly Auto-Increment */}
           <SavingsDialCard
             badgeIcon={TrendingUp}
             badgeText={isHi ? 'इस वर्ष की बचत' : 'Year-to-Date Savings'}
@@ -99,6 +108,11 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
               isHi
                 ? `इस वर्ष आज तक ₹${ytdCr} करोड़ सुरक्षित`
                 : `₹${ytdCr} Cr Saved This Year`
+            }
+            subtitle={
+              isHi
+                ? `आज तक: ${snapshot.formattedDateHi} • +₹${hourlyFormatted}/घंटा`
+                : `Till ${snapshot.formattedDateEn} • +₹${hourlyFormatted}/hour`
             }
             dial={
               <DialRingSvg
@@ -117,22 +131,27 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
                 <span className="text-2xl sm:text-[1.7rem] font-bold font-serif text-slate-950 tracking-tight leading-tight mt-0.5 tabular-nums">
                   ₹{ytdCr} Cr
                 </span>
-                <span className="mt-1 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/70 text-[10px] font-semibold text-sky-800">
-                  {isHi ? `आज तक: ${snapshot.formattedDateHi}` : `Till ${snapshot.formattedDateEn}`}
+                <span className="mt-1 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/70 text-[10px] font-mono font-semibold text-sky-800 tabular-nums">
+                  ₹{ytdExactFormatted}
                 </span>
               </DialRingSvg>
             }
           />
 
-          {/* DIAL 3: Cumulative Lifetime Savings (₹4.1+ Crores from 1,270+ Patients) */}
+          {/* DIAL 3: Cumulative Lifetime Savings with Permanent Hourly Addition */}
           <SavingsDialCard
             badgeIcon={ShieldCheck}
             badgeText={isHi ? 'लाइफटाइम संचयी बचत' : 'Lifetime Total Impact'}
             badgeTone="text-emerald-800 bg-emerald-50 border-emerald-200/80"
             title={
               isHi
-                ? `अब तक ₹4.1 करोड़ लाइफटाइम बचत`
-                : `₹4.1 Cr+ Saved in Lifetime`
+                ? `अब तक ₹${lifetimeCr} करोड़ लाइफटाइम बचत`
+                : `₹${lifetimeCr} Cr Saved in Lifetime`
+            }
+            subtitle={
+              isHi
+                ? `1,270+ मरीज लाभान्वित • +₹${hourlyFormatted}/घंटा`
+                : `1,270+ Patients Protected • +₹${hourlyFormatted}/hour`
             }
             dial={
               <DialRingSvg
@@ -149,11 +168,11 @@ export const PatientSavings: React.FC<PatientSavingsProps> = ({ lang = 'en' }) =
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                   {isHi ? 'लाइफटाइम कुल बचत' : 'Saved in Lifetime'}
                 </span>
-                <span className="text-2xl sm:text-[1.75rem] font-bold font-serif text-slate-950 tracking-tight leading-tight mt-0.5 tabular-nums">
-                  ₹4.1 Cr
+                <span className="text-2xl sm:text-[1.7rem] font-bold font-serif text-slate-950 tracking-tight leading-tight mt-0.5 tabular-nums">
+                  ₹{lifetimeCr} Cr
                 </span>
-                <span className="mt-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[10px] font-semibold text-emerald-800">
-                  {isHi ? '1,270+ मरीज लाभान्वित' : '1,270+ Patients Protected'}
+                <span className="mt-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[10px] font-mono font-semibold text-emerald-800 tabular-nums">
+                  ₹{lifetimeExactFormatted}
                 </span>
               </DialRingSvg>
             }
