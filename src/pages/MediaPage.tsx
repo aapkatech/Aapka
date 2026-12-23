@@ -39,6 +39,7 @@ export const MediaPage: React.FC = () => {
     summary: string;
     accent: string;
     url?: string;
+    image?: string;
   }> = [
     {
       outlet: "AIM2Flourish (UN PRME)",
@@ -67,14 +68,16 @@ export const MediaPage: React.FC = () => {
       category: "Print & Business Award Coverage",
       headline: "Janhit Jagran Recognition for Grassroots Healthcare Impact",
       summary: "Special editorial coverage alongside the Janhit Jagran Business Award, documenting Aapka's doorstep guidance network and Ayushman facilitation.",
-      accent: "from-blue-500 to-indigo-600"
+      accent: "from-blue-500 to-indigo-600",
+      image: "/press/dainik-jagran-janhit-clipping.webp"
     },
     {
       outlet: "Amar Ujala",
       category: "Regional Healthcare Report",
-      headline: "Fast-Track ICU Staging & Care Navigation Across 17+ Cities",
-      summary: "Highlighting Aapka's 24/7 clinical desk and emergency ambulance coordination connecting emerging towns to Tier-1 tertiary care specialists.",
-      accent: "from-teal-500 to-sky-600"
+      headline: "Healthcare Startup SmartGram Honored at AMBA & BGA Awards, London",
+      summary: "Regional print feature highlighting Founder Prabal Pratap Singh's global AMBA & BGA Excellence recognition in London for rural healthcare innovation and patient trust.",
+      accent: "from-teal-500 to-sky-600",
+      image: "/press/amar-ujala-amba-clipping.webp"
     },
     {
       outlet: "Major Regional News Networks",
@@ -362,22 +365,49 @@ export const MediaPage: React.FC = () => {
                 <div className={`h-1 w-full bg-gradient-to-r ${item.accent}`} />
 
                 {/* Spacious 16:10 Press Clipping / Photo Frame */}
-                <div className="aspect-[16/10] w-full bg-gradient-to-br from-sky-50 via-white to-cyan-50/80 border-b border-sky-100/90 p-6 flex flex-col justify-between relative overflow-hidden">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-sky-800 border border-sky-200/80 shadow-2xs">
-                      {item.category}
-                    </span>
-                    <Newspaper className="w-5 h-5 text-sky-600/80" />
+                {item.image ? (
+                  <div
+                    onClick={() => setSelectedPhoto({
+                      src: item.image!,
+                      title: `${item.outlet} — ${item.headline}`,
+                      caption: item.summary
+                    })}
+                    className="aspect-[16/10] w-full bg-slate-50 border-b border-sky-100/90 p-2 relative overflow-hidden cursor-zoom-in group/clipping"
+                  >
+                    <img
+                      src={item.image}
+                      alt={`${item.outlet} press clipping: ${item.headline}`}
+                      className="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover/clipping:scale-[1.02]"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-sky-800 border border-sky-200/80 shadow-xs backdrop-blur-xs">
+                        {item.outlet}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 right-3 z-10 opacity-0 group-hover/clipping:opacity-100 transition-opacity text-[11px] font-medium text-white bg-slate-900/80 px-2.5 py-1 rounded-md flex items-center gap-1 shadow-sm">
+                      <span>Read Clipping</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <p className="font-serif text-2xl font-bold text-slate-900 tracking-tight">
-                      {item.outlet}
-                    </p>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                      Press Feature Archive
-                    </p>
+                ) : (
+                  <div className="aspect-[16/10] w-full bg-gradient-to-br from-sky-50 via-white to-cyan-50/80 border-b border-sky-100/90 p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-sky-800 border border-sky-200/80 shadow-2xs">
+                        {item.category}
+                      </span>
+                      <Newspaper className="w-5 h-5 text-sky-600/80" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="font-serif text-2xl font-bold text-slate-900 tracking-tight">
+                        {item.outlet}
+                      </p>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                        Press Feature Archive
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Editorial Details */}
                 <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
