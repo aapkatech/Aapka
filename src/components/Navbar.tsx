@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
     { to: "/about", label: t?.about || (lang === 'hi' ? 'हमारे बारे में' : 'About') },
     { to: "/services", label: t?.services || (lang === 'hi' ? 'सेवाएं' : 'Services') },
     { to: "/specialities", label: t?.specialities || (lang === 'hi' ? 'विशेषज्ञताएं' : 'Specialities') },
+    { to: "/international", label: t?.international || (lang === 'hi' ? 'अंतर्राष्ट्रीय' : 'International') },
     { to: "/media", label: t?.media || (lang === 'hi' ? 'मीडिया' : 'Media') },
     { to: "/contact", label: t?.contact || (lang === 'hi' ? 'संपर्क करें' : 'Contact Us') }
   ];

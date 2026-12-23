@@ -6,6 +6,7 @@ export interface Translations {
     about: string;
     services: string;
     specialities?: string;
+    international?: string;
     testimonials: string;
     team: string;
     media?: string;
@@ -160,11 +161,12 @@ export const translations: Record<Language, Translations> = {
       about: "About",
       services: "Services",
       specialities: "Specialities",
+      international: "International",
       testimonials: "Why Aapka",
       team: "Team",
       media: "Media",
       contact: "Contact Us",
-      network: "Global Network",
+      network: "Hospital Network",
       directSupport: "Direct Support",
       activeLangLabel: "English (EN)",
       switchTo: "Switch to हिन्दी"
@@ -173,7 +175,7 @@ export const translations: Record<Language, Translations> = {
       preHeadline: "",
       headline: "India's Trusted Healthcare Platform.",
       subheadline: "Let us take care of you.",
-      primaryCta: "Explore Our Global Network",
+      primaryCta: "Explore Our Hospital Network",
       secondaryCta: "How It Works →",
       communitiesSupported: "17+ Cities",
       villagesCovered: "1,900+ Villages Covered",
@@ -192,7 +194,7 @@ export const translations: Record<Language, Translations> = {
       items: [
         {
           id: "01",
-          title: "Verified Global Network",
+          title: "Verified Hospital Network",
           description: "Rigorous clinical vetting across tier-1 healthcare systems, academic centers, and regional health institutions. Every surgeon, specialist, and facility meets exacting standards of care.",
           detail: "100% credentialed specialists"
         },
@@ -235,7 +237,7 @@ export const translations: Record<Language, Translations> = {
           category: "home",
           title: "Teleconsultation",
           tagline: "Instant video consultations with verified medical specialists.",
-          description: "Direct access to top cardiologists, oncologists, pediatricians, and general practitioners from anywhere in the world.",
+          description: "Direct access to top cardiologists, oncologists, pediatricians, and general practitioners across India.",
           badge: "Instant Video Consult",
           features: ["Senior Specialists", "Prescription & Follow-up", "No Hospital Travel"],
           image: "/services/teleconsult.webp"
@@ -381,7 +383,7 @@ export const translations: Record<Language, Translations> = {
       email: "Info@Aapka.co.in",
       carePathwaysTitle: "Care Pathways",
       platformReachTitle: "Platform & Reach",
-      globalSupportTitle: "Global Support",
+      globalSupportTitle: "24/7 Care Support",
       privacy: "Privacy & Data Safeguards",
       terms: "Terms of Healthcare Access",
       governance: "Clinical Governance",
@@ -503,6 +505,7 @@ export const translations: Record<Language, Translations> = {
       about: "हमारे बारे में",
       services: "सेवाएं",
       specialities: "विशेषज्ञताएं",
+      international: "अंतर्राष्ट्रीय",
       testimonials: "AAPKA ही क्यों?",
       team: "टीम",
       media: "मीडिया",

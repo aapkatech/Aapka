@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText, Stethoscope } from 'lucide-react';
+import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText, Stethoscope, Lock } from 'lucide-react';
 import { AapkaLogo } from './AapkaLogo';
 import { FormTeddyMascot } from './FormTeddyMascot';
 import type { Translations } from '../i18n/translations';
@@ -276,58 +276,66 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
                         Selected Speciality <span className="text-rose-500">*</span>
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-semibold uppercase tracking-wide">
-                        Pre-Selected
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-semibold uppercase tracking-wide">
+                        <Lock className="w-2.5 h-2.5" />
+                        <span>Locked</span>
                       </span>
                     </div>
-                    <select
-                      required
-                      value={speciality}
-                      onChange={(e) => {
-                        setSpeciality(e.target.value);
-                        setSubSpeciality('');
-                      }}
-                      className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-sm font-semibold text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                    <div
+                      aria-readonly="true"
+                      className="w-full py-2.5 px-3 rounded-lg bg-white border border-teal-300 text-sm font-semibold text-zinc-900 flex items-center justify-between gap-2 select-none"
                     >
-                      {!SPECIALITIES_LIST.some((item) => item.title === speciality) && (
-                        <option value={speciality}>{speciality}</option>
-                      )}
-                      {SPECIALITIES_LIST.map((item) => (
-                        <option key={item.id} value={item.title}>
-                          {item.title}
-                        </option>
-                      ))}
-                    </select>
+                      <span className="truncate">{speciality}</span>
+                      <Lock className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                    </div>
                   </div>
 
-                  {(subSpecialityOptions.length > 0 || subSpeciality) && (
+                  {initialSubSpeciality ? (
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <label
-                          htmlFor="booking-subspeciality"
-                          className="text-[11px] font-bold uppercase tracking-wider text-teal-800"
-                        >
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800">
                           Subspeciality / Procedure
-                        </label>
-                        <span className="text-[10px] font-medium text-teal-700">Optional</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-700 uppercase">
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>Locked</span>
+                        </span>
                       </div>
-                      <select
-                        id="booking-subspeciality"
-                        value={subSpeciality}
-                        onChange={(e) => setSubSpeciality(e.target.value)}
-                        className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-xs sm:text-sm font-medium text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                      <div
+                        aria-readonly="true"
+                        className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-xs sm:text-sm font-medium text-zinc-900 flex items-center justify-between gap-2 select-none"
                       >
-                        <option value="">General Speciality Consultation / Evaluation</option>
-                        {subSpeciality && !subSpecialityOptions.includes(subSpeciality) && (
-                          <option value={subSpeciality}>{subSpeciality}</option>
-                        )}
-                        {subSpecialityOptions.map((proc) => (
-                          <option key={proc} value={proc}>
-                            {proc}
-                          </option>
-                        ))}
-                      </select>
+                        <span className="truncate">{subSpeciality}</span>
+                        <Lock className="w-3 h-3 text-teal-600 shrink-0" />
+                      </div>
                     </div>
+                  ) : (
+                    subSpecialityOptions.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <label
+                            htmlFor="booking-subspeciality"
+                            className="text-[11px] font-bold uppercase tracking-wider text-teal-800"
+                          >
+                            Subspeciality / Procedure
+                          </label>
+                          <span className="text-[10px] font-medium text-teal-700">Optional</span>
+                        </div>
+                        <select
+                          id="booking-subspeciality"
+                          value={subSpeciality}
+                          onChange={(e) => setSubSpeciality(e.target.value)}
+                          className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-xs sm:text-sm font-medium text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                        >
+                          <option value="">General Speciality Consultation / Evaluation</option>
+                          {subSpecialityOptions.map((proc) => (
+                            <option key={proc} value={proc}>
+                              {proc}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )
                   )}
                 </div>
               )}

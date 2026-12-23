@@ -31,7 +31,7 @@ export const MediaPage: React.FC = () => {
     { id: 'podcasts', label: 'Podcasts & Talks' }
   ];
 
-  // Expanded "Featured in Leading National & Global Media" Showcase
+  // Featured National & Regional Media Coverage (International features moved to /international)
   const nationalMediaFeatures: Array<{
     outlet: string;
     category: string;
@@ -41,14 +41,6 @@ export const MediaPage: React.FC = () => {
     url?: string;
     image?: string;
   }> = [
-    {
-      outlet: "AIM2Flourish (UN PRME)",
-      category: "Global Innovation Story",
-      headline: "Bridging Rural Gaps Through Affordable Healthcare",
-      summary: "Global case study profiling Aapka's blended 'phygital' care model connecting underserved families with verified hospitals, transparent treatment packages, and aligned UN SDGs 3, 8 & 10.",
-      accent: "from-emerald-500 to-sky-600",
-      url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare"
-    },
     {
       outlet: "Rajasthan Patrika",
       category: "Print & Regional Daily",
@@ -88,22 +80,6 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Featured External Article (AIM2Flourish Innovation Case Study)
-  const featuredArticle = {
-    publication: "AIM2Flourish • UN PRME Showcase",
-    badge: "Featured Case Study",
-    title: "Bridging Rural Gaps Through Affordable Healthcare",
-    url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare",
-    institution: "Goa Institute of Management",
-    summary:
-      "Published on the global AIM2Flourish platform, this story examines how Aapka (SP Rural India Services Pvt. Ltd.) and founder Prabal Pratap Singh pair a blended phygital network with transparent pre-negotiated hospital tariffs—so families never delay critical care or resort to selling land and savings for avoidable medical markups.",
-    highlights: [
-      "SDG 3: Good Health & Well-Being",
-      "SDG 8: Decent Work & Economic Growth",
-      "SDG 10: Reduced Inequalities"
-    ]
-  };
-
   // Press Clippings & Field Report Slots
   const pressReports = [
     {
@@ -120,22 +96,8 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Featured Global, Ministerial & National Recognition Photography (9-Card Curated Showcase)
+  // Featured Ministerial & National Recognition Photography (6-Card Showcase; UK & Denmark photos moved to /international)
   const featuredCoveragePhotos = [
-    {
-      id: "amba-winning",
-      title: "AMBA & BGA Startup of the Year Award — Winner",
-      caption: "Prabal Pratap Singh (Goa Institute of Management) honored on stage at the AMBA & BGA Business Excellence Awards in London, UK.",
-      tag: "AMBA Winning",
-      image: "/media/amba-winning.webp"
-    },
-    {
-      id: "techbbq-copenhagen",
-      title: "Represented India at TechBBQ, Copenhagen (Denmark)",
-      caption: "Showcasing Aapka's rural and tribal healthcare infrastructure on the international stage at TechBBQ in Copenhagen, Denmark.",
-      tag: "Copenhagen, Denmark",
-      image: "/media/techbbq-copenhagen.webp"
-    },
     {
       id: "janhit-jagran-june-25",
       title: "Dainik Jagran — Janhit Jagran Recognition (June 2025)",
@@ -172,13 +134,6 @@ export const MediaPage: React.FC = () => {
       image: "/media/sparkl-meity-signing.webp"
     },
     {
-      id: "amba-non-european",
-      title: "Only Non-European Country Finalist at AMBA & BGA",
-      caption: "Official AMBA & BGA Startup of the Year Finalists booklet highlighting India (SmartGram — Goa Institute of Management) as the sole non-European country finalist alongside UK, Austria, France, and Spain.",
-      tag: "Only Non-European Country",
-      image: "/media/amba-only-non-european-finalist.webp"
-    },
-    {
       id: "rotary-startup",
       title: "Rotary Startup of the Year Award",
       caption: "Co-Founders Shruti Thakur and Prabal Pratap Singh receiving the Rotary Startup of the Year trophy and Certificate of Award on stage.",
@@ -212,7 +167,7 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Complete Awards Showcase
+  // Complete National Awards Showcase (International awards moved to /international)
   const awardsShowcase = [
     {
       name: "Swati Rai Award for Excellence in Entrepreneurship",
@@ -223,11 +178,6 @@ export const MediaPage: React.FC = () => {
       name: "FICCI Healthcare Excellence Awards",
       badge: "Top 3 Finalist",
       organization: "FICCI New Delhi"
-    },
-    {
-      name: "AMBA & BGA Business Excellence Awards (London, UK)",
-      badge: "First Runner-Up — Start-Up of the Year",
-      organization: "AMBA & BGA Global Forum"
     },
     {
       name: "Techpreneur 2.0 by HDFC ERGO, Google & BCG",
@@ -253,26 +203,36 @@ export const MediaPage: React.FC = () => {
       name: "Ministry of Electronics & IT — SPARKL Grant",
       badge: "Official MoU & Signing",
       organization: "MeitY Startup Hub · SPARKL"
-    },
-    {
-      name: "TechBBQ Copenhagen Showcase",
-      badge: "Represented India",
-      organization: "Copenhagen, Denmark"
     }
   ];
 
-  // Featured YouTube Podcast Episode
-  const featuredPodcast = {
-    show: "The Collaborative Canvas Podcast",
-    episode: "S1 E12 • Featured Video Podcast",
-    title: "Rural India Untapped Potential: In-Depth Discussion with Prabal Pratap Singh",
-    speaker: "Prabal Pratap Singh — Founder & CEO, Aapka",
-    summary:
-      "In-depth conversation on rural India's untapped healthcare and economic potential, grassroots digital infrastructure challenges, and empowering community and women entrepreneurs.",
-    youtubeUrl: "https://www.youtube.com/watch?v=1pYGa_Kv8dk&t=277s",
-    embedUrl: "https://www.youtube.com/embed/1pYGa_Kv8dk?start=277&rel=0",
-    startTimeLabel: "04:37 Highlight"
-  };
+  // Featured YouTube Podcast Episodes
+  const featuredPodcasts = [
+    {
+      id: "collaborative-canvas",
+      show: "The Collaborative Canvas Podcast",
+      episode: "Episode 01 • Featured Video Podcast",
+      title: "Rural India Untapped Potential: In-Depth Discussion with Prabal Pratap Singh",
+      speaker: "Prabal Pratap Singh — Founder & CEO, Aapka",
+      summary:
+        "In-depth conversation on rural India's untapped healthcare and economic potential, grassroots digital infrastructure challenges, and empowering community and women entrepreneurs.",
+      youtubeUrl: "https://www.youtube.com/watch?v=1pYGa_Kv8dk&t=277s",
+      embedUrl: "https://www.youtube.com/embed/1pYGa_Kv8dk?start=277&rel=0",
+      startTimeLabel: "04:37 Highlight"
+    },
+    {
+      id: "aim2flourish-podcast",
+      show: "Aim2Flourish Podcast & Innovation Dialogue",
+      episode: "Episode 02 • Video Podcast",
+      title: "Aim2Flourish : Bringing Rural Villages to Healthcare (Aapka)",
+      speaker: "Prabal Pratap Singh — Founder & CEO, Aapka • Hosted by Harshini Balaji",
+      summary:
+        "Featured dialogue examining how Aapka connects rural villages with vetted hospital networks, pre-negotiated treatment tariffs, and compassionate human care coordination.",
+      youtubeUrl: "https://www.youtube.com/watch?v=T-CdrQMJnzE",
+      embedUrl: "https://www.youtube.com/embed/T-CdrQMJnzE?rel=0",
+      startTimeLabel: "Full Episode"
+    }
+  ];
 
   // Spacious Podcasts & Conversations Showcase
   const podcastsAndTalks = [
@@ -310,7 +270,11 @@ export const MediaPage: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              News reports, national print features, stage photography, awards, and leadership podcasts chronicling Aapka's mission across India.
+              News reports, national print features, stage photography, awards, and leadership podcasts chronicling Aapka&apos;s healthcare journey across India. For UK &amp; European honors, visit our{' '}
+              <Link to="/international" className="text-sky-700 hover:text-sky-900 font-semibold underline underline-offset-4">
+                International
+              </Link>{' '}
+              section.
             </p>
           </div>
 
@@ -437,55 +401,6 @@ export const MediaPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Featured Global Case Study Article (AIM2Flourish) */}
-          <div className="rounded-3xl bg-gradient-to-br from-sky-50/80 via-white to-emerald-50/40 border border-sky-200/90 shadow-xs hover:shadow-md transition-all p-6 sm:p-8 relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-sky-500 to-blue-600" />
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
-                    <Globe className="w-3.5 h-3.5" />
-                    <span>{featuredArticle.badge}</span>
-                  </span>
-                  <span className="text-xs font-semibold text-sky-800">
-                    {featuredArticle.publication} • {featuredArticle.institution}
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
-                  {featuredArticle.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {featuredArticle.summary}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {featuredArticle.highlights.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="px-3 py-1 rounded-full bg-white border border-sky-200/80 text-xs font-semibold text-slate-700 shadow-2xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="shrink-0">
-                <a
-                  href={featuredArticle.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold text-sm tracking-tight shadow-md shadow-sky-600/20 hover:shadow-lg transition-all"
-                >
-                  <span>Read Article on AIM2Flourish</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
-              </div>
-            </div>
-          </div>
-
           {/* News Reports Sub-Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
             {pressReports.map((report, rIdx) => (
@@ -525,7 +440,7 @@ export const MediaPage: React.FC = () => {
               Photos &amp; Event Highlights
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Global milestones, ministerial felicitations, and stage photography — click any photo to inspect full resolution.
+              National milestones, ministerial felicitations, and stage photography — click any photo to inspect full resolution.
             </p>
           </div>
 
@@ -587,7 +502,7 @@ export const MediaPage: React.FC = () => {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
               <Trophy className="w-3.5 h-3.5" />
-              <span>National &amp; Global Honors</span>
+              <span>National Honors</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
               Awards
@@ -631,68 +546,75 @@ export const MediaPage: React.FC = () => {
               Podcasts &amp; Discussions
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Watch our featured YouTube podcast episode alongside healthcare leadership sessions and discussions.
+              Watch our featured YouTube podcast episodes alongside healthcare leadership sessions and discussions.
             </p>
           </div>
 
-          {/* Featured YouTube Podcast Video Player */}
-          <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md transition-all overflow-hidden relative">
-            <div className="h-1 w-full bg-gradient-to-r from-rose-500 via-sky-500 to-indigo-600" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-7 bg-slate-950">
-                <div className="aspect-video w-full">
-                  <iframe
-                    src={featuredPodcast.embedUrl}
-                    title={featuredPodcast.title}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    loading="lazy"
-                  />
+          {/* Featured YouTube Podcast Video Players */}
+          <div className="space-y-6">
+            {featuredPodcasts.map((podcast) => (
+              <div
+                key={podcast.id}
+                className="rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xs hover:shadow-md transition-all overflow-hidden relative"
+              >
+                <div className="h-1 w-full bg-gradient-to-r from-rose-500 via-sky-500 to-indigo-600" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-7 bg-slate-950">
+                    <div className="aspect-video w-full">
+                      <iframe
+                        src={podcast.embedUrl}
+                        title={podcast.title}
+                        className="w-full h-full border-0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 text-xs font-bold uppercase tracking-wider">
+                        <Play className="w-3 h-3 fill-rose-600" />
+                        <span>{podcast.episode}</span>
+                      </span>
+                      <span className="text-[11px] font-semibold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">
+                        {podcast.startTimeLabel}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                        {podcast.show}
+                      </p>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                        {podcast.title}
+                      </h3>
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        {podcast.speaker}
+                      </p>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {podcast.summary}
+                      </p>
+                    </div>
+
+                    <div className="pt-1">
+                      <a
+                        href={podcast.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors shadow-xs"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-white" />
+                        <span>Watch on YouTube</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 text-xs font-bold uppercase tracking-wider">
-                    <Play className="w-3 h-3 fill-rose-600" />
-                    <span>{featuredPodcast.episode}</span>
-                  </span>
-                  <span className="text-[11px] font-semibold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">
-                    {featuredPodcast.startTimeLabel}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-sky-700">
-                    {featuredPodcast.show}
-                  </p>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-                    {featuredPodcast.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                    {featuredPodcast.speaker}
-                  </p>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {featuredPodcast.summary}
-                  </p>
-                </div>
-
-                <div className="pt-1">
-                  <a
-                    href={featuredPodcast.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors shadow-xs"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>Watch on YouTube</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -747,6 +669,13 @@ export const MediaPage: React.FC = () => {
               <PhoneCall className="w-4 h-4 text-cyan-100" />
               <span>+91 88608 80044</span>
             </a>
+            <Link
+              to="/international"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-semibold text-xs sm:text-sm transition-colors shadow-2xs"
+            >
+              <Globe className="w-4 h-4 text-sky-700" />
+              <span>International Section</span>
+            </Link>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-xs sm:text-sm transition-colors shadow-2xs"

@@ -8,6 +8,7 @@ import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SpecialitiesPage } from './pages/SpecialitiesPage';
+import { InternationalPage } from './pages/InternationalPage';
 import { NetworkPage } from './pages/NetworkPage';
 import { MediaPage } from './pages/MediaPage';
 import { AboutPage } from './pages/AboutPage';
@@ -87,6 +88,14 @@ export function App() {
                 onSelectSpeciality={(specTitle, subSpec) =>
                   handleOpenBooking('hospitalization', specTitle, subSpec)
                 }
+              />
+            } 
+          />
+          <Route 
+            path="/international" 
+            element={
+              <InternationalPage 
+                onOpenBooking={handleOpenBooking}
               />
             } 
           />

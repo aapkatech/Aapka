@@ -58,7 +58,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ t }) => {
       category: "home" as const,
       title: "Teleconsultation",
       tagline: "Instant video consultations with verified medical specialists.",
-      description: "Direct access to top cardiologists, oncologists, pediatricians, and general practitioners from anywhere in the world.",
+      description: "Direct access to top cardiologists, oncologists, pediatricians, and general practitioners across India.",
       badge: "Instant Video Consult",
       features: ["Senior Specialists", "Prescription & Follow-up", "No Hospital Travel"],
       image: "/services/teleconsult.webp"

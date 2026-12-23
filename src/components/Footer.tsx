@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
   const email = t?.email || "Info@Aapka.co.in";
   const carePathwaysTitle = t?.carePathwaysTitle || "Care Pathways";
   const platformReachTitle = t?.platformReachTitle || "Platform & Reach";
-  const globalSupportTitle = t?.globalSupportTitle || "Global Support";
+  const globalSupportTitle = t?.globalSupportTitle || "24/7 Care Support";
   const privacy = t?.privacy || "Privacy & Data Safeguards";
   const terms = t?.terms || "Terms of Healthcare Access";
   const governance = t?.governance || "Clinical Governance";
@@ -39,6 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
   const platformLinks = [
     { label: "Our Team", to: "/about#team" },
     { label: "Specialities", to: "/specialities" },
+    { label: "International Presence", to: "/international" },
     { label: "Media & Coverage", to: "/media" },
     { label: "Hospital Network", to: "/network" },
     { label: "About & Partnerships", to: "/about" },
