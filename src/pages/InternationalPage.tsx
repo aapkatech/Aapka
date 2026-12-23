@@ -85,7 +85,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
       caption:
         "Amar Ujala newspaper feature highlighting Prabal Pratap Singh and SmartGram/Aapka being honored internationally at the AMBA & BGA Excellence Awards in London.",
       tag: "Amar Ujala · London Coverage",
-      image: "/press/amar-ujala-amba-clipping.webp"
+      image: "/press/amar-ujala-amba-clipping-v2.webp"
     }
   ];
 

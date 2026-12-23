@@ -45,15 +45,17 @@ export const MediaPage: React.FC = () => {
       outlet: "Rajasthan Patrika",
       category: "Print & Regional Daily",
       headline: "Bridging Tribal & Rural Communities with Verified City Hospitals",
-      summary: "Featured report highlighting Aapka's field coordination model helping families access transparent surgeries across Rajasthan and neighboring districts.",
-      accent: "from-sky-500 to-cyan-500"
+      summary: "Featured report from Kotputli & Banethi highlighting Aapka's rural health awareness campaigns and field coordination model led by CEO Prabal Pratap Singh.",
+      accent: "from-sky-500 to-cyan-500",
+      image: "/press/kotputli-awareness-camp.webp"
     },
     {
       outlet: "Dainik Bhaskar",
       category: "National Print Feature",
-      headline: "Eliminating Hidden Treatment Markups Through Written Rate Protection",
-      summary: "Coverage spotlighting pre-audited surgery packages, direct admission desk navigation, and financial protection for middle- and lower-income families.",
-      accent: "from-cyan-500 to-blue-600"
+      headline: "Free Blood Pressure, Sugar & ECG Diagnostics Camp in Narnaul",
+      summary: "Regional press coverage documenting Aapka's grassroots medical camp in Patikara (Narnaul) with Co-Founder Shruti Thakur, Dr. Dheeraj Mehta, and Redcliffe Labs.",
+      accent: "from-cyan-500 to-blue-600",
+      image: "/press/narnaul-health-camp.webp"
     },
     {
       outlet: "Dainik Jagran",
@@ -66,16 +68,18 @@ export const MediaPage: React.FC = () => {
     {
       outlet: "Amar Ujala",
       category: "Regional Healthcare Report",
-      headline: "Fast-Track ICU Staging & Care Navigation Across 17+ Cities",
-      summary: "Highlighting Aapka's 24/7 clinical desk and emergency ambulance coordination connecting emerging towns to Tier-1 tertiary care specialists.",
-      accent: "from-teal-500 to-sky-600"
+      headline: "Healthcare Startup SmartGram Honored at AMBA & BGA Awards, London",
+      summary: "Regional print feature highlighting Founder Prabal Pratap Singh's global AMBA & BGA Excellence recognition in London for rural healthcare innovation and patient trust.",
+      accent: "from-teal-500 to-sky-600",
+      image: "/press/amar-ujala-amba-clipping-v2.webp"
     },
     {
       outlet: "Major Regional News Networks",
-      category: "Broadcast & Digital Media",
-      headline: "Transforming Patient Advocacy & Zero-Commission Hospital Access",
-      summary: "Broadcast panels and local press spotlights examining how dedicated human navigators prevent medical debt across semi-urban India.",
-      accent: "from-sky-600 to-cyan-500"
+      category: "Rural Healthcare Print Feature",
+      headline: "Grassroots Health Dialogue Across Raikaranpura & Banethi Villages",
+      summary: "Regional print spotlight detailing CEO Prabal Pratap Singh's village-level healthcare awareness discussions and commitment to accessible rural treatment.",
+      accent: "from-sky-600 to-cyan-500",
+      image: "/press/rajasthan-patrika-banethi-1.webp"
     }
   ];
 
