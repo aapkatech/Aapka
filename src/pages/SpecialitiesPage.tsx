@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { SPECIALITIES_LIST } from '../data/specialitiesData';
 
 interface SpecialitiesPageProps {
-  onSelectSpeciality: (specialityTitle: string) => void;
+  onSelectSpeciality: (specialityTitle: string, subSpeciality?: string) => void;
 }
 
 export const SpecialitiesPage: React.FC<SpecialitiesPageProps> = ({ onSelectSpeciality }) => {
@@ -84,13 +84,18 @@ export const SpecialitiesPage: React.FC<SpecialitiesPageProps> = ({ onSelectSpec
 
                   <div className="pt-2 flex flex-wrap gap-1.5">
                     {spec.procedures.map((proc, pIdx) => (
-                      <span
+                      <button
                         key={pIdx}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-sky-50/70 border border-sky-200/60 text-[11px] font-medium text-slate-700"
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectSpeciality(spec.title, proc);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-sky-50/80 hover:bg-sky-600 border border-sky-200/70 hover:border-sky-600 text-[11px] font-medium text-slate-700 hover:text-white transition-colors cursor-pointer group/chip"
                       >
-                        <CheckCircle2 className="w-3 h-3 text-sky-600 shrink-0" />
+                        <CheckCircle2 className="w-3 h-3 text-sky-600 group-hover/chip:text-white shrink-0 transition-colors" />
                         <span>{proc}</span>
-                      </span>
+                      </button>
                     ))}
                   </div>
                 </div>

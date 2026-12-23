@@ -8,7 +8,10 @@ import {
   Stethoscope,
   Baby,
   Eye,
-  ShieldCheck
+  ShieldCheck,
+  Wind,
+  Sparkles,
+  HeartHandshake
 } from 'lucide-react';
 
 export interface MedicalSpeciality {
@@ -111,5 +114,56 @@ export const SPECIALITIES_LIST: MedicalSpeciality[] = [
     description:
       'Endoscopy, liver & hepatobiliary treatment, acute medical admissions, and chronic internal medicine specialist consults.',
     procedures: ['Endoscopy / ERCP', 'Liver & GI Care', 'Critical Care Routing']
+  },
+  {
+    id: 'pulmonology',
+    title: 'Pulmonology & Respiratory Care (Pulmo)',
+    tag: 'Pulmo & Lung Care',
+    icon: Wind,
+    accent: 'text-sky-700 bg-sky-50 border-sky-200/80',
+    description:
+      'Specialized respiratory medicine for asthma & COPD, interstitial lung disease (ILD), bronchoscopy diagnostics, sleep apnea, and ICU ventilator support.',
+    procedures: [
+      'Asthma & COPD Management',
+      'Bronchoscopy & EBUS',
+      'Interstitial Lung Disease (ILD)',
+      'Sleep Apnea & BiPAP / CPAP',
+      'Tuberculosis & Chest Infections',
+      'Pulmonary ICU & Ventilator Care'
+    ]
+  },
+  {
+    id: 'aesthetics',
+    title: 'Aesthetics, Hair & Reconstructive Care',
+    tag: 'Aesthetics & Cosmetic',
+    icon: Sparkles,
+    accent: 'text-violet-700 bg-violet-50 border-violet-200/80',
+    description:
+      'Certified FUE/FUT hair transplantation, PRP hair restoration, reconstructive plastic surgery, cosmetic facial sculpting, and laser dermatology packages.',
+    procedures: [
+      'Hair Transplant (FUE / FUT)',
+      'PRP & Hair Restoration',
+      'Cosmetic & Plastic Surgery',
+      'Rhinoplasty & Facial Aesthetics',
+      'Liposuction & Body Contouring',
+      'Laser Skin & Scar Revision'
+    ]
+  },
+  {
+    id: 'organ-transplant',
+    title: 'Organ Transplant & Multi-Organ Care',
+    tag: 'Organ Transplant',
+    icon: HeartHandshake,
+    accent: 'text-emerald-700 bg-emerald-50 border-emerald-200/80',
+    description:
+      'End-to-end transplant coordination covering donor compatibility matching, NOTTO regulatory approvals, renal & liver transplant surgery, bone marrow transplant, and post-op care.',
+    procedures: [
+      'Kidney (Renal) Transplant',
+      'Liver Transplant & HPB',
+      'Heart & Lung Transplant',
+      'Bone Marrow Transplant (BMT)',
+      'Cornea (Eye) Transplant',
+      'Donor Matching & NOTTO Approvals'
+    ]
   }
 ];

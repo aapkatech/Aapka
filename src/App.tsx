@@ -20,14 +20,20 @@ export function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('hospitalization');
   const [selectedSpeciality, setSelectedSpeciality] = useState<string | undefined>(undefined);
+  const [selectedSubSpeciality, setSelectedSubSpeciality] = useState<string | undefined>(undefined);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [privacyTab, setPrivacyTab] = useState<'privacy' | 'terms'>('privacy');
 
   const t = translations[lang] || translations.en;
 
-  const handleOpenBooking = (service: string = 'hospitalization', speciality?: string) => {
+  const handleOpenBooking = (
+    service: string = 'hospitalization',
+    speciality?: string,
+    subSpeciality?: string
+  ) => {
     setSelectedService(service);
     setSelectedSpeciality(speciality);
+    setSelectedSubSpeciality(subSpeciality);
     setIsBookingOpen(true);
   };
 
@@ -78,7 +84,9 @@ export function App() {
             path="/specialities" 
             element={
               <SpecialitiesPage 
-                onSelectSpeciality={(specTitle) => handleOpenBooking('hospitalization', specTitle)}
+                onSelectSpeciality={(specTitle, subSpec) =>
+                  handleOpenBooking('hospitalization', specTitle, subSpec)
+                }
               />
             } 
           />
@@ -127,9 +135,11 @@ export function App() {
         onClose={() => {
           setIsBookingOpen(false);
           setSelectedSpeciality(undefined);
+          setSelectedSubSpeciality(undefined);
         }}
         initialService={selectedService}
         initialSpeciality={selectedSpeciality}
+        initialSubSpeciality={selectedSubSpeciality}
         t={t.booking}
       />
 

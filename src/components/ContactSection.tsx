@@ -1,10 +1,12 @@
 import React, { useState, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   submitCoordinationLead,
   readLeadDocumentAttachment,
   AAPKA_HELPLINE_PHONE,
   type LeadDocumentAttachment
 } from '../services/leadService';
+import { FormTeddyMascot } from './FormTeddyMascot';
 import { 
   Send, 
   Phone, 
@@ -23,9 +25,16 @@ import {
 interface ContactSectionProps {
   hideHeader?: boolean;
   noPadding?: boolean;
+  showMascot?: boolean;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = false, noPadding = false }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  hideHeader = false,
+  noPadding = false,
+  showMascot,
+}) => {
+  const { pathname } = useLocation();
+  const shouldShowTeddy = showMascot ?? pathname !== '/';
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -135,7 +144,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start ${shouldShowTeddy ? 'pt-20 sm:pt-24' : ''}`}>
           
           {/* Left: Contact Info & Leadership Linkages */}
           <div className="lg:col-span-5 space-y-4">
@@ -216,7 +225,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeader = fal
           </div>
 
           {/* Right: Working Interactive Contact Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 relative">
+            {shouldShowTeddy && (
+              <FormTeddyMascot
+                isActive={Boolean(formData.name || formData.phone || formData.location || formData.message || documentAttachment)}
+                isSubmitted={submitted}
+                className="-top-[94px] sm:-top-[108px] right-6 sm:right-10"
+              />
+            )}
             <div className="p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-xl shadow-sky-950/5 relative overflow-hidden">
               {/* Precision Beveled Aura Top Rim Gradient */}
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />

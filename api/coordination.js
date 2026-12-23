@@ -165,6 +165,7 @@ function generateHtmlEmail(fields) {
   const city = escapeHtml(fields["City / District / Region"] || "Not provided");
   const pathway = escapeHtml(fields["Required Care Pathway"] || "Clinical Coordination");
   const speciality = escapeHtml(fields["Selected Speciality"] || "");
+  const subSpeciality = escapeHtml(fields["Selected Subspeciality"] || "");
   const notes = escapeHtml(fields["Patient Notes / Details"] || "");
   const uploadedDocName = escapeHtml(fields["Uploaded Document / Report"] || "");
   const timeIST = escapeHtml(fields["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
@@ -229,6 +230,11 @@ function generateHtmlEmail(fields) {
           <td class="label">Selected Speciality:</td>
           <td class="value" style="color: #0369a1;">${speciality}</td>
         </tr>` : ''}
+        ${subSpeciality ? `
+        <tr>
+          <td class="label">Subspeciality / Procedure:</td>
+          <td class="value" style="color: #0f766e;">${subSpeciality}</td>
+        </tr>` : ''}
         <tr>
           <td class="label">City / District / Village:</td>
           <td class="value">${city}</td>
@@ -251,7 +257,7 @@ function generateHtmlEmail(fields) {
 
       <div class="summary-box">
         <strong style="color: #0f172a;">Executive Dispatch Brief:</strong><br>
-        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>${speciality ? ` under clicked speciality <strong>${speciality}</strong>` : ''}. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> promptly to facilitate care.
+        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>${speciality ? ` under clicked speciality <strong>${speciality}</strong>${subSpeciality ? ` (${subSpeciality})` : ''}` : ''}. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> promptly to facilitate care.
       </div>
 
       <div class="actions">
@@ -343,6 +349,7 @@ export default async function handler(req, res) {
   const city = sanitizeSingleLine(rawPayload["City / District / Region"] || rawPayload.city, 150) || 'Not provided';
   const pathway = sanitizeSingleLine(rawPayload["Required Care Pathway"] || rawPayload.service, 150) || 'Clinical Coordination';
   const speciality = sanitizeSingleLine(rawPayload["Selected Speciality"] || rawPayload.speciality, 150);
+  const subSpeciality = sanitizeSingleLine(rawPayload["Selected Subspeciality"] || rawPayload.subSpeciality, 150);
   const notes = sanitizeMultiline(rawPayload["Patient Notes / Details"] || rawPayload.notes, 2000);
   const uploadedDocName = attachmentResult.attachment
     ? `${attachmentResult.attachment.filename} (${Math.max(1, Math.round(attachmentResult.attachment.content.length / 1024))} KB)`
@@ -355,6 +362,7 @@ export default async function handler(req, res) {
 
   const sanitizedFields = {
     ...(speciality ? { "Selected Speciality": speciality } : {}),
+    ...(subSpeciality ? { "Selected Subspeciality": subSpeciality } : {}),
     "Patient / Guardian Name": patientName,
     "Contact Telephone": cleanPhone,
     "City / District / Region": city,
@@ -371,8 +379,9 @@ export default async function handler(req, res) {
 
   const targetEmail = 'logistics.aapka@gmail.com';
   const htmlContent = generateHtmlEmail(sanitizedFields);
-  const defaultSubject = speciality
-    ? `[Aapka Speciality Inquiry: ${speciality}] ${patientName} (${city})`
+  const specLabel = speciality ? (subSpeciality ? `${speciality} — ${subSpeciality}` : speciality) : '';
+  const defaultSubject = specLabel
+    ? `[Aapka Speciality Inquiry: ${specLabel}] ${patientName} (${city})`
     : `[Aapka Care Request] ${pathway} — ${patientName} (${city})`;
   const subjectLine = sanitizeSingleLine(rawPayload._subject || defaultSubject, 180) || defaultSubject;
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText, Stethoscope } from 'lucide-react';
 import { AapkaLogo } from './AapkaLogo';
+import { FormTeddyMascot } from './FormTeddyMascot';
 import type { Translations } from '../i18n/translations';
 import { SPECIALITIES_LIST } from '../data/specialitiesData';
 import { 
@@ -18,6 +19,7 @@ interface BookingModalProps {
   onClose: () => void;
   initialService?: string;
   initialSpeciality?: string;
+  initialSubSpeciality?: string;
   t?: Translations['booking'];
 }
 
@@ -26,10 +28,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onClose, 
   initialService = 'hospitalization',
   initialSpeciality,
+  initialSubSpeciality,
   t
 }) => {
   const [service, setService] = useState(initialService);
   const [speciality, setSpeciality] = useState(initialSpeciality || '');
+  const [subSpeciality, setSubSpeciality] = useState(initialSubSpeciality || '');
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [city, setCity] = useState('');
@@ -44,7 +48,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       setService(initialService);
     }
     setSpeciality(initialSpeciality || '');
-  }, [initialService, initialSpeciality, isOpen]);
+    setSubSpeciality(initialSubSpeciality || '');
+  }, [initialService, initialSpeciality, initialSubSpeciality, isOpen]);
 
   if (!isOpen) return null;
 
@@ -125,6 +130,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
     const pathwayName = getPathwayName(service);
     const trimmedSpeciality = speciality.trim();
+    const trimmedSubSpeciality = subSpeciality.trim();
 
     const result = await submitCoordinationLead({
       fullName: trimmedName,
@@ -132,8 +138,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       city: trimmedCity,
       servicePathway: pathwayName,
       ...(trimmedSpeciality ? { speciality: trimmedSpeciality } : {}),
+      ...(trimmedSubSpeciality ? { subSpeciality: trimmedSubSpeciality } : {}),
       source: trimmedSpeciality
-        ? `Aapka Specialities Page — ${trimmedSpeciality}`
+        ? `Aapka Specialities Page — ${trimmedSpeciality}${trimmedSubSpeciality ? ` (${trimmedSubSpeciality})` : ''}`
         : "Aapka Web Portal (Access Clinical Coordination Modal)",
       ...(documentAttachment ? { documentAttachment } : {})
     });
@@ -155,6 +162,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setContact('');
     setCity('');
     setSpeciality('');
+    setSubSpeciality('');
     setDocumentAttachment(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
     onClose();
@@ -178,14 +186,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const closeButton = t?.closeButton || "Close Window";
 
   const activeSpeciality = speciality.trim();
+  const activeSubSpeciality = subSpeciality.trim();
+  const matchedSpeciality = SPECIALITIES_LIST.find((item) => item.title === speciality);
+  const subSpecialityOptions = matchedSpeciality?.procedures || [];
+
   const leadData = {
     fullName: fullName.trim() || 'Patient',
     contact: contact.trim(),
     city: city.trim(),
     servicePathway: getPathwayName(service),
     ...(activeSpeciality ? { speciality: activeSpeciality } : {}),
+    ...(activeSubSpeciality ? { subSpeciality: activeSubSpeciality } : {}),
     source: activeSpeciality
-      ? `Aapka Specialities Page — ${activeSpeciality}`
+      ? `Aapka Specialities Page — ${activeSpeciality}${activeSubSpeciality ? ` (${activeSubSpeciality})` : ''}`
       : 'Aapka Web Portal (Access Clinical Coordination Modal)'
   };
 
@@ -193,12 +206,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const mailtoLink = buildMailtoUrl(leadData);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-zinc-950/40 backdrop-blur-md flex items-center justify-center p-4">
-      <div 
-        className="relative w-full max-w-lg rounded-2xl bg-white p-8 sm:p-10 shadow-2xl border border-zinc-200/80 animate-in fade-in zoom-in-95 duration-200"
-        role="dialog"
-        aria-modal="true"
-      >
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-zinc-950/40 backdrop-blur-md">
+      <div className="min-h-full flex items-center justify-center px-4 pt-28 sm:pt-32 pb-8">
+        <div 
+          className="relative w-full max-w-lg rounded-2xl bg-white p-8 sm:p-10 shadow-2xl border border-zinc-200/80 animate-in fade-in zoom-in-95 duration-200"
+          role="dialog"
+          aria-modal="true"
+        >
+          <FormTeddyMascot
+            isActive={Boolean(fullName || contact || city || documentAttachment)}
+            isSubmitted={submitted}
+            className="-top-[94px] sm:-top-[108px] right-16 sm:right-20"
+          />
         <button
           onClick={handleClose}
           className="absolute top-6 right-6 p-2 rounded-lg text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer"
@@ -250,31 +269,66 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             <div className="space-y-4">
               {speciality && (
-                <div className="space-y-2 p-3.5 rounded-xl bg-teal-50/90 border border-teal-200">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-                      <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
-                      Selected Speciality <span className="text-rose-500">*</span>
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-semibold uppercase tracking-wide">
-                      Pre-Selected
-                    </span>
+                <div className="space-y-3 p-3.5 rounded-xl bg-teal-50/90 border border-teal-200">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
+                        <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
+                        Selected Speciality <span className="text-rose-500">*</span>
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-semibold uppercase tracking-wide">
+                        Pre-Selected
+                      </span>
+                    </div>
+                    <select
+                      required
+                      value={speciality}
+                      onChange={(e) => {
+                        setSpeciality(e.target.value);
+                        setSubSpeciality('');
+                      }}
+                      className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-sm font-semibold text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                    >
+                      {!SPECIALITIES_LIST.some((item) => item.title === speciality) && (
+                        <option value={speciality}>{speciality}</option>
+                      )}
+                      {SPECIALITIES_LIST.map((item) => (
+                        <option key={item.id} value={item.title}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                  <select
-                    required
-                    value={speciality}
-                    onChange={(e) => setSpeciality(e.target.value)}
-                    className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-sm font-semibold text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
-                  >
-                    {!SPECIALITIES_LIST.some((item) => item.title === speciality) && (
-                      <option value={speciality}>{speciality}</option>
-                    )}
-                    {SPECIALITIES_LIST.map((item) => (
-                      <option key={item.id} value={item.title}>
-                        {item.title}
-                      </option>
-                    ))}
-                  </select>
+
+                  {(subSpecialityOptions.length > 0 || subSpeciality) && (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <label
+                          htmlFor="booking-subspeciality"
+                          className="text-[11px] font-bold uppercase tracking-wider text-teal-800"
+                        >
+                          Subspeciality / Procedure
+                        </label>
+                        <span className="text-[10px] font-medium text-teal-700">Optional</span>
+                      </div>
+                      <select
+                        id="booking-subspeciality"
+                        value={subSpeciality}
+                        onChange={(e) => setSubSpeciality(e.target.value)}
+                        className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-xs sm:text-sm font-medium text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                      >
+                        <option value="">General Speciality Consultation / Evaluation</option>
+                        {subSpeciality && !subSpecialityOptions.includes(subSpeciality) && (
+                          <option value={subSpeciality}>{subSpeciality}</option>
+                        )}
+                        {subSpecialityOptions.map((proc) => (
+                          <option key={proc} value={proc}>
+                            {proc}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -457,6 +511,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <span className="font-semibold text-teal-700">{speciality}</span>
                 </div>
               )}
+              {subSpeciality && (
+                <div className="flex justify-between border-b border-zinc-200/60 pb-1.5">
+                  <span className="text-zinc-500 font-medium">Subspeciality:</span>
+                  <span className="font-semibold text-teal-700">{subSpeciality}</span>
+                </div>
+              )}
               <div className={`flex justify-between ${documentAttachment ? 'border-b border-zinc-200/60 pb-1.5' : ''}`}>
                 <span className="text-zinc-500 font-medium">City / District:</span>
                 <span className="font-semibold text-zinc-900">{city || 'Location Logged'}</span>
@@ -510,6 +570,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </button>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
