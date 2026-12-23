@@ -189,7 +189,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ id = 'team', embedded 
     },
     {
       name: 'Himanshu Sharma',
-      role: 'Business Development Executive (BDE)',
+      role: 'Assistant Manager',
       image: '/team/himanshu.webp',
       fallbackImage: '/team/himanshu.png',
       position: 'center top'
