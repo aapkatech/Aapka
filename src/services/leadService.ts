@@ -16,6 +16,7 @@ export interface ClinicalCoordinationLead {
   contact: string;
   city?: string;
   servicePathway: string;
+  speciality?: string;
   notes?: string;
   source?: string;
   documentAttachment?: LeadDocumentAttachment;
@@ -92,6 +93,7 @@ export function buildCoordinationEmailPayload(lead: ClinicalCoordinationLead) {
   const locationText = lead.city?.trim() || "Location Not Specified";
   const patientName = lead.fullName.trim();
   const pathway = lead.servicePathway.trim();
+  const speciality = lead.speciality?.trim() || '';
   const docLabel = lead.documentAttachment
     ? `${lead.documentAttachment.filename} (${Math.max(1, Math.round(lead.documentAttachment.sizeBytes / 1024))} KB)`
     : '';
@@ -106,7 +108,7 @@ PATIENT INFORMATION:
 • Full Name           : ${patientName}
 • Contact / WhatsApp  : ${cleanPhone}
 • City / District     : ${locationText}
-• Care Pathway        : ${pathway}
+${speciality ? `• Selected Speciality : ${speciality}\n` : ''}• Care Pathway        : ${pathway}
 ${docLabel ? `• Uploaded Document   : ${docLabel}\n` : ''}${lead.notes ? `• Clinical Notes      : ${lead.notes.trim()}\n` : ''}
 RESPONSE PROTOCOL:
 • SLA Protocol        : Dedicated Swasthya-Mitra Callback (< 15 Minutes)
@@ -114,15 +116,18 @@ RESPONSE PROTOCOL:
 • Destination Inbox   : ${AAPKA_LOGISTICS_EMAIL}
 
 ACTION REQUIRED:
-Please assign an on-duty Swasthya-Mitra coordinator or clinical desk executive to contact the patient at ${cleanPhone} immediately to confirm empanelled hospital beds, schedule diagnostics, or arrange patient transport.
+Please assign an on-duty Swasthya-Mitra coordinator or clinical desk executive to contact the patient at ${cleanPhone} immediately${speciality ? ` regarding ${speciality}` : ''} to confirm empanelled hospital beds, schedule diagnostics, or arrange patient transport.
 
 Direct Dial: tel:${cleanPhone}
 Direct WhatsApp: https://wa.me/${waNumber}`;
 
   return {
-    _subject: `🚨 [Aapka Care Request] ${pathway} — ${patientName} (${locationText})`,
+    _subject: speciality
+      ? `🚨 [Aapka Speciality Inquiry: ${speciality}] ${patientName} (${locationText})`
+      : `🚨 [Aapka Care Request] ${pathway} — ${patientName} (${locationText})`,
     
     // Structured key-value fields for email table
+    ...(speciality ? { "Selected Speciality": speciality } : {}),
     "Patient / Guardian Name": patientName,
     "Contact Telephone": cleanPhone,
     "City / District / Region": locationText,
@@ -145,14 +150,17 @@ Direct WhatsApp: https://wa.me/${waNumber}`;
  * Builds direct mailto: URL for sending from the user's native email client
  */
 export function buildMailtoUrl(lead: ClinicalCoordinationLead): string {
-  const subject = encodeURIComponent(`🚨 [Aapka Care Request] ${lead.servicePathway} — ${lead.fullName}`);
+  const subjectLabel = lead.speciality
+    ? `🚨 [Aapka Speciality Inquiry: ${lead.speciality}] ${lead.fullName}`
+    : `🚨 [Aapka Care Request] ${lead.servicePathway} — ${lead.fullName}`;
+  const subject = encodeURIComponent(subjectLabel);
   const body = encodeURIComponent(
 `PATIENT CLINICAL COORDINATION REQUEST
 ========================================
 Patient Name     : ${lead.fullName}
 Contact Number   : ${lead.contact}
 City / District  : ${lead.city || 'Not specified'}
-Required Pathway : ${lead.servicePathway}
+${lead.speciality ? `Speciality       : ${lead.speciality}\n` : ''}Required Pathway : ${lead.servicePathway}
 ${lead.notes ? `Clinical Notes   : ${lead.notes}\n` : ''}
 Sent to: ${AAPKA_LOGISTICS_EMAIL}
 Please assign a Swasthya-Mitra coordinator promptly.`
@@ -164,8 +172,9 @@ Please assign a Swasthya-Mitra coordinator promptly.`
  * Builds direct WhatsApp URL prefilled with clinical lead details
  */
 export function buildWhatsAppUrl(lead: ClinicalCoordinationLead): string {
+  const specialityPart = lead.speciality ? ` (${lead.speciality})` : '';
   const msg = encodeURIComponent(
-    `Hello Aapka Team, I require clinical coordination for ${lead.servicePathway}. Patient: ${lead.fullName}, Phone: ${lead.contact}, Location: ${lead.city || 'N/A'}. Please dispatch a Swasthya-Mitra coordinator promptly.`
+    `Hello Aapka Team, I require clinical coordination for ${lead.servicePathway}${specialityPart}. Patient: ${lead.fullName}, Phone: ${lead.contact}, Location: ${lead.city || 'N/A'}. Please dispatch a Swasthya-Mitra coordinator promptly.`
   );
   return `https://wa.me/919667033044?text=${msg}`;
 }
@@ -188,6 +197,7 @@ export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Pr
       contact: lead.contact,
       city: lead.city,
       servicePathway: lead.servicePathway,
+      speciality: lead.speciality,
       notes: lead.notes,
       source: lead.source,
       attachmentName: lead.documentAttachment?.filename,

@@ -37,7 +37,8 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
   ];
 
   const platformLinks = [
-    { label: "Our Team", to: "/team" },
+    { label: "Our Team", to: "/about#team" },
+    { label: "Specialities", to: "/specialities" },
     { label: "Media & Coverage", to: "/media" },
     { label: "Hospital Network", to: "/network" },
     { label: "About & Partnerships", to: "/about" },

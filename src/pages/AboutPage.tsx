@@ -6,7 +6,6 @@ import {
   CheckCircle2, 
   PhoneCall, 
   ArrowRight,
-  Sparkles,
   Award,
   Landmark,
   Users2,
@@ -15,6 +14,7 @@ import {
   Clock
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { TeamSection } from '../components/TeamSection';
 
 export const AboutPage: React.FC = () => {
   const patientGuarantees = [
@@ -256,13 +256,13 @@ export const AboutPage: React.FC = () => {
               </p>
 
               <div className="pt-2 border-t border-sky-100 flex items-center justify-between text-xs">
-                <Link
-                  to="/team"
+                <a
+                  href="#team"
                   className="text-sky-700 hover:text-sky-900 font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <span>Meet Our Leadership Team</span>
+                  <span>Meet Our Leadership &amp; Team</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </a>
                 <a
                   href="https://www.linkedin.com/in/aapkaprabal/"
                   target="_blank"
@@ -276,6 +276,9 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Embedded Team & Leadership Section (Merged into About) */}
+      <TeamSection id="team" embedded />
 
       {/* 3. The 4 Patient Promises (Our Core Values) */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-4 sm:space-y-5">

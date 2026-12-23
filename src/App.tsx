@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Footer } from './components/Footer';
@@ -7,8 +7,8 @@ import { BookingModal } from './components/BookingModal';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
+import { SpecialitiesPage } from './pages/SpecialitiesPage';
 import { NetworkPage } from './pages/NetworkPage';
-import { TeamPage } from './pages/TeamPage';
 import { MediaPage } from './pages/MediaPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -19,13 +19,15 @@ export function App() {
   const [lang, setLang] = useState<Language>('en');
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('hospitalization');
+  const [selectedSpeciality, setSelectedSpeciality] = useState<string | undefined>(undefined);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [privacyTab, setPrivacyTab] = useState<'privacy' | 'terms'>('privacy');
 
   const t = translations[lang] || translations.en;
 
-  const handleOpenBooking = (service: string = 'hospitalization') => {
+  const handleOpenBooking = (service: string = 'hospitalization', speciality?: string) => {
     setSelectedService(service);
+    setSelectedSpeciality(speciality);
     setIsBookingOpen(true);
   };
 
@@ -73,6 +75,14 @@ export function App() {
             } 
           />
           <Route 
+            path="/specialities" 
+            element={
+              <SpecialitiesPage 
+                onSelectSpeciality={(specTitle) => handleOpenBooking('hospitalization', specTitle)}
+              />
+            } 
+          />
+          <Route 
             path="/network" 
             element={
               <NetworkPage 
@@ -83,7 +93,7 @@ export function App() {
           />
           <Route 
             path="/team" 
-            element={<TeamPage />} 
+            element={<Navigate to="/about#team" replace />} 
           />
           <Route 
             path="/media" 
@@ -91,7 +101,7 @@ export function App() {
           />
           <Route 
             path="/founders" 
-            element={<TeamPage />} 
+            element={<Navigate to="/about#team" replace />} 
           />
           <Route 
             path="/about" 
@@ -114,8 +124,12 @@ export function App() {
       {/* Modern Clinical Coordination Modal */}
       <BookingModal
         isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
+        onClose={() => {
+          setIsBookingOpen(false);
+          setSelectedSpeciality(undefined);
+        }}
         initialService={selectedService}
+        initialSpeciality={selectedSpeciality}
         t={t.booking}
       />
 

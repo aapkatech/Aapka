@@ -187,13 +187,6 @@ export const MediaPage: React.FC = () => {
   // Spacious Photo Archive
   const photoGallery = [
     {
-      id: "aapka-hospital-photo",
-      title: "Aapka Hospital Care Access & Network Presence",
-      caption: "Welcoming hospital entrance representing Aapka's trusted care ecosystem and verified patient admission desks across India.",
-      tag: "Healthcare Facility",
-      image: "/aapka-hospital.jpg"
-    },
-    {
       id: "swati-rai-photo",
       title: "Swati Rai Award Ceremony — Sankalp Bharat Summit 2024",
       caption: "Aapka leadership receiving the 1st Prize Winner (₹10 Lakh) Swati Rai Award for Excellence in Entrepreneurship.",

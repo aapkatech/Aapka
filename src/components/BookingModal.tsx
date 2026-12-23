@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText } from 'lucide-react';
+import { X, Check, ArrowRight, ShieldCheck, AlertCircle, Loader2, Phone, MessageSquare, Mail, Upload, FileText, Stethoscope } from 'lucide-react';
 import { AapkaLogo } from './AapkaLogo';
 import type { Translations } from '../i18n/translations';
+import { SPECIALITIES_LIST } from '../data/specialitiesData';
 import { 
   submitCoordinationLead, 
   buildWhatsAppUrl, 
@@ -16,6 +17,7 @@ interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialService?: string;
+  initialSpeciality?: string;
   t?: Translations['booking'];
 }
 
@@ -23,9 +25,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen, 
   onClose, 
   initialService = 'hospitalization',
+  initialSpeciality,
   t
 }) => {
   const [service, setService] = useState(initialService);
+  const [speciality, setSpeciality] = useState(initialSpeciality || '');
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [city, setCity] = useState('');
@@ -39,7 +43,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     if (initialService) {
       setService(initialService);
     }
-  }, [initialService, isOpen]);
+    setSpeciality(initialSpeciality || '');
+  }, [initialService, initialSpeciality, isOpen]);
 
   if (!isOpen) return null;
 
@@ -119,13 +124,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setError(null);
 
     const pathwayName = getPathwayName(service);
+    const trimmedSpeciality = speciality.trim();
 
     const result = await submitCoordinationLead({
       fullName: trimmedName,
       contact: contact.trim(),
       city: trimmedCity,
       servicePathway: pathwayName,
-      source: "Aapka Web Portal (Access Clinical Coordination Modal)",
+      ...(trimmedSpeciality ? { speciality: trimmedSpeciality } : {}),
+      source: trimmedSpeciality
+        ? `Aapka Specialities Page — ${trimmedSpeciality}`
+        : "Aapka Web Portal (Access Clinical Coordination Modal)",
       ...(documentAttachment ? { documentAttachment } : {})
     });
 
@@ -145,6 +154,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setFullName('');
     setContact('');
     setCity('');
+    setSpeciality('');
     setDocumentAttachment(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
     onClose();
@@ -167,11 +177,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const successDesc = t?.successDesc || `Your care requirement has been transmitted to our clinical dispatch desk (${AAPKA_LOGISTICS_EMAIL}). A personal Swasthya-Mitra coordinator will call you.`;
   const closeButton = t?.closeButton || "Close Window";
 
+  const activeSpeciality = speciality.trim();
   const leadData = {
     fullName: fullName.trim() || 'Patient',
     contact: contact.trim(),
     city: city.trim(),
-    servicePathway: getPathwayName(service)
+    servicePathway: getPathwayName(service),
+    ...(activeSpeciality ? { speciality: activeSpeciality } : {}),
+    source: activeSpeciality
+      ? `Aapka Specialities Page — ${activeSpeciality}`
+      : 'Aapka Web Portal (Access Clinical Coordination Modal)'
   };
 
   const waLink = buildWhatsAppUrl(leadData);
@@ -234,6 +249,35 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             )}
 
             <div className="space-y-4">
+              {speciality && (
+                <div className="space-y-2 p-3.5 rounded-xl bg-teal-50/90 border border-teal-200">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
+                      <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
+                      Selected Speciality <span className="text-rose-500">*</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-semibold uppercase tracking-wide">
+                      Pre-Selected
+                    </span>
+                  </div>
+                  <select
+                    required
+                    value={speciality}
+                    onChange={(e) => setSpeciality(e.target.value)}
+                    className="w-full py-2 px-3 rounded-lg bg-white border border-teal-300 text-sm font-semibold text-zinc-900 focus:outline-none focus:border-teal-700 cursor-pointer"
+                  >
+                    {!SPECIALITIES_LIST.some((item) => item.title === speciality) && (
+                      <option value={speciality}>{speciality}</option>
+                    )}
+                    {SPECIALITIES_LIST.map((item) => (
+                      <option key={item.id} value={item.title}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
                   {serviceLabel} <span className="text-rose-500">*</span>
@@ -407,6 +451,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <span className="text-zinc-500 font-medium">Care Pathway:</span>
                 <span className="font-semibold text-zinc-900">{getPathwayName(service)}</span>
               </div>
+              {speciality && (
+                <div className="flex justify-between border-b border-zinc-200/60 pb-1.5">
+                  <span className="text-zinc-500 font-medium">Selected Speciality:</span>
+                  <span className="font-semibold text-teal-700">{speciality}</span>
+                </div>
+              )}
               <div className={`flex justify-between ${documentAttachment ? 'border-b border-zinc-200/60 pb-1.5' : ''}`}>
                 <span className="text-zinc-500 font-medium">City / District:</span>
                 <span className="font-semibold text-zinc-900">{city || 'Location Logged'}</span>

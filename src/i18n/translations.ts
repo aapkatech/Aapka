@@ -5,6 +5,7 @@ export interface Translations {
     home: string;
     about: string;
     services: string;
+    specialities?: string;
     testimonials: string;
     team: string;
     media?: string;
@@ -158,6 +159,7 @@ export const translations: Record<Language, Translations> = {
       home: "Home",
       about: "About",
       services: "Services",
+      specialities: "Specialities",
       testimonials: "Why Aapka",
       team: "Team",
       media: "Media",
@@ -500,6 +502,7 @@ export const translations: Record<Language, Translations> = {
       home: "होम",
       about: "हमारे बारे में",
       services: "सेवाएं",
+      specialities: "विशेषज्ञताएं",
       testimonials: "AAPKA ही क्यों?",
       team: "टीम",
       media: "मीडिया",

@@ -25,6 +25,7 @@ function generateHtmlEmail(payload) {
   const phone = escapeHtml(rawPhone);
   const city = escapeHtml(payload["City / District / Region"] || payload.city || "Not provided");
   const pathway = escapeHtml(payload["Required Care Pathway"] || payload.service || "Clinical Coordination");
+  const speciality = escapeHtml(payload["Selected Speciality"] || payload.speciality || "");
   const rawNotes = payload["Patient Notes / Details"] || payload.notes || "";
   const notes = escapeHtml(rawNotes);
   const uploadedDocName = escapeHtml(payload["Uploaded Document / Report"] || "");
@@ -85,6 +86,11 @@ function generateHtmlEmail(payload) {
           <td class="label">Care Pathway:</td>
           <td class="value">${pathway}</td>
         </tr>
+        ${speciality ? `
+        <tr>
+          <td class="label">Selected Speciality:</td>
+          <td class="value" style="color: #0369a1;">${speciality}</td>
+        </tr>` : ''}
         <tr>
           <td class="label">City / District / Village:</td>
           <td class="value">${city}</td>
@@ -107,7 +113,7 @@ function generateHtmlEmail(payload) {
 
       <div class="summary-box">
         <strong style="color: #0f172a;">Executive Dispatch Brief:</strong><br>
-        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> promptly to facilitate care.
+        Patient <strong>${patientName}</strong> in <strong>${city}</strong> requires coordination for <strong>${pathway}</strong>${speciality ? ` under clicked speciality <strong>${speciality}</strong>` : ''}. An authorized clinical coordinator should contact <strong>${cleanPhone}</strong> promptly to facilitate care.
       </div>
 
       <div class="actions">

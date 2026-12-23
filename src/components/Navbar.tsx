@@ -25,10 +25,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
   }, []);
 
   const navLinks = [
-    { to: "/", label: t?.home || (lang === 'hi' ? 'होम' : 'Home') },
     { to: "/about", label: t?.about || (lang === 'hi' ? 'हमारे बारे में' : 'About') },
     { to: "/services", label: t?.services || (lang === 'hi' ? 'सेवाएं' : 'Services') },
-    { to: "/team", label: t?.team || (lang === 'hi' ? 'टीम' : 'Team') },
+    { to: "/specialities", label: t?.specialities || (lang === 'hi' ? 'विशेषज्ञताएं' : 'Specialities') },
     { to: "/media", label: t?.media || (lang === 'hi' ? 'मीडिया' : 'Media') },
     { to: "/contact", label: t?.contact || (lang === 'hi' ? 'संपर्क करें' : 'Contact Us') }
   ];
@@ -53,8 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
         {/* Center / Navigation Links */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.to || 
-              (link.to === '/team' && location.pathname === '/founders');
+            const isActive = location.pathname === link.to;
             return (
               <Link 
                 key={link.to} 
@@ -151,8 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t }) => {
 
           <nav className="flex flex-col space-y-3 text-sm font-medium text-slate-700">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.to || 
-                (link.to === '/team' && location.pathname === '/founders');
+              const isActive = location.pathname === link.to;
               return (
                 <Link 
                   key={link.to} 
