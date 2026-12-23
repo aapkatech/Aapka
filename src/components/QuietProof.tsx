@@ -127,11 +127,11 @@ export const QuietProof: React.FC<QuietProofProps> = () => {
           ))}
         </div>
 
-        {/* Circular More Button Navigating to About Section */}
+        {/* Circular More Button Navigating to Media Page */}
         <div className="flex justify-center sm:justify-end pt-1">
           <Link
-            to="/about"
-            aria-label="View more awards and partnerships on About page"
+            to="/media"
+            aria-label="View more awards, photos, and recognition on Media page"
             className="group w-20 h-20 rounded-full bg-gradient-to-br from-sky-600 via-sky-700 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-600/25 hover:shadow-xl hover:scale-105 transition-all duration-200 flex flex-col items-center justify-center gap-0.5 border-2 border-white ring-1 ring-sky-200"
           >
             <span className="text-xs font-bold tracking-wider uppercase">More</span>
