@@ -11,16 +11,20 @@ import {
   Calendar,
   FileText,
   Play,
-  Globe
+  Globe,
+  BookOpen,
+  Clock
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VideoTestimonials } from '../components/testimonials/VideoTestimonials';
+import { BLOG_POSTS, type BlogPost } from '../data/blogsData';
 
-type MediaTab = 'all' | 'news' | 'photos' | 'videos' | 'awards' | 'podcasts';
+type MediaTab = 'all' | 'news' | 'photos' | 'videos' | 'awards' | 'podcasts' | 'blogs';
 
 export const MediaPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<MediaTab>('all');
   const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; title: string; caption: string } | null>(null);
+  const [selectedBlog, setSelectedBlog] = useState<BlogPost | null>(null);
 
   const tabs: Array<{ id: MediaTab; label: string }> = [
     { id: 'all', label: 'All Coverage' },
@@ -28,7 +32,8 @@ export const MediaPage: React.FC = () => {
     { id: 'photos', label: 'Photos & Gallery' },
     { id: 'videos', label: 'Video Testimonials' },
     { id: 'awards', label: 'Awards' },
-    { id: 'podcasts', label: 'Podcasts & Talks' }
+    { id: 'podcasts', label: 'Podcasts & Talks' },
+    { id: 'blogs', label: 'Blogs' }
   ];
 
   // Expanded "Featured in Leading National & Global Media" Showcase
@@ -313,6 +318,7 @@ export const MediaPage: React.FC = () => {
   const showVideos = activeTab === 'all' || activeTab === 'videos';
   const showAwards = activeTab === 'all' || activeTab === 'awards';
   const showPodcasts = activeTab === 'all' || activeTab === 'podcasts';
+  const showBlogs = activeTab === 'all' || activeTab === 'blogs';
 
   return (
     <div className="py-4 sm:py-6 space-y-6 sm:space-y-8 bg-transparent">
@@ -752,7 +758,98 @@ export const MediaPage: React.FC = () => {
         </section>
       )}
 
-      {/* 6. Media & Press Inquiries CTA */}
+      {/* 6. Aapka Editorial Blogs Section */}
+      {showBlogs && (
+        <section id="blogs" className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Aapka Editorial &amp; Health Guides</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
+                Blogs
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600">
+                Practical healthcare guides, surgical tariff insights, and rural care stories curated by the Aapka team.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-xs font-semibold text-sky-800 self-start sm:self-auto shrink-0">
+              <Clock className="w-3.5 h-3.5 text-sky-600" />
+              <span>Articles Updating Regularly</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {BLOG_POSTS.map((post) => (
+              <article
+                key={post.id}
+                className="rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 hover:border-sky-300 shadow-xs hover:shadow-md transition-all p-6 sm:p-7 flex flex-col justify-between space-y-4 relative overflow-hidden"
+              >
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-600" />
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80">
+                      {post.category}
+                    </span>
+                    <span
+                      className={`text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                        post.status === 'Published'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-amber-50 text-amber-800 border-amber-200/80'
+                      }`}
+                    >
+                      {post.status}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                    {post.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {post.summary}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-3 border-t border-sky-100">
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-md bg-sky-50/70 border border-sky-200/60 text-[11px] font-medium text-slate-700"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-sky-600" />
+                      <span>{post.dateLabel ? `${post.dateLabel} · ${post.readTime}` : post.readTime}</span>
+                    </span>
+                    {post.content && post.content.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedBlog(post)}
+                        className="font-bold text-sky-700 hover:text-sky-900 transition-colors cursor-pointer"
+                      >
+                        Read Article →
+                      </button>
+                    ) : (
+                      <span className="text-[11px] font-semibold text-sky-700">Editorial Slot Ready</span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 7. Media & Press Inquiries CTA */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600" />
@@ -782,6 +879,51 @@ export const MediaPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Blog Reader Modal (opens when published full article content is available) */}
+      {selectedBlog && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedBlog.title}
+          className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setSelectedBlog(null)}
+        >
+          <div
+            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-100 bg-slate-50/80">
+              <div className="space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                  {selectedBlog.category} • {selectedBlog.readTime}
+                </span>
+                <h4 className="text-lg sm:text-xl font-bold text-slate-900 font-serif">
+                  {selectedBlog.title}
+                </h4>
+                {(selectedBlog.author || selectedBlog.dateLabel) && (
+                  <p className="text-xs text-slate-500">
+                    {[selectedBlog.author, selectedBlog.dateLabel].filter(Boolean).join(' • ')}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedBlog(null)}
+                className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+                aria-label="Close blog dialog"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4 overflow-y-auto text-sm text-slate-700 leading-relaxed">
+              {(selectedBlog.content || [selectedBlog.summary]).map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Lightbox Modal for Full Photo Inspection */}
       {selectedPhoto && (

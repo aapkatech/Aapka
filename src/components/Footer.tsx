@@ -4,10 +4,11 @@ import { Link } from 'react-router-dom';
 import { AapkaLogo } from './AapkaLogo';
 import { AppDownloadButton } from './AppDownloadButton';
 import type { Translations } from '../i18n/translations';
+import type { LegalTab } from './PrivacyPolicyModal';
 
 interface FooterProps {
   t?: Translations['footer'];
-  onOpenPrivacy?: (tab: 'privacy' | 'terms') => void;
+  onOpenPrivacy?: (tab: LegalTab) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
@@ -171,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onOpenPrivacy }) => {
             </button>
             <button
               type="button"
-              onClick={() => onOpenPrivacy ? onOpenPrivacy('privacy') : null}
+              onClick={() => onOpenPrivacy ? onOpenPrivacy('governance') : null}
               className="hover:text-zinc-900 transition-colors cursor-pointer text-left"
             >
               {governance}

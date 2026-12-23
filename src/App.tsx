@@ -4,7 +4,7 @@ import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
-import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { PrivacyPolicyModal, type LegalTab } from './components/PrivacyPolicyModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SpecialitiesPage } from './pages/SpecialitiesPage';
@@ -23,7 +23,7 @@ export function App() {
   const [selectedSpeciality, setSelectedSpeciality] = useState<string | undefined>(undefined);
   const [selectedSubSpeciality, setSelectedSubSpeciality] = useState<string | undefined>(undefined);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
-  const [privacyTab, setPrivacyTab] = useState<'privacy' | 'terms'>('privacy');
+  const [privacyTab, setPrivacyTab] = useState<LegalTab>('privacy');
 
   const t = translations[lang] || translations.en;
 
@@ -38,7 +38,7 @@ export function App() {
     setIsBookingOpen(true);
   };
 
-  const handleOpenPrivacy = (tab: 'privacy' | 'terms' = 'privacy') => {
+  const handleOpenPrivacy = (tab: LegalTab = 'privacy') => {
     setPrivacyTab(tab);
     setIsPrivacyOpen(true);
   };
@@ -154,6 +154,7 @@ export function App() {
 
       {/* Privacy & Patient Data Safeguards Modal (DPDP Act 2023) */}
       <PrivacyPolicyModal
+        key={isPrivacyOpen ? privacyTab : 'legal-closed'}
         isOpen={isPrivacyOpen}
         onClose={() => setIsPrivacyOpen(false)}
         initialTab={privacyTab}
