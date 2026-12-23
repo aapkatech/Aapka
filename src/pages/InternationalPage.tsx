@@ -91,6 +91,22 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
 
   const internationalServices = [
     {
+      id: "medical-travel",
+      title: "International Medical Travel to India",
+      badge: "Medical Value Travel",
+      icon: Plane,
+      accent: "text-emerald-700 bg-emerald-50 border-emerald-200/80",
+      description:
+        "End-to-end treatment coordination for overseas patients seeking cardiac surgery, oncology, organ transplant, orthopaedics, or aesthetics & hair transplant at 250+ vetted Indian hospitals.",
+      features: [
+        "Written Treatment Cost Estimates",
+        "Hospital Admission & ICU Staging",
+        "Pre & Post-Op Clinical Escort"
+      ],
+      serviceKey: "hospitalization",
+      subSpeciality: "International Patient Treatment in India"
+    },
+    {
       id: "nri-parent-care",
       title: "NRI & Overseas Family Care in India",
       badge: "For Families Abroad",
@@ -121,22 +137,6 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
       ],
       serviceKey: "teleconsult",
       subSpeciality: "Worldwide Video Teleconsultation"
-    },
-    {
-      id: "medical-travel",
-      title: "International Medical Travel to India",
-      badge: "Medical Value Travel",
-      icon: Plane,
-      accent: "text-emerald-700 bg-emerald-50 border-emerald-200/80",
-      description:
-        "End-to-end treatment coordination for overseas patients seeking cardiac surgery, oncology, organ transplant, orthopaedics, or aesthetics & hair transplant at 250+ vetted Indian hospitals.",
-      features: [
-        "Written Treatment Cost Estimates",
-        "Hospital Admission & ICU Staging",
-        "Pre & Post-Op Clinical Escort"
-      ],
-      serviceKey: "hospitalization",
-      subSpeciality: "International Patient Treatment in India"
     },
     {
       id: "global-second-opinion",
