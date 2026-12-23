@@ -78,6 +78,14 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
         "Official AMBA & BGA Startup of the Year Finalists booklet highlighting India (SmartGram — Goa Institute of Management) as the sole non-European country finalist alongside UK, Austria, France, and Spain.",
       tag: "Only Non-European Finalist",
       image: "/media/amba-only-non-european-finalist.webp"
+    },
+    {
+      id: "amar-ujala-amba",
+      title: "Press Spotlight — AMBA & BGA Excellence Awards, London",
+      caption:
+        "Amar Ujala newspaper feature highlighting Prabal Pratap Singh and SmartGram/Aapka being honored internationally at the AMBA & BGA Excellence Awards in London.",
+      tag: "Amar Ujala · London Coverage",
+      image: "/press/amar-ujala-amba-clipping.webp"
     }
   ];
 
@@ -270,7 +278,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {internationalGallery.map((photo) => (
             <div
               key={photo.id}

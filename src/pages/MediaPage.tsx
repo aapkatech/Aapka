@@ -66,10 +66,9 @@ export const MediaPage: React.FC = () => {
     {
       outlet: "Amar Ujala",
       category: "Regional Healthcare Report",
-      headline: "Healthcare Startup SmartGram Honored at AMBA & BGA Awards, London",
-      summary: "Regional print feature highlighting Founder Prabal Pratap Singh's global AMBA & BGA Excellence recognition in London for rural healthcare innovation and patient trust.",
-      accent: "from-teal-500 to-sky-600",
-      image: "/press/amar-ujala-amba-clipping.webp"
+      headline: "Fast-Track ICU Staging & Care Navigation Across 17+ Cities",
+      summary: "Highlighting Aapka's 24/7 clinical desk and emergency ambulance coordination connecting emerging towns to Tier-1 tertiary care specialists.",
+      accent: "from-teal-500 to-sky-600"
     },
     {
       outlet: "Major Regional News Networks",
