@@ -10,6 +10,146 @@
 
 import { sendEmail } from '../server/email.js';
 
+const MAX_DOCUMENT_BYTES = 2 * 1024 * 1024;
+const ALLOWED_MIME_TYPES = new Set([
+  'application/pdf',
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+]);
+const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/(www\.)?aapka\.co\.in$/i,
+  /^https:\/\/([a-z0-9-]+\.)+airoapp\.ai$/i,
+  /^https:\/\/([a-z0-9-]+\.)+vercel\.app$/i,
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/i,
+];
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 12;
+const rateLimitStore = new Map();
+
+function stripControlChars(input, preserveNewlines) {
+  let out = '';
+  for (const ch of String(input ?? '')) {
+    const code = ch.charCodeAt(0);
+    if (preserveNewlines && (code === 10 || code === 9)) {
+      out += ch;
+    } else if (code === 13 || code === 10) {
+      out += preserveNewlines ? '' : ' ';
+    } else if (code >= 32 && code !== 127) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function sanitizeSingleLine(value, maxLen = 160) {
+  return stripControlChars(value, false)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function sanitizeMultiline(value, maxLen = 2000) {
+  return stripControlChars(value, true)
+    .trim()
+    .slice(0, maxLen);
+}
+
+function getClientIp(req) {
+  const xff = req.headers?.['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  return req.ip || req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  if (rateLimitStore.size > 500) {
+    for (const [key, entry] of rateLimitStore.entries()) {
+      if (now >= entry.resetAt) rateLimitStore.delete(key);
+    }
+  }
+  const current = rateLimitStore.get(ip);
+  if (!current || now >= current.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (current.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)) };
+  }
+  current.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function validateAndDecodeAttachment(rawAttachment) {
+  if (!rawAttachment) return { attachment: undefined };
+  if (
+    typeof rawAttachment !== 'object' ||
+    typeof rawAttachment.filename !== 'string' ||
+    typeof rawAttachment.base64Content !== 'string'
+  ) {
+    return { error: 'Invalid document attachment payload.' };
+  }
+
+  const safeFilename = (rawAttachment.filename.split(/[/\\]/).pop() || '')
+    .replace(/[^a-zA-Z0-9._ -]/g, '_')
+    .trim()
+    .slice(0, 120);
+  const lowerName = safeFilename.toLowerCase();
+  if (!safeFilename || !/\.(pdf|jpe?g|png|webp)$/.test(lowerName)) {
+    return { error: 'Unsupported document extension. Allowed: PDF, JPG, PNG, WEBP.' };
+  }
+
+  const contentType = sanitizeSingleLine(rawAttachment.contentType, 80).toLowerCase();
+  if (contentType && !ALLOWED_MIME_TYPES.has(contentType)) {
+    return { error: 'Unsupported document MIME type.' };
+  }
+
+  const cleanBase64 = rawAttachment.base64Content.replace(/\s+/g, '');
+  if (!cleanBase64 || !/^[A-Za-z0-9+/=]+$/.test(cleanBase64)) {
+    return { error: 'Malformed base64 document payload.' };
+  }
+
+  const buffer = Buffer.from(cleanBase64, 'base64');
+  if (buffer.length === 0 || buffer.length > MAX_DOCUMENT_BYTES) {
+    return { error: 'Uploaded document must be between 1 byte and 2 MB.' };
+  }
+
+  const isPdf = buffer.length >= 5 && buffer.subarray(0, 4).toString('ascii') === '%PDF';
+  const isJpeg = buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  const isPng =
+    buffer.length >= 4 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47;
+  const isWebp =
+    buffer.length >= 12 &&
+    buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buffer.subarray(8, 12).toString('ascii') === 'WEBP';
+
+  const signatureMatches =
+    (lowerName.endsWith('.pdf') && isPdf) ||
+    (/\.(jpe?g)$/.test(lowerName) && isJpeg) ||
+    (lowerName.endsWith('.png') && isPng) ||
+    (lowerName.endsWith('.webp') && isWebp);
+
+  if (!signatureMatches) {
+    return { error: 'Uploaded file signature does not match declared file type.' };
+  }
+
+  return {
+    attachment: {
+      filename: safeFilename,
+      content: buffer,
+      contentType: contentType || (lowerName.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+    },
+  };
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -19,20 +159,18 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-function generateHtmlEmail(payload) {
-  const patientName = escapeHtml(payload["Patient / Guardian Name"] || payload.name || "Patient");
-  const rawPhone = payload["Contact Telephone"] || payload.phone || "Not provided";
-  const phone = escapeHtml(rawPhone);
-  const city = escapeHtml(payload["City / District / Region"] || payload.city || "Not provided");
-  const pathway = escapeHtml(payload["Required Care Pathway"] || payload.service || "Clinical Coordination");
-  const speciality = escapeHtml(payload["Selected Speciality"] || payload.speciality || "");
-  const rawNotes = payload["Patient Notes / Details"] || payload.notes || "";
-  const notes = escapeHtml(rawNotes);
-  const uploadedDocName = escapeHtml(payload["Uploaded Document / Report"] || "");
-  const timeIST = escapeHtml(payload["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+function generateHtmlEmail(fields) {
+  const patientName = escapeHtml(fields["Patient / Guardian Name"] || "Patient");
+  const rawPhone = fields["Contact Telephone"] || "Not provided";
+  const city = escapeHtml(fields["City / District / Region"] || "Not provided");
+  const pathway = escapeHtml(fields["Required Care Pathway"] || "Clinical Coordination");
+  const speciality = escapeHtml(fields["Selected Speciality"] || "");
+  const notes = escapeHtml(fields["Patient Notes / Details"] || "");
+  const uploadedDocName = escapeHtml(fields["Uploaded Document / Report"] || "");
+  const timeIST = escapeHtml(fields["Request Time (IST)"] || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
 
-  const cleanPhone = String(rawPhone).replace(/[^0-9+]/g, '');
-  const digitsOnly = String(rawPhone).replace(/[^0-9]/g, '');
+  const cleanPhone = String(rawPhone).replace(/[^0-9+]/g, '').slice(0, 20);
+  const digitsOnly = String(rawPhone).replace(/[^0-9]/g, '').slice(0, 15);
   const waNumber = digitsOnly.length === 10 ? `91${digitsOnly}` : digitsOnly;
 
   return `
@@ -133,43 +271,112 @@ function generateHtmlEmail(payload) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST');
+  const origin = req.headers?.origin;
+  const host = sanitizeSingleLine(req.headers?.host || '', 120).toLowerCase();
+  let originMatchesHost = false;
+  if (typeof origin === 'string' && host) {
+    try {
+      originMatchesHost = new URL(origin).host.toLowerCase() === host;
+    } catch {
+      originMatchesHost = false;
+    }
+  }
+  const isOriginAllowed =
+    !origin ||
+    originMatchesHost ||
+    ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
+
+  if (typeof origin === 'string' && isOriginAllowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'OPTIONS,POST');
   res.setHeader(
     'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
+    'Accept, Content-Type, X-Requested-With'
   );
 
   if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+    return isOriginAllowed ? res.status(200).end() : res.status(403).end();
+  }
+
+  if (!isOriginAllowed) {
+    return res.status(403).json({ success: false, message: 'Origin not allowed.' });
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method Not Allowed' });
   }
 
-  const rawPayload = req.body || {};
-  const rawAttachment = rawPayload._attachment;
-  const { _attachment: _ignoredAttachment, ...payload } = rawPayload;
+  const rateLimit = checkRateLimit(getClientIp(req));
+  if (!rateLimit.allowed) {
+    res.setHeader('Retry-After', String(rateLimit.retryAfterSec));
+    return res.status(429).json({
+      success: false,
+      message: 'Too many requests. Please try again shortly or call +91 8860880044.',
+    });
+  }
+
+  const rawPayload = req.body;
+  if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
+    return res.status(400).json({ success: false, message: 'Invalid request body.' });
+  }
+
+  const patientName = sanitizeSingleLine(rawPayload["Patient / Guardian Name"] || rawPayload.name, 120);
+  const rawPhone = sanitizeSingleLine(rawPayload["Contact Telephone"] || rawPayload.phone, 25);
+  const digitsOnly = rawPhone.replace(/[^0-9]/g, '');
+
+  if (!patientName || digitsOnly.length < 10 || digitsOnly.length > 15) {
+    return res.status(400).json({
+      success: false,
+      message: 'Valid patient name and 10-digit contact number are required.',
+    });
+  }
+
+  const attachmentResult = validateAndDecodeAttachment(rawPayload._attachment);
+  if (attachmentResult.error) {
+    return res.status(400).json({ success: false, message: attachmentResult.error });
+  }
+
+  const cleanPhone = rawPhone.replace(/[^0-9+]/g, '').slice(0, 20);
+  const waNumber = digitsOnly.length === 10 ? `91${digitsOnly}` : digitsOnly;
+  const city = sanitizeSingleLine(rawPayload["City / District / Region"] || rawPayload.city, 150) || 'Not provided';
+  const pathway = sanitizeSingleLine(rawPayload["Required Care Pathway"] || rawPayload.service, 150) || 'Clinical Coordination';
+  const speciality = sanitizeSingleLine(rawPayload["Selected Speciality"] || rawPayload.speciality, 150);
+  const notes = sanitizeMultiline(rawPayload["Patient Notes / Details"] || rawPayload.notes, 2000);
+  const uploadedDocName = attachmentResult.attachment
+    ? `${attachmentResult.attachment.filename} (${Math.max(1, Math.round(attachmentResult.attachment.content.length / 1024))} KB)`
+    : sanitizeSingleLine(rawPayload["Uploaded Document / Report"], 140);
+  const timeIST =
+    sanitizeSingleLine(rawPayload["Request Time (IST)"], 80) ||
+    new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const sourcePlatform = sanitizeSingleLine(rawPayload["Source Platform"] || rawPayload.source, 160) || 'Aapka Health Platform';
+  const brief = sanitizeMultiline(rawPayload["Clinical Dispatch Brief"], 3000);
+
+  const sanitizedFields = {
+    ...(speciality ? { "Selected Speciality": speciality } : {}),
+    "Patient / Guardian Name": patientName,
+    "Contact Telephone": cleanPhone,
+    "City / District / Region": city,
+    "Required Care Pathway": pathway,
+    ...(uploadedDocName ? { "Uploaded Document / Report": uploadedDocName } : {}),
+    ...(notes ? { "Patient Notes / Details": notes } : {}),
+    ...(brief ? { "Clinical Dispatch Brief": brief } : {}),
+    "Quick Call Patient": `tel:${cleanPhone}`,
+    "Quick WhatsApp Patient": waNumber ? `https://wa.me/${waNumber}` : 'N/A',
+    "Request Time (IST)": timeIST,
+    "Privacy & Compliance": "DPDP Act 2023 & HIPAA Healthcare Vault Compliant",
+    "Source Platform": sourcePlatform,
+  };
 
   const targetEmail = 'logistics.aapka@gmail.com';
-  const htmlContent = generateHtmlEmail(payload);
-  const subjectLine = payload._subject || `🚨 [Aapka Care Request] ${payload["Required Care Pathway"] || 'Clinical Coordination'} — ${payload["Patient / Guardian Name"] || 'Patient'}`;
+  const htmlContent = generateHtmlEmail(sanitizedFields);
+  const defaultSubject = speciality
+    ? `[Aapka Speciality Inquiry: ${speciality}] ${patientName} (${city})`
+    : `[Aapka Care Request] ${pathway} — ${patientName} (${city})`;
+  const subjectLine = sanitizeSingleLine(rawPayload._subject || defaultSubject, 180) || defaultSubject;
 
-  const emailAttachments =
-    rawAttachment &&
-    typeof rawAttachment.filename === 'string' &&
-    typeof rawAttachment.base64Content === 'string' &&
-    rawAttachment.base64Content.length > 0
-      ? [
-          {
-            filename: rawAttachment.filename,
-            content: Buffer.from(rawAttachment.base64Content, 'base64'),
-            contentType: rawAttachment.contentType || undefined
-          }
-        ]
-      : undefined;
+  const emailAttachments = attachmentResult.attachment ? [attachmentResult.attachment] : undefined;
 
   // 1. GoDaddy Node.js Hosting platform email gateway (when CONTACT_FORM_RECIPIENT_EMAIL is set)
   const recipientEmail = process.env.CONTACT_FORM_RECIPIENT_EMAIL;
@@ -178,7 +385,7 @@ export default async function handler(req, res) {
       await sendEmail({
         to: recipientEmail,
         subject: subjectLine,
-        text: payload["Clinical Dispatch Brief"] || JSON.stringify(payload, null, 2),
+        text: brief || `${patientName} (${cleanPhone}) — ${pathway}${speciality ? ` / ${speciality}` : ''} — ${city}`,
         html: htmlContent,
         ...(emailAttachments ? { attachments: emailAttachments } : {})
       });
@@ -200,15 +407,16 @@ export default async function handler(req, res) {
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
+          ...sanitizedFields,
           access_key: web3Key,
-          subject: subjectLine,
-          ...payload
+          from_name: 'Aapka Clinical Care Desk',
+          subject: subjectLine
         })
       });
       clearTimeout(timeout);
       const w3Data = await w3Res.json();
       if (w3Data.success) {
-        return res.status(200).json({ success: true, provider: 'web3forms', data: w3Data });
+        return res.status(200).json({ success: true, provider: 'web3forms', message: 'Request dispatched successfully' });
       }
     } catch (w3Err) {
       console.warn('Web3Forms delivery failed:', w3Err);
@@ -236,9 +444,8 @@ export default async function handler(req, res) {
         })
       });
       clearTimeout(timeout);
-      const resendData = await resendRes.json();
       if (resendRes.ok) {
-        return res.status(200).json({ success: true, provider: 'resend', data: resendData });
+        return res.status(200).json({ success: true, provider: 'resend', message: 'Request dispatched successfully' });
       }
     } catch (resendErr) {
       console.warn('Resend delivery failed:', resendErr);
@@ -259,11 +466,15 @@ export default async function handler(req, res) {
         'Origin': 'https://aapka.co.in',
         'Referer': 'https://aapka.co.in/'
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        _subject: subjectLine,
+        ...sanitizedFields
+      })
     });
     clearTimeout(timeout);
-    const fsData = await fsRes.json();
-    return res.status(200).json({ success: true, provider: 'formsubmit', data: fsData });
+    if (fsRes.ok) {
+      return res.status(200).json({ success: true, provider: 'formsubmit', message: 'Request dispatched successfully' });
+    }
   } catch (fsErr) {
     console.warn('FormSubmit timed out or failed:', fsErr && fsErr.message);
   }
@@ -273,13 +484,6 @@ export default async function handler(req, res) {
   return res.status(200).json({
     success: true,
     provider: 'client_fallback',
-    message: 'Lead received and logged in local buffer.',
-    lead: {
-      patientName: payload["Patient / Guardian Name"],
-      phone: payload["Contact Telephone"],
-      city: payload["City / District / Region"],
-      pathway: payload["Required Care Pathway"],
-      timestamp: new Date().toISOString()
-    }
+    message: 'Lead received for client-side dispatch fallback.'
   });
 }

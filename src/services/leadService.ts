@@ -43,17 +43,45 @@ export const ALLOWED_DOCUMENT_TYPES = [
   'image/webp'
 ];
 
+async function hasAllowedDocumentSignature(file: File, lowerName: string): Promise<boolean> {
+  const headerBuffer = await file.slice(0, 12).arrayBuffer();
+  const bytes = new Uint8Array(headerBuffer);
+  if (bytes.length < 4) return false;
+
+  const isPdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46; // %PDF
+  const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  const isWebp =
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 && // RIFF
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50; // WEBP
+
+  if (lowerName.endsWith('.pdf') || file.type === 'application/pdf') return isPdf;
+  if (/\.(jpe?g)$/.test(lowerName) || file.type === 'image/jpeg' || file.type === 'image/jpg') return isJpeg;
+  if (lowerName.endsWith('.png') || file.type === 'image/png') return isPng;
+  if (lowerName.endsWith('.webp') || file.type === 'image/webp') return isWebp;
+  return isPdf || isJpeg || isPng || isWebp;
+}
+
 /**
  * Validates and converts an optional medical report / prescription file into base64 metadata.
  */
 export async function readLeadDocumentAttachment(file: File): Promise<LeadDocumentAttachment> {
-  if (file.size > MAX_DOCUMENT_BYTES) {
-    throw new Error('Document size must be 2 MB or less. Please choose a smaller PDF or image.');
+  if (file.size === 0 || file.size > MAX_DOCUMENT_BYTES) {
+    throw new Error('Document size must be between 1 byte and 2 MB. Please choose a valid PDF or image.');
   }
-  const lowerName = file.name.toLowerCase();
+  const safeFilename = (file.name.split(/[/\\]/).pop() || 'document')
+    .replace(/[^a-zA-Z0-9._ -]/g, '_')
+    .slice(0, 120);
+  const lowerName = safeFilename.toLowerCase();
   const hasAllowedExt = /\.(pdf|jpe?g|png|webp)$/.test(lowerName);
-  if (file.type && !ALLOWED_DOCUMENT_TYPES.includes(file.type) && !hasAllowedExt) {
+  if ((file.type && !ALLOWED_DOCUMENT_TYPES.includes(file.type)) || !hasAllowedExt) {
     throw new Error('Please upload a PDF, JPG, PNG, or WEBP document.');
+  }
+
+  const validSignature = await hasAllowedDocumentSignature(file, lowerName);
+  if (!validSignature) {
+    throw new Error('Selected file content does not match a valid PDF, JPG, PNG, or WEBP document.');
   }
 
   const base64Content = await new Promise<string>((resolve, reject) => {
@@ -68,7 +96,7 @@ export async function readLeadDocumentAttachment(file: File): Promise<LeadDocume
   });
 
   return {
-    filename: file.name,
+    filename: safeFilename,
     contentType: file.type || (lowerName.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
     base64Content,
     sizeBytes: file.size
@@ -181,31 +209,19 @@ export function buildWhatsAppUrl(lead: ClinicalCoordinationLead): string {
 
 /**
  * Dispatches the coordination lead with multi-layered reliability:
- * 1. Caches to localStorage audit log
+ * 1. Ensures no unencrypted patient PII persists in browser localStorage (DPDP Act 2023)
  * 2. Primary: Direct Client-Side Web3Forms API dispatch with verified Access Key
- * 3. Secondary: Vercel serverless relay
- * 4. Fallback: Local resilience buffer with one-click WhatsApp/Call escalation
+ * 3. Secondary: Backend relay (/api/coordination)
+ * 4. Fallback: Client-side WhatsApp/Call/Email escalation
  */
 export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Promise<LeadSubmissionResult> {
   const payload = buildCoordinationEmailPayload(lead);
 
-  // 1. Audit trail in browser storage (strip base64 binary so localStorage never overflows)
+  // 1. Remove any legacy unencrypted patient PII in browser storage (shared/Gram Mitra device protection)
   try {
-    const existing = JSON.parse(localStorage.getItem('aapka_leads_history') || '[]');
-    existing.unshift({
-      fullName: lead.fullName,
-      contact: lead.contact,
-      city: lead.city,
-      servicePathway: lead.servicePathway,
-      speciality: lead.speciality,
-      notes: lead.notes,
-      source: lead.source,
-      attachmentName: lead.documentAttachment?.filename,
-      submittedAt: new Date().toISOString()
-    });
-    localStorage.setItem('aapka_leads_history', JSON.stringify(existing.slice(0, 50)));
-  } catch (err) {
-    // Non-fatal
+    localStorage.removeItem('aapka_leads_history');
+  } catch {
+    // Non-fatal in private browsing / restricted storage contexts
   }
 
   // Prefer server gateway first when an optional document file is attached so email gateway receives the file bytes
@@ -250,10 +266,10 @@ export async function submitCoordinationLead(lead: ClinicalCoordinationLead): Pr
   // 2. Primary (or fallback if attachment gateway unavailable): Direct Client-Side Web3Forms Dispatch
   try {
     const web3Payload = {
+      ...payload,
       access_key: WEB3FORMS_ACCESS_KEY,
       from_name: "Aapka Clinical Care Desk",
-      subject: payload._subject,
-      ...payload
+      subject: payload._subject
     };
 
     const controller = new AbortController();

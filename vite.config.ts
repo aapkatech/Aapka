@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 const envPort = Number(process.env.PORT)
 const hasValidPort = Number.isFinite(envPort) && envPort > 0
+const devHost = process.env.HOST || (hasValidPort ? '0.0.0.0' : '127.0.0.1')
+const allowedDevHosts = ['localhost', '127.0.0.1', '.aapka.co.in', '.airoapp.ai']
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,13 +14,13 @@ export default defineConfig({
     tailwindcss(),
   ],
   server: {
-    host: '0.0.0.0',
+    host: devHost,
     ...(hasValidPort ? { port: envPort } : {}),
-    allowedHosts: true,
+    allowedHosts: allowedDevHosts,
   },
   preview: {
-    host: '0.0.0.0',
+    host: devHost,
     ...(hasValidPort ? { port: envPort } : {}),
-    allowedHosts: true,
+    allowedHosts: allowedDevHosts,
   },
 })
