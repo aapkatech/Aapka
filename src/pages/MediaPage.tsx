@@ -31,7 +31,7 @@ export const MediaPage: React.FC = () => {
     { id: 'podcasts', label: 'Podcasts & Talks' }
   ];
 
-  // Featured National & Regional Media Coverage (International features moved to /international)
+  // Expanded "Featured in Leading National & Global Media" Showcase
   const nationalMediaFeatures: Array<{
     outlet: string;
     category: string;
@@ -41,6 +41,14 @@ export const MediaPage: React.FC = () => {
     url?: string;
     image?: string;
   }> = [
+    {
+      outlet: "AIM2Flourish (UN PRME)",
+      category: "Global Innovation Story",
+      headline: "Bridging Rural Gaps Through Affordable Healthcare",
+      summary: "Global case study profiling Aapka's blended 'phygital' care model connecting underserved families with verified hospitals, transparent treatment packages, and aligned UN SDGs 3, 8 & 10.",
+      accent: "from-emerald-500 to-sky-600",
+      url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare"
+    },
     {
       outlet: "Rajasthan Patrika",
       category: "Print & Regional Daily",
@@ -83,6 +91,22 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
+  // Featured External Article (AIM2Flourish Innovation Case Study)
+  const featuredArticle = {
+    publication: "AIM2Flourish • UN PRME Showcase",
+    badge: "Featured Case Study",
+    title: "Bridging Rural Gaps Through Affordable Healthcare",
+    url: "https://aim2flourish.com/innovations/bridging-rural-gaps-through-affordable-healthcare",
+    institution: "Goa Institute of Management",
+    summary:
+      "Published on the global AIM2Flourish platform, this story examines how Aapka (SP Rural India Services Pvt. Ltd.) and founder Prabal Pratap Singh pair a blended phygital network with transparent pre-negotiated hospital tariffs—so families never delay critical care or resort to selling land and savings for avoidable medical markups.",
+    highlights: [
+      "SDG 3: Good Health & Well-Being",
+      "SDG 8: Decent Work & Economic Growth",
+      "SDG 10: Reduced Inequalities"
+    ]
+  };
+
   // Press Clippings & Field Report Slots
   const pressReports = [
     {
@@ -99,8 +123,22 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Featured Ministerial & National Recognition Photography (6-Card Showcase; UK & Denmark photos moved to /international)
+  // Featured Global, Ministerial & National Recognition Photography (9-Card Curated Showcase)
   const featuredCoveragePhotos = [
+    {
+      id: "amba-winning",
+      title: "AMBA & BGA Startup of the Year Award — Winner",
+      caption: "Prabal Pratap Singh (Goa Institute of Management) honored on stage at the AMBA & BGA Business Excellence Awards in London, UK.",
+      tag: "AMBA Winning",
+      image: "/media/amba-winning.webp"
+    },
+    {
+      id: "techbbq-copenhagen",
+      title: "Represented India at TechBBQ, Copenhagen (Denmark)",
+      caption: "Showcasing Aapka's rural and tribal healthcare infrastructure on the international stage at TechBBQ in Copenhagen, Denmark.",
+      tag: "Copenhagen, Denmark",
+      image: "/media/techbbq-copenhagen.webp"
+    },
     {
       id: "janhit-jagran-june-25",
       title: "Dainik Jagran — Janhit Jagran Recognition (June 2025)",
@@ -137,6 +175,13 @@ export const MediaPage: React.FC = () => {
       image: "/media/sparkl-meity-signing.webp"
     },
     {
+      id: "amba-non-european",
+      title: "Only Non-European Country Finalist at AMBA & BGA",
+      caption: "Official AMBA & BGA Startup of the Year Finalists booklet highlighting India (SmartGram — Goa Institute of Management) as the sole non-European country finalist alongside UK, Austria, France, and Spain.",
+      tag: "Only Non-European Country",
+      image: "/media/amba-only-non-european-finalist.webp"
+    },
+    {
       id: "rotary-startup",
       title: "Rotary Startup of the Year Award",
       caption: "Co-Founders Shruti Thakur and Prabal Pratap Singh receiving the Rotary Startup of the Year trophy and Certificate of Award on stage.",
@@ -170,7 +215,7 @@ export const MediaPage: React.FC = () => {
     }
   ];
 
-  // Complete National Awards Showcase (International awards moved to /international)
+  // Complete Awards Showcase
   const awardsShowcase = [
     {
       name: "Swati Rai Award for Excellence in Entrepreneurship",
@@ -181,6 +226,11 @@ export const MediaPage: React.FC = () => {
       name: "FICCI Healthcare Excellence Awards",
       badge: "Top 3 Finalist",
       organization: "FICCI New Delhi"
+    },
+    {
+      name: "AMBA & BGA Business Excellence Awards (London, UK)",
+      badge: "First Runner-Up — Start-Up of the Year",
+      organization: "AMBA & BGA Global Forum"
     },
     {
       name: "Techpreneur 2.0 by HDFC ERGO, Google & BCG",
@@ -206,6 +256,11 @@ export const MediaPage: React.FC = () => {
       name: "Ministry of Electronics & IT — SPARKL Grant",
       badge: "Official MoU & Signing",
       organization: "MeitY Startup Hub · SPARKL"
+    },
+    {
+      name: "TechBBQ Copenhagen Showcase",
+      badge: "Represented India",
+      organization: "Copenhagen, Denmark"
     }
   ];
 
@@ -273,11 +328,7 @@ export const MediaPage: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              News reports, national print features, stage photography, awards, and leadership podcasts chronicling Aapka&apos;s healthcare journey across India. For UK &amp; European honors, visit our{' '}
-              <Link to="/international" className="text-sky-700 hover:text-sky-900 font-semibold underline underline-offset-4">
-                International
-              </Link>{' '}
-              section.
+              News reports, national &amp; global print features, stage photography, awards, and leadership podcasts chronicling Aapka&apos;s mission.
             </p>
           </div>
 
@@ -404,6 +455,55 @@ export const MediaPage: React.FC = () => {
             ))}
           </div>
 
+          {/* Featured Global Case Study Article (AIM2Flourish) */}
+          <div className="rounded-3xl bg-gradient-to-br from-sky-50/80 via-white to-emerald-50/40 border border-sky-200/90 shadow-xs hover:shadow-md transition-all p-6 sm:p-8 relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-sky-500 to-blue-600" />
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>{featuredArticle.badge}</span>
+                  </span>
+                  <span className="text-xs font-semibold text-sky-800">
+                    {featuredArticle.publication} • {featuredArticle.institution}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+                  {featuredArticle.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {featuredArticle.summary}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {featuredArticle.highlights.map((tag, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="px-3 py-1 rounded-full bg-white border border-sky-200/80 text-xs font-semibold text-slate-700 shadow-2xs"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="shrink-0">
+                <a
+                  href={featuredArticle.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold text-sm tracking-tight shadow-md shadow-sky-600/20 hover:shadow-lg transition-all"
+                >
+                  <span>Read Article on AIM2Flourish</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </div>
+          </div>
+
           {/* News Reports Sub-Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
             {pressReports.map((report, rIdx) => (
@@ -443,7 +543,7 @@ export const MediaPage: React.FC = () => {
               Photos &amp; Event Highlights
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              National milestones, ministerial felicitations, and stage photography — click any photo to inspect full resolution.
+              Global milestones, ministerial felicitations, and stage photography — click any photo to inspect full resolution.
             </p>
           </div>
 
@@ -505,7 +605,7 @@ export const MediaPage: React.FC = () => {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
               <Trophy className="w-3.5 h-3.5" />
-              <span>National Honors</span>
+              <span>National &amp; Global Honors</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
               Awards
@@ -672,13 +772,6 @@ export const MediaPage: React.FC = () => {
               <PhoneCall className="w-4 h-4 text-cyan-100" />
               <span>+91 88608 80044</span>
             </a>
-            <Link
-              to="/international"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-semibold text-xs sm:text-sm transition-colors shadow-2xs"
-            >
-              <Globe className="w-4 h-4 text-sky-700" />
-              <span>International Section</span>
-            </Link>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-xs sm:text-sm transition-colors shadow-2xs"

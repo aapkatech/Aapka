@@ -10,7 +10,7 @@ interface QuietProofProps {
 export const QuietProof: React.FC<QuietProofProps> = () => {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string; title: string } | null>(null);
 
-  // Strictly the 3 Home National Awards (International honors consolidated on /international)
+  // Strictly the 3 Home Awards requested
   const homeAwards = [
     {
       id: "swati-rai",
@@ -29,12 +29,12 @@ export const QuietProof: React.FC<QuietProofProps> = () => {
       image: "/awards/ficci-healthcare-photo.png"
     },
     {
-      id: "techpreneur-2",
-      title: "Techpreneur 2.0",
-      subtitle: "National Enterprise Innovation",
-      badge: "TOP 10 FINALIST",
-      organization: "HDFC ERGO • Google • BCG",
-      image: "/media/techpreneur-google-hdfc-bcg.webp"
+      id: "amba-bga",
+      title: "AMBA & BGA",
+      subtitle: "Business Excellence Awards",
+      badge: "FIRST RUNNER-UP",
+      organization: "AMBA & BGA, London UK",
+      image: "/media/amba-winning.webp"
     }
   ];
 

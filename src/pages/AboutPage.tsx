@@ -89,6 +89,12 @@ export const AboutPage: React.FC = () => {
       highlight: "Recognized nationally for excellence in patient service delivery and ethical healthcare coordination."
     },
     {
+      name: "AMBA & BGA Business Excellence Awards (London, UK)",
+      badge: "First Runner-Up",
+      organization: "AMBA & BGA Global Forum",
+      highlight: "Start-Up of the Year — Prabal Pratap Singh (Goa Institute of Management), the only Asian finalist."
+    },
+    {
       name: "Techpreneur 2.0 by HDFC ERGO, Google & BCG",
       badge: "Top 10 Finalist",
       organization: "HDFC ERGO • Google • BCG",
@@ -246,7 +252,7 @@ export const AboutPage: React.FC = () => {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Alumnus of the Goa Institute of Management (MBA) and computer science engineer, leading Aapka&apos;s institutional care navigation solutions across Bharat. International honors from London and Copenhagen are featured in our International section.
+                Alumnus of the Goa Institute of Management (MBA) and computer science engineer. Recognized globally as Start-Up of the Year finalist at the AMBA &amp; BGA Business Excellence Awards in London, Prabal has spent years building institutional care navigation solutions that safeguard families across Bharat.
               </p>
 
               <div className="pt-2 border-t border-sky-100 flex items-center justify-between text-xs">
@@ -412,8 +418,8 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
 
-        {/* 3 Additional Institutional Awards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* 4 Additional Institutional Awards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {awardsList.slice(3).map((item, idx) => (
             <div 
               key={idx}
