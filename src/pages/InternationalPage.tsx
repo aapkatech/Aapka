@@ -292,16 +292,27 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ onOpenBook
               className="group rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 hover:border-sky-300 shadow-xs hover:shadow-lg transition-all overflow-hidden cursor-zoom-in relative flex flex-col"
             >
               <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 shrink-0" />
-              <div className="aspect-[16/10] bg-slate-100 overflow-hidden relative">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-950">
+                <img
+                  src={photo.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-top blur-xl scale-110 opacity-45"
+                  loading="lazy"
+                />
                 <img
                   src={photo.image}
                   alt={photo.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="relative z-[1] w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-white text-[10.5px] font-semibold tracking-tight">
+                <span className="absolute top-3 left-3 z-[2] px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-white text-[10.5px] font-semibold tracking-tight border border-white/15 shadow-xs">
                   {photo.tag}
                 </span>
+                <div className="absolute bottom-3 right-3 z-[2] opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white bg-slate-950/75 px-2.5 py-1 rounded-md flex items-center gap-1 border border-white/10">
+                  <span>Zoom Photo</span>
+                  <ExternalLink className="w-3 h-3" />
+                </div>
               </div>
               <div className="p-6 space-y-1.5 flex-grow">
                 <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug">
