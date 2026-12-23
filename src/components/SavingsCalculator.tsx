@@ -4,7 +4,6 @@ import {
   CheckCircle2, 
   TrendingDown, 
   ShieldCheck, 
-  Sparkles, 
   ArrowRight,
   Heart,
   Pill,
@@ -42,7 +41,7 @@ export const SavingsCalculator: React.FC<SavingsCalculatorProps> = ({ lang, onOp
           {/* Left Column: Smart Health Card Features & Benefits */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t.calculator.badge}</span>
             </div>
 
@@ -228,7 +227,7 @@ export const SavingsCalculator: React.FC<SavingsCalculatorProps> = ({ lang, onOp
                     </p>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
-                    <Sparkles className="w-6 h-6" />
+                    <TrendingDown className="w-6 h-6" />
                   </div>
                 </div>
 

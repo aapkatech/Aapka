@@ -10,7 +10,7 @@ import {
   Eye,
   ShieldCheck,
   Wind,
-  Sparkles,
+  Smile,
   HeartHandshake
 } from 'lucide-react';
 
@@ -136,7 +136,7 @@ export const SPECIALITIES_LIST: MedicalSpeciality[] = [
     id: 'aesthetics',
     title: 'Aesthetics, Hair & Reconstructive Care',
     tag: 'Aesthetics & Cosmetic',
-    icon: Sparkles,
+    icon: Smile,
     accent: 'text-violet-700 bg-violet-50 border-violet-200/80',
     description:
       'Certified FUE/FUT hair transplantation, PRP hair restoration, reconstructive plastic surgery, cosmetic facial sculpting, and laser dermatology packages.',

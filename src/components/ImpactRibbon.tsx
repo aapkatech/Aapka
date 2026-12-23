@@ -6,8 +6,8 @@ import {
   Building2, 
   MapPin, 
   Users2, 
-  IndianRupee, 
-  Sparkles,
+  IndianRupee,
+  ShieldCheck,
   CheckCircle,
   ExternalLink
 } from 'lucide-react';
@@ -60,7 +60,7 @@ export const ImpactRibbon: React.FC<ImpactRibbonProps> = ({ lang }) => {
       textColor: "text-purple-800",
       bgColor: "bg-purple-50",
       borderColor: "border-purple-200",
-      icon: Sparkles
+      icon: ShieldCheck
     }
   ];
 
@@ -71,7 +71,7 @@ export const ImpactRibbon: React.FC<ImpactRibbonProps> = ({ lang }) => {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
             <span>{t.impact.subtitle}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">

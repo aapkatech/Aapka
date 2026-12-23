@@ -3,7 +3,7 @@ import { ContactSection } from '../components/ContactSection';
 import { 
   PhoneCall, 
   MessageSquare,
-  Sparkles
+  Activity
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -39,7 +39,7 @@ export const ContactPage: React.FC = () => {
 
           <div className="space-y-1 max-w-xl">
             <span className="text-xs font-semibold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+              <Activity className="w-3.5 h-3.5 text-sky-600" />
               <span>Immediate Clinical Attention Needed?</span>
             </span>
             <h3 className="text-xl sm:text-2xl font-semibold font-serif text-slate-900">Direct Line to Emergency Dispatch</h3>

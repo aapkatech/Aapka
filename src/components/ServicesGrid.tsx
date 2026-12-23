@@ -8,8 +8,7 @@ import {
   Ambulance, 
   ArrowUpRight, 
   Check, 
-  Shield, 
-  Sparkles 
+  Shield
 } from 'lucide-react';
 import type { Language } from '../data/translations';
 import { content } from '../data/translations';
@@ -146,7 +145,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ lang, onOpenBooking 
                 {/* Card Footer: Stat & Action */}
                 <div className="mt-6 pt-5 border-t border-slate-100 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 py-2 px-3 rounded-xl border border-slate-100">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{item.stat}</span>
                   </div>
 
